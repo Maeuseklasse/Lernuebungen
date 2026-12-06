@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernwerkstatt Wasser</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--z:#1d4e89;--e:#2f8f3a;--el:#a6dc8f;--f:#8ec5ef;--bg:#faf6ee;--card:#fff;--line:#d9cfbd;--ink:#2b2b2b;--ok:#2e8b57;--warn:#d97a12;--hl:#ffe27a;--beige:#efdcb5;--beigel:#a8844f;--muted:#6b6250}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.cz{color:var(--z)}.ce{color:var(--e)}.ck{color:var(--ink)}
+body.nocol .cz,body.nocol .ce,body.nocol .wz,body.nocol .we{color:inherit}
+.wz{color:var(--z)}.we{color:var(--e)}.wk{color:var(--ink)}
+.hidden{display:none!important}
+/* Start */
+#home{max-width:1150px;margin:0 auto;padding:1.2rem 1.2rem 2rem}
+#home h1{font-size:2.3rem;margin:.2rem 0 .2rem;display:flex;align-items:center;gap:.6rem}
+#home .sub{color:var(--muted);margin:0 0 1rem;font-size:1.1rem}
+.settings{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem 1rem;margin-bottom:1rem}
+.settings span{font-weight:bold}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:.8rem;overflow:hidden}
+.seg button{border:0;background:#fff;padding:.45rem .9rem;font-size:1.05rem}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button.on{background:var(--z);color:#fff}
+.group{margin:1.1rem 0 .5rem;font-size:1.25rem;color:var(--muted);font-weight:bold;border-bottom:2px solid var(--line);padding-bottom:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.8rem}
+.st{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem .7rem .6rem;text-align:left;display:flex;flex-direction:column;gap:.35rem;min-height:170px;transition:transform .1s}
+.st:active{transform:scale(.97)}
+.st .ic{height:74px;display:flex;align-items:center;justify-content:center}
+.st .ic svg{max-height:74px;max-width:100%}
+.st b{font-size:1.15rem}
+.st .nr{display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;text-align:center;line-height:1.6rem;font-size:.95rem;margin-right:.3rem}
+.st small{color:var(--muted);font-size:.9rem}
+.st .stars{font-size:.95rem;color:#c8961a;min-height:1.1rem}
+.foot{margin-top:1.4rem;color:var(--muted);text-align:right;font-size:.95rem}
+/* Game */
+#game{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;background:var(--card);border-bottom:2px solid var(--line);flex-wrap:wrap}
+header h2{margin:0;font-size:1.35rem;flex:1;min-width:150px}
+.plain{border:2px solid var(--line);background:#fff;border-radius:.7rem;padding:.4rem .8rem;font-size:1.05rem}
+.plain.on{background:var(--hl);border-color:#e0b800}
+#homeBtn{font-size:1.5rem;padding:.2rem .9rem}
+#dots{display:flex;gap:.4rem;justify-content:center;padding:.6rem 0 .1rem}
+#dots i{width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid var(--line);background:#fff}
+#dots i.cur{border-color:var(--z)}
+#dots i.star{background:#f2c230;border-color:#d9a400}
+#dots i.ok{background:var(--el);border-color:var(--e)}
+#dots i.miss{background:#f5c58f;border-color:var(--warn)}
+main{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:.4rem 1rem 1rem;gap:.8rem}
+#prompt{font-size:1.75rem;font-weight:bold;text-align:center;display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:wrap}
+#prompt .big{font-size:2.3rem}
+.spk{border:2px solid var(--line);background:#fff;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.3rem;padding:0;flex:none}
+.legend{font-size:1.1rem;color:var(--muted);display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.legend b{font-size:1.5rem;color:var(--ink)}
+#pic{display:flex;justify-content:center;align-items:center;max-width:100%}
+.pic{display:block;max-width:100%}
+svg.dienes{height:230px}
+svg.field{height:300px}
+svg.strahl{width:min(980px,94vw)}
+svg.kette{width:min(900px,94vw)}
+svg.money{max-height:260px;width:auto;max-width:min(700px,92vw)}
+#answer{display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%}
+.opts{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.opt{min-width:7rem;padding:.6rem 1.2rem;font-size:2.4rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem}
+.opt.word{font-size:1.9rem;min-width:13rem}
+.opt.pic{padding:.5rem;min-width:0;display:flex;align-items:center;justify-content:center;width:min(300px,29vw);height:230px}
+.opt.pic.four{width:min(250px,22vw);height:210px}
+.opt.pic svg{max-width:100%;max-height:100%}
+.opt.pic .wordbox{font-size:1.7rem}
+.opt.arrow{font-size:3rem;min-width:5.5rem}
+.opt.bad{border-color:var(--warn);background:#fde9d2;opacity:.6}
+.opt.good{border-color:var(--ok);background:#dff3e4}
+.eq{font-size:2.4rem;font-weight:bold;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.eq .op{color:var(--muted)}
+.eq .lab{font-size:1.6rem}
+.fld{min-width:4.6rem;height:4rem;border:3px dashed #b8ab92;border-radius:.8rem;background:#fff;font-size:2.3rem;font-weight:bold;padding:0 .4rem}
+.fld.act{border-style:solid;border-color:#e0b800;background:#fff8d6}
+.fld.bad{border-style:solid;border-color:var(--warn);background:#fde9d2}
+.fld.good{border-style:solid;border-color:var(--ok);background:#dff3e4}
+.keys{display:grid;grid-template-columns:repeat(6,4.4rem);gap:.45rem}
+.key{height:4rem;font-size:2.1rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.8rem}
+.key.wide{grid-column:span 2;font-size:1.4rem}
+.key:active,.opt:active,.tool:active{transform:scale(.95)}
+.check{background:var(--z);color:#fff;border:0;border-radius:.9rem;font-size:1.5rem;padding:.6rem 1.8rem;font-weight:bold}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.tool{background:#fff;border:2px solid var(--line);border-radius:.8rem;font-size:1.4rem;padding:.5rem 1rem;font-weight:bold;min-width:5rem}
+.tool.z{border-color:var(--z);color:var(--z)}
+.tool.e{border-color:var(--e);color:var(--e)}
+#fb{min-height:3.2rem;font-size:1.4rem;font-weight:bold;text-align:center;padding:.4rem 1rem;border-radius:.8rem;max-width:900px}
+#fb.ok{background:#dff3e4;color:#1d6b3e}
+#fb.warn{background:#fdebd3;color:#8a4a00}
+footer{display:flex;justify-content:flex-end;padding:.5rem 1rem;border-top:2px solid var(--line);background:var(--card)}
+#next{font-size:1.5rem;padding:.6rem 2rem;border-radius:.9rem;border:0;background:var(--ok);color:#fff;font-weight:bold}
+#next:disabled{background:#c9c2b4}
+/* Tafel */
+table.tafel{border-collapse:collapse;font-weight:bold;font-size:1.35rem;background:#fff}
+table.tafel td{border:1.5px solid #bdb19a;width:2.9rem;height:2.45rem;text-align:center;padding:0}
+table.tafel tr:nth-child(5) td{border-bottom:3px solid #8e8270}
+table.tafel td:nth-child(5){border-right:3px solid #8e8270}
+table.tafel.click td{cursor:pointer}
+table.tafel td.hl{background:var(--hl)}
+table.tafel td.start{background:var(--hl);outline:3px solid #e0b800;outline-offset:-3px}
+table.tafel td.bad{background:#f8cf9c}
+table.tafel td.good{background:#bfe8c5}
+.cross{display:grid;grid-template-columns:repeat(3,6rem);grid-template-rows:repeat(3,5rem);gap:0}
+.cross>div{border:2px solid #bdb19a;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:bold}
+.cross>div.no{border:0;background:transparent}
+.cross>div.mid{background:var(--hl)}
+.cross .fld{min-width:5.2rem;height:4.2rem;border-radius:.5rem}
+/* Stellenwerttafel */
+table.swt{border-collapse:collapse;background:#fff;font-weight:bold}
+table.swt th{font-size:2rem;padding:.2rem 1.5rem;border:2px solid #8e8270;color:#fff}
+table.swt th.hz{background:var(--z)}table.swt th.he{background:var(--e)}
+table.swt td{border:2px solid #8e8270;vertical-align:middle;text-align:center;padding:.5rem;min-width:9.5rem;height:8rem}
+table.swt td.num{height:auto;font-size:2.4rem;padding:.3rem}
+.pl{display:inline-grid;grid-template-columns:repeat(5,1.5rem);gap:.3rem}
+.pl i{width:1.5rem;height:1.5rem;border-radius:50%;display:block}
+.pl i.pz{background:var(--z)}.pl i.pe{background:var(--el);border:2px solid var(--e)}
+.pl i.mv{outline:3px dashed var(--warn);outline-offset:2px}
+table.swt th.hh{background:#8a6d3b}table.swt td.tdh{min-width:5rem}
+.pl i.ph{background:#c9a86a;border:2px solid #8a6d3b;border-radius:.2rem}
+.gh{fill:none;stroke:#333;stroke-width:3}.gz{stroke:var(--z);stroke-width:5;stroke-linecap:round}.ge{fill:var(--e)}
+svg.geheim{height:90px;max-width:92vw}
+.tiles{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.tile{font-size:1.8rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .9rem}
+.tile.used{opacity:.3}
+.wline{min-height:4.2rem;min-width:22rem;border-bottom:4px solid #b8ab92;font-size:2.4rem;font-weight:bold;display:flex;align-items:flex-end;justify-content:center;padding:0 .5rem}
+.zdt{font-size:1.2rem;color:var(--muted);font-weight:bold}
+.settings input{font:inherit;font-size:1.1rem;width:7rem;padding:.35rem .5rem;border:2px solid var(--line);border-radius:.6rem}
+.mvnote{font-size:1.4rem;font-weight:bold;color:var(--muted)}
+.wordbig{font-size:3rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem 1.6rem}
+.seq{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;justify-content:center;font-size:2.3rem;font-weight:bold}
+.seq .box{min-width:4.8rem;height:4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;display:flex;align-items:center;justify-content:center}
+.seq .ar{color:var(--muted);font-size:1.6rem}
+.nb{border-collapse:collapse;background:#fff}
+.nb th{font-size:1.05rem;padding:.3rem .5rem;border:2px solid #bdb19a;background:#f3ecdf}
+.nb td{border:2px solid #bdb19a;padding:.4rem;text-align:center;font-size:2.3rem;font-weight:bold;min-width:6rem}
+.nb td.mid{background:var(--hl)}
+.arrows{display:inline-flex;gap:.3rem;align-items:center}
+.arr{display:inline-flex;width:3rem;height:3rem;border:2px solid var(--line);border-radius:.6rem;background:#fff;align-items:center;justify-content:center;font-size:2rem}
+/* SVG classes */
+.db{fill:var(--beige);stroke:var(--beigel);stroke-width:1}
+.dbo{fill:none;stroke:#7d6136;stroke-width:1.6}
+.du{fill:var(--beige);stroke:#7d6136;stroke-width:1.4}
+.lbl{font:bold 15px sans-serif;fill:var(--muted);text-anchor:middle}
+.fd{fill:var(--z)}.fe{fill:#fff;stroke:#b9b0a0;stroke-width:1.6}
+.fclick circle{cursor:pointer}
+.ax{stroke:#333;stroke-width:3}
+.tk{stroke:#333;stroke-width:2}
+.sl{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.mk{fill:var(--warn)}
+.kb{fill:var(--z);stroke:#0f2f57;stroke-width:1}.kw{fill:#fff;stroke:#777;stroke-width:1.2}
+.ks{stroke:#777;stroke-width:1.5}
+.clip{fill:#555}
+.kclick circle{cursor:pointer}
+.n10{fill:#f3c9c2;stroke:#a85a4e;stroke-width:2}.n5{fill:#dcdcd5;stroke:#7d7d73;stroke-width:2}
+.mt{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.gold{fill:#e2c25a;stroke:#9f8020;stroke-width:1.5}.silv{fill:#d5d9dd;stroke:#8a9097;stroke-width:1.5}
+.ct{font:bold 15px sans-serif;fill:#222;text-anchor:middle}
+.mclick g{cursor:pointer}
+/* End */
+#end{position:fixed;inset:0;background:rgba(40,35,25,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+#end .box{background:#fff;border-radius:1.4rem;padding:1.6rem 2rem;text-align:center;max-width:620px}
+#end h3{font-size:2.2rem;margin:.2rem 0}
+#end .stars{font-size:3rem;color:#e0a800;letter-spacing:.2rem;margin:.4rem 0 1rem}
+#end .row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+#end button{font-size:1.3rem;padding:.6rem 1.2rem;border-radius:.8rem;border:2px solid var(--line);background:#fff;font-weight:bold}
+#end button.main{background:var(--ok);color:#fff;border-color:var(--ok)}
+@media (max-width:700px){.keys{grid-template-columns:repeat(4,4rem)}#prompt{font-size:1.4rem}svg.field{height:240px}svg.dienes{height:180px}}
+
+/* Signatur */
+.sig{position:fixed;right:.7rem;bottom:.4rem;width:min(6.2rem,11vh);opacity:.85;pointer-events:none;z-index:3}
+.sig svg{display:block;width:100%;height:auto}
+#game:not(.hidden) ~ .sig{right:auto;left:.5rem;bottom:.25rem;width:min(4.6rem,8vh)}
+#game footer{padding-left:5.6rem}
+.emo{font-size:6rem;line-height:1.1;text-align:center}
+.word{font-size:2.4rem;font-weight:bold;text-align:center;letter-spacing:.03em}
+.wbig{font-size:3rem}
+.sent{font-size:2.3rem;font-weight:bold;text-align:center;line-height:1.5;max-width:min(1000px,94vw)}
+.big2{font-size:2.8rem}
+.mk2{background:var(--hl);border-radius:.35rem;padding:0 .25rem;box-shadow:0 0 0 2px #e0b800 inset}
+.gap{color:var(--warn);padding:0 .15rem}
+.hint2{color:var(--muted);font-size:1.3rem;font-weight:normal}
+.opt.word2{font-size:2.1rem;min-width:9rem}
+.opt.let{font-size:2.8rem;min-width:5.5rem}
+.opt.ord{font-size:2.3rem}
+.opt.usedx{opacity:.25}
+.taps{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:flex-end;max-width:min(1000px,96vw)}
+.tapb{background:#fff;border:3px solid var(--line);border-radius:.8rem;font-weight:bold;font-size:2.2rem;padding:.25rem .7rem}
+.taps.letter .tapb{min-width:4.2rem;height:4.6rem;font-size:2.8rem;padding:0}
+.taps.letter{gap:.35rem}
+.tapb.on{background:var(--hl);border-color:#e0b800}
+.tapb.good{background:#dff3e4;border-color:var(--ok)}
+.tapb.bad{background:#fde9d2;border-color:var(--warn)}
+.tail{font-size:2.2rem;font-weight:bold;margin-left:-.3rem}
+#help{display:flex;justify-content:center;width:100%}
+.merk{background:#fffbe8;border:2px dashed #e0b800;border-radius:1rem;padding:.5rem 1.1rem;font-size:1.2rem;line-height:1.55;max-width:min(880px,94vw);text-align:center}
+.ptab{border-collapse:collapse;margin:.2rem auto .3rem;font-size:1.2rem}
+.ptab td{border:1.5px solid #d9c27a;padding:.15rem .6rem;background:#fff}
+.vh{background:#ffe9a8;border-radius:.3rem;padding:0 .2rem}
+.steig{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.sbox,.fld.fake{display:inline-flex;align-items:center;justify-content:center;min-width:10rem;height:4.4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;font-size:2.1rem;font-weight:bold;padding:0 .6rem}
+.fld.fake{border-style:dashed;color:var(--muted)}
+.steig .ar{color:var(--muted);font-size:1.8rem}
+.slab{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:1rem}
+.slab span{min-width:10.9rem;text-align:center}
+.sb{color:var(--warn);padding:0 .25rem}
+.slots{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.slot{min-width:7rem;height:4.2rem;border:3px dashed #b8ab92;border-radius:.9rem;background:#fff;font-size:2.2rem;font-weight:bold;display:flex;align-items:center;justify-content:center;padding:0 .8rem}
+.slot.full{border-style:solid;border-color:var(--z)}
+.st .ic{font-size:1.45rem;font-weight:bold;color:var(--ink);text-align:center;line-height:1.2}
+@media (max-width:700px){.emo{font-size:4.2rem}.sent{font-size:1.6rem}.word{font-size:1.8rem}.wbig{font-size:2.2rem}.big2{font-size:2rem}.opt.word2{font-size:1.6rem;min-width:7rem}.tapb{font-size:1.6rem}.taps.letter .tapb{min-width:3rem;height:3.6rem;font-size:2rem}.sbox,.fld.fake{min-width:7rem;font-size:1.5rem;height:3.4rem}.slab span{min-width:7.5rem}.merk{font-size:1rem}}
+@media (max-height:560px) and (orientation:landscape){.emo{font-size:3.4rem}main{gap:.4rem}.sent{font-size:1.6rem}.wbig{font-size:2.2rem}}
+#pic{flex-direction:column;gap:.3rem}
+.wN{color:#cf2e2e}.wV{color:#1f5fbf}.wA{color:#2a8a3a}.wT{color:#e07a10}
+.tapb.cN,.opt.cN{color:#cf2e2e}.tapb.cV,.opt.cV{color:#1f5fbf}.tapb.cA,.opt.cA{color:#2a8a3a}.tapb.cT,.opt.cT{color:#e07a10}
+.tapb.good.cN,.tapb.good.cV,.tapb.good.cA,.tapb.good.cT{font-weight:bold}
+.merk .wN,.merk .wV,.merk .wA,.merk .wT{font-weight:bold}
+.sym{width:1.7em;height:1.7em;vertical-align:-.5em;display:inline-block}
+.symbig{width:4.4rem;height:4.4rem;display:block;margin:0 auto .2rem}
+.opt.symopt{display:flex;flex-direction:column;align-items:center;min-width:9.5rem;padding:.5rem .8rem}
+.opt.symopt small{font-size:1.15rem;font-weight:bold}
+.opt.sentopt{font-size:1.7rem;min-width:0}
+.vhint{font-size:1.6rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;justify-content:center;font-weight:bold}
+.group{display:flex;align-items:center;gap:.5rem}
+.group .plain.small{margin-left:auto;font-size:.9rem;padding:.2rem .7rem}
+.st.off{opacity:.4;border-style:dashed}
+.st .ic .sym{width:2.6rem;height:2.6rem;margin:0 .1rem}
+.merk .sym{width:1.9em;height:1.9em}
+#editHint{color:var(--muted);font-size:1rem}
+.grow .gname{display:inline-flex;align-items:center;gap:.3rem}
+@media (max-width:700px){.symbig{width:3.2rem;height:3.2rem}.opt.symopt{min-width:6.5rem}.opt.symopt small{font-size:.9rem}.opt.sentopt{font-size:1.2rem}}
+.clk{width:min(290px,62vw);height:auto;display:block}
+.clk.sm{width:110px}
+.st .ic .clk.sm{width:74px}
+.opt.clkopt{padding:.35rem;min-width:0}
+.opt.clkopt svg{width:min(165px,26vw)}
+.money{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;max-width:min(900px,94vw)}
+.note{width:128px;height:auto;display:block}
+.coin{height:auto;display:block}
+.st .ic .note{width:90px}.st .ic .coin{width:56px!important}
+.opt.monopt{padding:.4rem;min-width:0}
+.pursebox{min-height:96px;border:3px dashed #b8ab92;border-radius:1rem;padding:.5rem;display:flex;flex-wrap:wrap;gap:.35rem;width:min(760px,92vw);justify-content:center;align-items:center;background:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;max-width:min(900px,94vw)}
+.mbtn{border:0;background:transparent;padding:0}
+.mbtn:active{transform:scale(.94)}
+.empty{color:var(--muted);font-size:1.2rem}
+.clkctr{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.clab{font-weight:bold;margin-left:.8rem;font-size:1.2rem}
+.clkctr .tool{font-size:1.8rem;min-width:4rem}
+.ruler{width:min(900px,95vw);height:auto;display:block}
+.custom{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.group .sym{width:1.9em;height:1.9em}
+@media (max-width:700px){.note{width:96px}.clk{width:min(230px,70vw)}}
+.opt.repopt{display:flex;flex-direction:column;align-items:center;min-width:10rem;max-width:15rem;padding:.4rem .7rem}.opt.repopt .em{font-size:3.4rem;line-height:1.2}.opt.repopt small{font-size:1.05rem;line-height:1.25}
+
+.sentopt{font-size:1.6rem}
+.opts.sm .opt.ord{font-size:1.35rem;padding:.4rem .8rem}
+.slots.sm{flex-direction:column;align-items:center}
+.slots.sm .slot{font-size:1.3rem;height:auto;min-height:3.2rem;min-width:min(34rem,90vw);justify-content:flex-start;padding:.3rem .8rem}
+.slots.sm .slot::before{content:counter(sl)". ";counter-increment:sl;color:var(--muted);margin-right:.4rem}
+.slots.sm{counter-reset:sl}
+.taps.sm .tapb{font-size:1.55rem;padding:.35rem .8rem}
+svg.kreis{width:min(560px,92vw);height:auto;display:block}
+.expc{background:#fff;border:3px solid #5aa9e6;border-radius:1rem;padding:.6rem 1.1rem;font-size:1.3rem;max-width:min(760px,94vw);text-align:left;line-height:1.45}
+.expt{font-size:1.6rem;font-weight:bold;color:#1d4e89;margin-bottom:.2rem}
+.expc ol{margin:.3rem 0 .3rem 1.2rem;padding:0}
+.expq{font-weight:bold;background:#fffbe8;border-radius:.5rem;padding:.2rem .5rem;margin-top:.3rem}
+@media (max-width:700px){.sentopt{font-size:1.2rem}.expc{font-size:1.05rem}.expt{font-size:1.25rem}.taps.sm .tapb{font-size:1.15rem}.slots.sm .slot{font-size:1.05rem}}
+</style>
+</head>
+<body>
+<div id="home">
+  <h1>Lernwerkstatt: Wasser</h1>
+  <p class="sub">Wasser um uns, Wasser verändert sich, Wasser erforschen und Wörter rund ums Wasser. Jede Station hat 6 Aufgaben und drei Stufen: leicht mit einfacher Sprache, schwer mit Fachwörtern.</p>
+  <div class="settings">
+    <span>Stufe:</span>
+    <div class="seg" id="sLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="editBtn">Stationen ein-/ausblenden</button>
+    <span id="editHint" class="hidden">Tippe auf eine Station, um sie ein- oder auszublenden. Das Gerät merkt sich die Auswahl.</span>
+  </div>
+  <div id="stations"></div>
+</div>
+<div id="game" class="hidden">
+  <header>
+    <button class="plain" id="homeBtn" title="Zurück zu den Stationen" aria-label="Zurück zu den Stationen">&#8592;</button>
+    <h2 id="title"></h2>
+    <div class="seg" id="gLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="helpBtn">Merkhilfe</button>
+    <button class="plain" id="fsBtn">Vollbild</button>
+  </header>
+  <div id="dots"></div>
+  <main><div id="help"></div><div id="prompt"></div><div id="pic"></div><div id="answer"></div><div id="fb"></div></main>
+  <footer><button id="next" disabled>Weiter &#8594;</button></footer>
+</div>
+<div id="end" class="hidden"><div class="box">
+  <h3 id="endT">Geschafft!</h3>
+  <div class="stars" id="endS"></div>
+  <p id="endP" style="font-size:1.2rem"></p>
+  <div class="row"><button id="again">Nochmal spielen</button><button id="harder" class="main">Schwerer</button><button id="other">Andere Station</button></div>
+</div></div>
+<div class="sig" title="by J.Otto"><svg viewBox="478 66 164 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maus mit Schild: by J.Otto"><circle cx="526" cy="92" r="20" fill="#c3beb7"/><circle cx="526" cy="92" r="13" fill="#f4b6c2"/><circle cx="594" cy="92" r="20" fill="#c3beb7"/><circle cx="594" cy="92" r="13" fill="#f4b6c2"/><path d="M522 170 A38 38 0 0 1 598 170 Z" fill="#c3beb7"/><circle cx="560" cy="136" r="38" fill="#c3beb7"/><ellipse cx="545" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="547" cy="129" r="1.8" fill="#fff"/><ellipse cx="575" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="577" cy="129" r="1.8" fill="#fff"/><ellipse cx="536" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><ellipse cx="584" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><circle cx="560" cy="145" r="5" fill="#ef7f97"/><path d="M555 152 Q560 157 565 152" fill="none" stroke="#5a4a44" stroke-width="2" stroke-linecap="round"/><path d="M549 147 L526 143 M549 151 L526 155 M571 147 L594 143 M571 151 L594 155" stroke="#8d867e" stroke-width="1.4" stroke-linecap="round"/><rect x="485" y="168" width="150" height="44" rx="8" fill="#f6ecd8" stroke="#a8854a" stroke-width="2"/><text x="560" y="197" text-anchor="middle" font-family="Verdana,DejaVu Sans,FreeSans,Arial,sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6b4f2a">by J.Otto</text><ellipse cx="530" cy="170" rx="11" ry="8" fill="#c3beb7"/><ellipse cx="590" cy="170" rx="11" ry="8" fill="#c3beb7"/><path d="M524 166 L524 172 M530 165 L530 172 M536 166 L536 172 M584 166 L584 172 M590 165 L590 172 M596 166 L596 172" stroke="#9c958d" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+<script>
+"use strict";
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const uniqArr=a=>a.filter((x,k)=>a.indexOf(x)===k);
+let used=new Set();
+function uniq(fn){for(let k=0;k<80;k++){const v=fn();const s=JSON.stringify(v);if(!used.has(s)){used.add(s);return v;}}return fn();}
+const S0={help:0};
+const big=w=>'<span class="wbig">'+w+'</span>';
+
+/* ================= Wasser ================= */
+const O=a=>a.map(v=>({html:v,val:v}));
+function mix(correct,wrongs,n){return shuffle([correct,...shuffle(wrongs.filter(w=>w!==correct)).slice(0,n-1)]);}
+const emo=e=>'<div class="emo">'+e+'</div>';
+const sent=(s,e)=>'<div class="sent">'+(e?'<span style="font-size:1.3em">'+e+'</span><br>':'')+s+'</div>';
+const YN=['stimmt','stimmt nicht'];
+
+/* ---------- Symbole ---------- */
+function SYM(k,cls){const c='<circle cx="24" cy="24" r="21.5" fill="#fff" stroke="#111" stroke-width="2.4"/>';let p='';
+  if(k==='tropfen')p='<path d="M24 9 C24 9 13 22 13 29 A11 11 0 0 0 35 29 C35 22 24 9 24 9 Z" fill="#5aa9e6" stroke="#1d4e89" stroke-width="2"/><path d="M19 29 A5 5 0 0 0 23 34" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round"/>';
+  else if(k==='eis')p='<g stroke="#1d4e89" stroke-width="2.6" stroke-linecap="round"><line x1="24" y1="10" x2="24" y2="38"/><line x1="12" y1="17" x2="36" y2="31"/><line x1="12" y1="31" x2="36" y2="17"/><path d="M20 12 L24 16 L28 12 M20 36 L24 32 L28 36" fill="none"/></g>';
+  else if(k==='lupe')p='<circle cx="21" cy="21" r="9" fill="#d8ecfb" stroke="#111" stroke-width="2.6"/><line x1="28" y1="28" x2="36" y2="36" stroke="#111" stroke-width="3.4" stroke-linecap="round"/>';
+  else if(k==='abc')p='<text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#cf2e2e">Abc</text>';
+  return '<svg class="'+(cls||'sym')+'" viewBox="0 0 48 48" aria-hidden="true">'+c+p+'</svg>';}
+
+/* Wasserkreislauf-Bild mit Nummern */
+function kreisSVG(hl){const n=(x,y,k)=>'<g><circle cx="'+x+'" cy="'+y+'" r="17" fill="'+(hl===k?'#ffe27a':'#fff')+'" stroke="'+(hl===k?'#d97a12':'#1d4e89')+'" stroke-width="'+(hl===k?4:3)+'"/><text x="'+x+'" y="'+(y+8)+'" text-anchor="middle" font-family="Arial,sans-serif" font-size="22" font-weight="bold" fill="#1d4e89">'+k+'</text></g>';
+  return '<svg class="kreis" viewBox="0 0 520 320" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Wasserkreislauf">'+
+  '<rect x="0" y="0" width="520" height="320" rx="14" fill="#eaf5fd"/>'+
+  '<circle cx="62" cy="58" r="30" fill="#f7c843" stroke="#d99a00" stroke-width="3"/>'+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return '<line x1="'+(62+38*Math.cos(r))+'" y1="'+(58+38*Math.sin(r))+'" x2="'+(62+48*Math.cos(r))+'" y2="'+(58+48*Math.sin(r))+'" stroke="#d99a00" stroke-width="3" stroke-linecap="round"/>';}).join('')+
+  '<path d="M300 210 L390 95 L470 210 Z" fill="#b9a68a" stroke="#7d6a4e" stroke-width="2"/><path d="M372 118 L390 95 L410 120 L398 114 L390 122 L382 113 Z" fill="#fff"/>'+
+  '<path d="M0 250 Q40 238 80 250 T160 250 T240 250 L240 320 L0 320 Z" fill="#3b8bd4"/><path d="M0 262 Q40 250 80 262 T160 262 T240 262" fill="none" stroke="#a9d3f5" stroke-width="3"/>'+
+  '<path d="M240 250 L520 250 L520 320 L240 320 Z" fill="#8cc06b"/><path d="M300 210 L470 210 L520 250 L240 250 Z" fill="#a6d08a"/>'+
+  '<path d="M395 205 C 370 230, 330 228, 300 245 S 250 262, 225 262" fill="none" stroke="#3b8bd4" stroke-width="12" stroke-linecap="round"/>'+
+  '<g fill="none" stroke="#7fb6e3" stroke-width="3" stroke-linecap="round" stroke-dasharray="2 7"><path d="M70 235 C 60 200, 80 175, 70 140"/><path d="M120 235 C 110 200, 130 175, 120 140"/><path d="M170 235 C 160 200, 180 175, 170 140"/></g>'+
+  '<g fill="#7fb6e3"><path d="M62 146 L70 128 L78 146 Z"/><path d="M112 146 L120 128 L128 146 Z"/><path d="M162 146 L170 128 L178 146 Z"/></g>'+
+  '<g fill="#fff" stroke="#8aa2b8" stroke-width="2.5"><path d="M250 92 a26 26 0 0 1 44 -20 a32 32 0 0 1 58 8 a22 22 0 0 1 8 42 h-102 a20 20 0 0 1 -8 -30 Z"/></g>'+
+  '<path d="M175 98 L232 92" stroke="#7d8fa1" stroke-width="3" stroke-linecap="round" stroke-dasharray="6 6"/><path d="M226 84 L240 91 L227 100 Z" fill="#7d8fa1"/>'+
+  '<g stroke="#3b8bd4" stroke-width="3.5" stroke-linecap="round"><line x1="278" y1="134" x2="270" y2="158"/><line x1="302" y1="134" x2="294" y2="158"/><line x1="326" y1="134" x2="318" y2="158"/><line x1="350" y1="134" x2="342" y2="158"/><line x1="290" y1="166" x2="284" y2="184"/><line x1="314" y1="166" x2="308" y2="184"/><line x1="338" y1="166" x2="332" y2="184"/></g>'+
+  n(120,190,1)+n(220,50,2)+n(372,160,3)+n(312,282,4)+'</svg>';}
+
+/* ---------- Daten ---------- */
+const GEW=[
+ {n:'das Meer',d:'Es ist riesig und salzig. Es gibt Wellen und Strände.',f:0,s:1},
+ {n:'der See',d:'Viel stilles Wasser mitten im Land. Man kann darin baden.',f:0},
+ {n:'der Fluss',d:'Breites Wasser, das fließt. Schiffe können darauf fahren.',f:1},
+ {n:'der Bach',d:'Schmales Wasser, das schnell fließt. Man kann darüber springen.',f:1},
+ {n:'der Teich',d:'Kleines, stilles Wasser. Dort leben Frösche und Seerosen.',f:0},
+ {n:'die Quelle',d:'Hier kommt das Wasser aus der Erde heraus.',f:-1},
+ {n:'die Pfütze',d:'Nach dem Regen steht ein bisschen Wasser auf dem Weg.',f:0},
+ {n:'der Wasserfall',d:'Das Wasser stürzt über Felsen in die Tiefe.',f:1}];
+const NEED=[['🪥','Zähne putzen',1],['🚿','duschen',1],['🍲','kochen',1],['🥤','trinken',1],['🌻','Blumen gießen',1],['👕','Wäsche waschen',1],['🍽️','Geschirr spülen',1],['🧼','Hände waschen',1],['🚽','Klo spülen',1],['🧽','putzen',1],
+ ['📖','lesen',0],['😴','schlafen',0],['🎨','malen',0],['⚽','Fußball spielen',0],['🎵','singen',0],['🧩','puzzeln',0],['🚲','Rad fahren',0]];
+const LEBT=[['🐟','der Fisch',1],['🐋','der Wal',1],['🪼','die Qualle',1],['🐙','der Tintenfisch',1],['🦈','der Hai',1],['⭐','der Seestern',1],
+ ['🐕','der Hund',0],['🐈','die Katze',0],['🐎','das Pferd',0],['🐄','die Kuh',0],['🐁','die Maus',0],['🐓','das Huhn',0],['🦊','der Fuchs',0]];
+const TRINK=[['🌳','der Baum','mit den Wurzeln'],['🌷','die Blume','mit den Wurzeln'],['🐘','der Elefant','mit dem Rüssel'],['👧','das Kind','mit dem Mund'],['🐈','die Katze','mit der Zunge'],['🐕','der Hund','mit der Zunge']];
+const TRINKW=['mit den Wurzeln','mit dem Rüssel','mit dem Mund','mit der Zunge','mit den Ohren','mit den Füßen'];
+const FACT={0:[['Menschen, Tiere und Pflanzen brauchen Wasser.',0],['Pflanzen brauchen kein Wasser.',1],['Wasser hilft uns beim Sauberhalten.',0],['Ohne Wasser vertrocknet eine Blume.',0],['Fische können ohne Wasser leben.',1]],
+ 1:[['Ohne Wasser gibt es kein Leben.',0],['Ein Kamel kann lange ohne Wasser auskommen.',0],['Leitungswasser kann man bei uns trinken.',0],['Limo löscht den Durst am besten.',1],['Pflanzen trinken mit den Blättern.',1]],
+ 2:[['Unser Körper besteht zu mehr als der Hälfte aus Wasser.',0],['Ein Mensch kann nur wenige Tage ohne Wasser leben.',0],['Kinder sollten jeden Tag viel trinken, am besten Wasser.',0],['Das meiste Wasser auf der Erde ist Salzwasser.',0],['Meerwasser kann man gut trinken.',1],['Wer Durst hat, braucht nichts zu trinken.',1]]};
+const SPAR=[['Beim Zähneputzen drehe ich den Wasserhahn zu.',1,'🪥'],['Ich dusche kurz, statt zu baden.',1,'🚿'],['Ich gieße die Blumen mit Regenwasser.',1,'🌧️'],['Die Spülmaschine läuft erst, wenn sie voll ist.',1,'🍽️'],['Ich drücke an der Toilette die Spartaste.',1,'🚽'],['Ein tropfender Wasserhahn wird repariert.',1,'🔧'],['Ich putze die Zähne mit einem Zahnputzbecher.',1,'🥤'],
+ ['Beim Zähneputzen läuft das Wasser die ganze Zeit.',0,'🪥'],['Ich bade jeden Tag in einer vollen Wanne.',0,'🛁'],['Der Wasserhahn tropft den ganzen Tag.',0,'🚰'],['Beim Einseifen lasse ich das Wasser laufen.',0,'🧼'],['Ich spritze zum Spaß mit dem Gartenschlauch herum.',0,'💦'],['Die Waschmaschine läuft mit nur einem T-Shirt.',0,'👕']];
+const SPART=[['Hahn zudrehen',1],['kurz duschen',1],['Regenwasser sammeln',1],['Spartaste drücken',1],['Zahnputzbecher',1],['Tropfhahn reparieren',1],
+ ['Wasser laufen lassen',0],['jeden Tag baden',0],['Hahn tropfen lassen',0],['mit dem Schlauch spritzen',0],['halb leere Waschmaschine',0]];
+const MEHR=[['🛁 baden','🚿 kurz duschen'],['🪥 Zähne putzen, Wasser läuft','🥤 Zähne putzen mit Becher'],['🚗 Auto mit dem Schlauch waschen','🪣 Auto mit dem Eimer waschen'],['🚽 Klo spülen ohne Spartaste','🚽 Klo spülen mit Spartaste'],['🚰 Hahn tropft den ganzen Tag','🔧 Hahn ist repariert']];
+const ZU={fest:[['🧊','der Eiswürfel'],['❄️','die Schneeflocke'],['⛄','der Schneemann'],['🧊','der Eiszapfen'],['⛸️','das Eis auf dem See'],['🌨️','das Hagelkorn']],
+ 'flüssig':[['💧','der Regentropfen'],['🥛','das Wasser im Glas'],['🍵','der Tee in der Tasse'],['🌊','das Meer'],['🌱','der Tautropfen'],['💧','die Pfütze']],
+ 'gasförmig':[['♨️','der Dampf über dem Kochtopf'],['♨️','der Dampf aus dem Wasserkocher'],['🚿','der Dampf beim heißen Duschen']]};
+const ZD=[['Es fließt und passt sich jeder Form an.','flüssig',0],['Man kann es anfassen. Es behält seine Form.','fest',0],['Es steigt nach oben. Man kann es nicht festhalten.','gasförmig',0],
+ ['Es ist hart und kalt. Es ist gefrorenes Wasser.','fest',1],['Man kann es in ein Glas gießen.','flüssig',1],['So ist Wasser, wenn es kocht und aufsteigt.','gasförmig',1],
+ ['So ist Wasser unter 0 Grad.','fest',2],['Wasserdampf in der Luft ist so.','gasförmig',2],['So ist Wasser zwischen 0 und 100 Grad.','flüssig',2],['Bei 100 Grad kocht Wasser und wird zu …','gasförmig',2]];
+const STL=['fest','flüssig','gasförmig'];
+const STH={fest:'🧊 fest','flüssig':'💧 flüssig','gasförmig':'💨 gasförmig'};
+const STE={fest:'🧊 fest (wie Eis)','flüssig':'💧 flüssig (es fließt)','gasförmig':'💨 gasförmig (Dampf)'};
+const VER=[['Ein Eiswürfel liegt in der Sonne.','schmelzen','☀️','w'],['Der Schneemann wird im Frühling immer kleiner.','schmelzen','⛄','w'],['Das Eis am Stiel tropft in der Hand.','schmelzen','🍦','w'],
+ ['Im Winter wird die Pfütze zu Eis.','gefrieren','❄️','k'],['Wasser kommt ins Gefrierfach und wird zu Eiswürfeln.','gefrieren','🧊','k'],['Der See ist im Winter zugefroren.','gefrieren','⛸️','k'],
+ ['Die nasse Wäsche trocknet auf der Leine.','verdunsten','👕','w'],['Nach dem Regen ist die Pfütze in der Sonne verschwunden.','verdunsten','☀️','w'],['Das Wasser im Kochtopf wird immer weniger.','verdunsten','🍲','w'],
+ ['Der Spiegel im Bad beschlägt beim Duschen.','kondensieren','🪞','k'],['An einer kalten Flasche bilden sich Wassertropfen.','kondensieren','🍾','k'],['Am Topfdeckel hängen Wassertropfen.','kondensieren','🍲','k'],['Morgens liegen Tautropfen auf dem Gras.','kondensieren','🌱','k']];
+const VW=['schmelzen','gefrieren','verdunsten','kondensieren'];
+const VPIC={schmelzen:'🧊 → 💧',gefrieren:'💧 → 🧊',verdunsten:'💧 → 💨',kondensieren:'💨 → 💧'};
+const VTXT={schmelzen:'Aus Eis wird Wasser.',gefrieren:'Aus Wasser wird Eis.',verdunsten:'Aus Wasser wird Wasserdampf.',kondensieren:'Aus Wasserdampf werden Wassertropfen.'};
+const KR=[['☀️','Die Sonne erwärmt das Wasser.'],['💨','Das Wasser verdunstet und steigt nach oben.'],['☁️','Der Wasserdampf kühlt ab. Es bilden sich Wolken.'],['🌧️','Die Tropfen werden schwer. Es regnet.'],['🏞️','Das Wasser fließt in Bäche und Flüsse.'],['🌊','Die Flüsse fließen zurück ins Meer.']];
+const KNUM={1:'Das Wasser verdunstet.',2:'Wolken entstehen.',3:'Es regnet.',4:'Das Wasser fließt zurück ins Meer.'};
+const KLUECK=[['Die Sonne erwärmt das Wasser. Das Wasser ___.','verdunstet',['gefriert','regnet','schmilzt']],['Der Wasserdampf kühlt oben ab. Es bilden sich ___.','Wolken',['Pfützen','Eiszapfen','Flüsse']],['Die Tropfen in der Wolke werden schwer. Es ___.','regnet',['verdunstet','schmilzt','gefriert']],['Das Regenwasser fließt in Bäche und ___.','Flüsse',['Wolken','Kochtöpfe','Sonnen']],['Die Flüsse fließen zurück ins ___.','Meer',['Gebirge','Glas','Haus']],['Die ___ erwärmt das Wasser im Meer.','Sonne',['Wolke','Quelle','Pfütze']],['Der Wasserdampf kühlt ab und ___. So entstehen Wolken.','kondensiert',['schmilzt','gefriert','versickert']],['Regen, Schnee und Hagel nennt man ___.','Niederschlag',['Verdunstung','Grundwasser','Quelle']],['Ein Teil des Regens ___ im Boden. So entsteht Grundwasser.','versickert',['verdunstet','kondensiert','gefriert']]];
+const SCH=[['🍾','der Korken',1],['🪵','der Holzklotz',1],['🏓','der Tischtennisball',1],['🦆','die Badeente',1],['🍃','das Blatt',1],['🪶','die Feder',1],['🎈','der Luftballon',1],['🍎','der Apfel',1,2],['🧊','der Eiswürfel',1,2],['🕯️','die Kerze',1,2],
+ ['🔩','die Schraube',0],['🪨','der Stein',0],['🔑','der Schlüssel',0],['🔮','die Murmel',0],['🪙','die Münze',0],['📎','die Büroklammer',0],['🥄','der Löffel aus Metall',0],['📌','der Nagel',0],['🥔','die Kartoffel',0,2],['🥚','das rohe Ei',0,2],['🟫','die Knetkugel',0,2]];
+const SFACT={1:[['Holz schwimmt meistens.',0],['Ein Schlüssel schwimmt, weil er klein ist.',1],['Eine Knetkugel sinkt, ein Knetboot schwimmt.',0],['Dinge aus Metall sinken meistens.',0],['Ein Luftballon geht unter.',1]],
+ 2:[['Große, schwere Dinge gehen immer unter.',1],['Ein Schiff aus Eisen kann schwimmen.',0],['Kleine Dinge schwimmen immer.',1],['Ob etwas schwimmt, hängt auch vom Material ab.',0],['Ein Eiswürfel schwimmt oben auf dem Wasser.',0],['Auch die Form ist wichtig: Ein Boot schwimmt besser als eine Kugel.',0]]};
+const LOES=[['🍬','der Zucker',1],['🧂','das Salz',1],['🫧','das Brausepulver',1],['🍬','der Würfelzucker',1],['🍯','der Honig im warmen Tee',1,1],
+ ['🏖️','der Sand',0],['🫒','das Öl',0],['🍚','der Reis',0],['🪨','die Steinchen',0],['🍝','die Nudeln',0],['🔮','die Murmel',0],['🫘','die Linsen',0]];
+const LFACT={0:[['Salz im Wasser kann man schmecken.',0],['Sand sinkt im Wasser nach unten.',0],['Öl mischt sich gut mit Wasser.',1],['Zucker löst sich im Tee auf.',0],['Reis löst sich im Wasser auf.',1]],
+ 1:[['Umrühren hilft beim Auflösen.',0],['Öl schwimmt oben auf dem Wasser.',0],['Sand löst sich nach langem Rühren auf.',1],['Wenn sich Zucker auflöst, sieht man ihn nicht mehr.',0],['Steinchen lösen sich in warmem Wasser auf.',1]],
+ 2:[['In warmem Wasser löst sich Zucker schneller auf als in kaltem.',0],['Wenn sich Salz auflöst, ist es ganz weg.',1],['Wenn das Wasser verdunstet, bleibt das Salz übrig.',0],['Mit einem Filter kann man Sand aus dem Wasser holen.',0],['Mit einem Filter kann man Salz aus dem Wasser holen.',1]]};
+const ZW=[['🌧️','Regen','☂️','Schirm','der Regenschirm'],['💧','Wasser','🚰','Hahn','der Wasserhahn'],['💧','Wasser','🍾','Flasche','die Wasserflasche'],['🌧️','Regen','🌈','Bogen','der Regenbogen'],['🌧️','Regen','💧','Tropfen','der Regentropfen'],['🧊','Eis','🎲','Würfel','der Eiswürfel'],['❄️','Schnee','👨','Mann','der Schneemann'],['❄️','Schnee','❄️','Flocke','die Schneeflocke'],['🛁','Bade','🛁','Wanne','die Badewanne'],['🌻','Gieß','🫖','Kanne','die Gießkanne'],['💧','Wasser','🏞️','Fall','der Wasserfall'],['🌧️','Regen','☁️','Wolke','die Regenwolke'],['💧','Wasser','🥛','Glas','das Wasserglas'],['🌧️','Regen','🌲','Wald','der Regenwald']];
+const SIL={0:[['Was-ser','💧'],['Re-gen','🌧️'],['Wol-ke','☁️'],['Pfüt-ze','💧'],['Was-ser','🥛'],['Quel-le','⛲'],['Wel-le','🌊'],['Ha-gel','🌨️']],
+ 1:[['Was-ser-hahn','🚰'],['Gieß-kan-ne','🌻'],['Eis-wür-fel','🧊'],['Re-gen-schirm','☂️'],['Was-ser-fall','🏞️'],['Schnee-flo-cke','❄️'],['Ba-de-en-te','🦆'],['Re-gen-wurm','🪱']],
+ 2:[['Re-gen-bo-gen','🌈'],['Re-gen-trop-fen','💧'],['Ba-de-wan-ne','🛁'],['Was-ser-fla-sche','🍾'],['Re-gen-wol-ke','☁️'],['Was-ser-glä-ser','🥛'],['Re-gen-ja-cke','🧥'],['Gieß-kan-nen','🌻']]};
+const LUECK=[['Ich trinke ein Glas ___.','Wasser',['Wolke','Regen']],['Nach dem Regen sehe ich einen bunten ___.','Regenbogen',['Wasserhahn','Eiswürfel']],['Ich gieße die Blumen mit der ___.','Gießkanne',['Badewanne','Pfütze']],['Im Winter baue ich einen ___.','Schneemann',['Regenschirm','Wasserfall']],['Nach dem Zähneputzen drehe ich den ___ zu.','Wasserhahn',['Regenbogen','Schneemann']],['Wenn es regnet, nehme ich einen ___ mit.','Regenschirm',['Eiswürfel','Wasserhahn']],['Der Frosch springt in den ___.','Teich',['Kochtopf','Himmel']],['Am Himmel ist eine dunkle ___.','Wolke',['Pfütze','Quelle']],['In der Limo schwimmt ein ___.','Eiswürfel',['Regenbogen','Schneemann']],['Ich springe mit den Gummistiefeln in die ___.','Pfütze',['Wolke','Gießkanne']]];
+
+/* ---------- Aufgaben ---------- */
+const ART=w=>w.split(' ')[0], NOM=w=>w.split(' ').slice(1).join(' ');
+function gewTask(lv,i){const f=i%3;
+  if(f===0){const g=uniq(()=>pick(GEW));return {prompt:'Welches Gewässer ist das?',pic:()=>sent(g.d,'🔎'),type:'choice',optCls:'word2',options:O(mix(g.n,GEW.map(x=>x.n),lv===0?3:4)),ans:g.n,hint:()=>'Lies die Beschreibung noch einmal genau.'};}
+  if(f===1){
+    if(lv===0){const g=uniq(()=>pick(GEW.filter(x=>x.f>=0)));const a=g.f?'Das Wasser fließt.':'Das Wasser steht still.';return {prompt:'Fließt das Wasser oder steht es still? <b>'+g.n+'</b>',type:'choice',optCls:'word2',options:O(['Das Wasser fließt.','Das Wasser steht still.']),ans:a,hint:()=>'Fluss, Bach und Wasserfall fließen. See, Teich und Pfütze stehen still.'};}
+    if(lv===1){const ok=shuffle(GEW.filter(x=>x.f===1)).slice(0,2),no=shuffle(GEW.filter(x=>x.f===0)).slice(0,3);return {prompt:'Tippe alle Gewässer an, in denen das Wasser <b>fließt</b>.',type:'tap',unit:'sm',tokens:shuffle([...ok.map(x=>({html:x.n,ok:1})),...no.map(x=>({html:x.n,ok:0}))]),hint:()=>'Fließendes Wasser: Fluss, Bach, Wasserfall.'};}
+    const g=uniq(()=>pick(GEW.filter(x=>x.n!=='die Quelle')));const a=g.s?'Salzwasser':'Süßwasser';return {prompt:'Salzwasser oder Süßwasser? <b>'+g.n+'</b>',type:'choice',optCls:'word2',options:O(['Salzwasser','Süßwasser']),ans:a,hint:()=>'Nur das Meer ist salzig.'};}
+  if(lv<2){const ch=['die Pfütze','der Teich','der See','das Meer'];const it=lv===0?shuffle(ch.slice()).slice(0,3).sort((a,b)=>ch.indexOf(a)-ch.indexOf(b)):ch;
+    return {prompt:'Ordne von <b>klein</b> nach <b>groß</b>.',type:'order',ordCls:'sm',items:shuffle(it.map(x=>({html:x,k:x}))),ans:it,legend:'Tippe der Reihe nach an: zuerst das kleinste Gewässer.',hint:'Die Pfütze ist am kleinsten, das Meer am größten.'};}
+  const it=['die Quelle','der Bach','der Fluss','das Meer'];return {prompt:'Welchen Weg nimmt das Wasser? Ordne.',type:'order',ordCls:'sm',items:shuffle(it.map(x=>({html:x,k:x}))),ans:it,legend:'Tippe der Reihe nach an: Wo beginnt das Wasser?',hint:'Das Wasser kommt aus der Quelle und fließt am Ende ins Meer.'};}
+function needTask(lv,i){const f=i%3;
+  if(f===0){const n=[4,6,8][lv],k=[2,3,4][lv];const ok=shuffle(NEED.filter(x=>x[2])).slice(0,k),no=shuffle(NEED.filter(x=>!x[2])).slice(0,n-k);
+    return {prompt:'Wofür brauchst du <b>Wasser</b>? Tippe alles an.',type:'tap',unit:'sm',tokens:shuffle([...ok,...no].map(x=>({html:x[0]+' '+x[1],ok:x[2]}))),hint:()=>'Überlege: Läuft dabei Wasser?'};}
+  if(f===1){
+    const t=uniq(()=>pick(TRINK));return {prompt:'Wie nimmt <b>'+t[1]+'</b> Wasser auf?',pic:()=>emo(t[0]),type:'choice',optCls:'word2',options:O(mix(t[2],TRINKW,[2,3,4][lv])),ans:t[2],hint:()=>'Pflanzen trinken mit den Wurzeln, der Elefant saugt mit dem Rüssel.'};}
+  const s=uniq(()=>pick(FACT[lv]));return {prompt:'Stimmt das?',pic:()=>sent(s[0],'💧'),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>'Denk an die Merkhilfe.'};}
+function sparTask(lv,i){const f=i%2;
+  if(f===0){const s=uniq(()=>pick(SPAR));const a=s[1]?'spart Wasser 👍':'verschwendet Wasser 👎';return {prompt:'Spart das Wasser?',pic:()=>sent(s[0],s[2]),type:'choice',optCls:'word2',options:O(['spart Wasser 👍','verschwendet Wasser 👎']),ans:a,hint:()=>'Läuft hier unnötig Wasser weg?'};}
+  if(lv===0){const p=uniq(()=>pick(MEHR));return {prompt:'Was braucht <b>mehr</b> Wasser?',type:'choice',optCls:'sentopt',options:O(shuffle(p.slice())),ans:p[0],hint:()=>'Wo läuft das Wasser länger?'};}
+  const n=lv===1?6:8,k=lv===1?3:4;const ok=shuffle(SPART.filter(x=>x[1])).slice(0,k),no=shuffle(SPART.filter(x=>!x[1])).slice(0,n-k);
+  return {prompt:'Tippe alle <b>Spar-Tipps</b> an.',type:'tap',unit:'sm',tokens:shuffle([...ok,...no].map(x=>({html:x[0],ok:x[1]}))),hint:()=>'Ein Spar-Tipp hilft, weniger Wasser zu verbrauchen.'};}
+function zuTask(lv,i){const f=i%3;const opts=lv===0?['fest','flüssig']:STL;
+  if(f===0){const z=uniq(()=>pick(opts)),x=pick(ZU[z]);return {prompt:'Wie ist das Wasser hier? <b>'+x[1]+'</b>',pic:()=>emo(x[0]),type:'choice',optCls:'word2',options:opts.map(s=>({html:(lv===0?STE:STH)[s],val:s})),ans:z,hint:()=>'Fest: Eis. Flüssig: Wasser. Gasförmig: Wasserdampf.'};}
+  if(f===1){const z=pick(opts);const n=[4,6,8][lv],k=[2,2,3][lv];const ok=shuffle(ZU[z].slice()).slice(0,k);const rest=shuffle(opts.filter(s=>s!==z).flatMap(s=>ZU[s])).slice(0,n-k);
+    return {prompt:'Tippe alles an, was <b>'+z+'</b> ist.',type:'tap',unit:'sm',tokens:shuffle([...ok.map(x=>({html:x[0]+' '+NOM(x[1]),ok:1})),...rest.map(x=>({html:x[0]+' '+NOM(x[1]),ok:0}))]),hint:()=>'Schau in die Merkhilfe.'};}
+  const pool=ZD.filter(d=>d[2]<=lv&&opts.includes(d[1]));const d=uniq(()=>pick(pool));return {prompt:'Welcher Zustand ist das?',pic:()=>sent(d[0],'💧'),type:'choice',optCls:'word2',options:opts.map(s=>({html:(lv===0?STE:STH)[s],val:s})),ans:d[1],hint:()=>'Kann man es anfassen? Fließt es? Steigt es auf?'};}
+const VEASY={schmelzen:'Eis wird zu Wasser.',gefrieren:'Wasser wird zu Eis.',verdunsten:'Wasser wird zu Dampf.',kondensieren:'Dampf wird zu Tropfen.'};
+function verTask(lv,i){const f=i%2;const W=lv===0?['schmelzen','gefrieren']:lv===1?['schmelzen','gefrieren','verdunsten']:VW;
+  if(f===0){const v=uniq(()=>pick(VER.filter(x=>W.includes(x[1]))));
+    if(lv===0)return {prompt:'Was passiert hier mit dem Wasser?',pic:()=>sent(v[0],v[2]),type:'choice',optCls:'sentopt',options:W.map(w=>({html:VEASY[w],val:w})),ans:v[1],hint:()=>'Wird es warm? Dann wird Eis zu Wasser. Wird es kalt? Dann wird Wasser zu Eis.',after:'Das heißt: '+v[1]+'.'};
+    return {prompt:'Was passiert hier mit dem Wasser?',pic:()=>sent(v[0],v[2]),type:'choice',optCls:'word2',options:O(W.slice()),ans:v[1],hint:()=>'Wird es fest, flüssig oder zu Dampf?'};}
+  if(lv===0){const v=uniq(()=>pick(VER.filter(x=>W.includes(x[1]))));const a=v[3]==='w'?'Wärme ☀️':'Kälte ❄️';return {prompt:'Ist hier <b>Wärme</b> oder <b>Kälte</b> im Spiel?',pic:()=>sent(v[0],v[2]),type:'choice',optCls:'word2',options:O(['Wärme ☀️','Kälte ❄️']),ans:a,hint:()=>'Eis schmilzt, wenn es warm wird. Wasser gefriert, wenn es kalt wird.'};}
+  const w=uniq(()=>pick(W));return {prompt:'Wie heißt das?',pic:()=>'<div class="emo">'+VPIC[w]+'</div><div class="sent">'+VTXT[w]+'</div>',type:'choice',optCls:'word2',options:O(W.slice()),ans:w,hint:()=>'Schau auf die Pfeile: Woraus wird was?'};}
+function kreisTask(lv,i){const f=i%3;
+  if(f===0){const n=[3,4,6][lv];const st=lv===2?0:R(0,5);const it=[];for(let k=0;k<n;k++)it.push(KR[(st+k)%6]);
+    return {prompt:'Ordne den Wasserkreislauf.',type:'order',ordCls:'sm',items:shuffle(it.map(x=>({html:x[0]+' '+x[1],k:x[1]}))),ans:it.map(x=>x[1]),legend:'Tippe der Reihe nach an. Zum Zurücknehmen unten auf ein Feld tippen.',hint:'Die Sonne wärmt, dann Dampf, dann Wolken, dann Regen.'};}
+  if(f===1){
+    if(lv<2){const k=uniq(()=>R(0,5));const nx=KR[(k+1)%6];return {prompt:'Was passiert als Nächstes?',pic:()=>sent(KR[k][1],KR[k][0]),type:'choice',optCls:'sentopt',options:mix(nx[1],KR.map(x=>x[1]).filter(x=>x!==KR[k][1]),3).map(x=>({html:x,val:x})),ans:nx[1],hint:()=>'Denk an den Kreis: Sonne, Dampf, Wolke, Regen, Fluss, Meer.'};}
+    const q=uniq(()=>pick(KLUECK));return {prompt:'Welches Wort fehlt?',pic:()=>'<div class="sent">'+q[0].replace('___','<span class="gap">___</span>')+'</div>',type:'choice',optCls:'word2',options:O(mix(q[1],q[2],4)),ans:q[1],hint:()=>'Lies den Satz mit jedem Wort.'};}
+  const k=uniq(()=>R(1,lv===0?3:4));return {prompt:'Was passiert bei Nummer <b>'+k+'</b>?',pic:()=>kreisSVG(k),type:'choice',optCls:'sentopt',options:O(mix(KNUM[k],Object.values(KNUM),lv===0?3:4)),ans:KNUM[k],hint:()=>'Folge den Pfeilen: vom Meer nach oben, zur Wolke, Regen, zurück ins Meer.'};}
+function schTask(lv,i){const f=i%3;const pool=SCH.filter(x=>lv===2||!x[3]);
+  if(f===0||(f===2&&lv===0)){const x=uniq(()=>pick(lv===2?SCH.filter(y=>y[3]||Math.random()<.4):pool));const a=x[2]?'schwimmt':'sinkt';return {prompt:'Schwimmt oder sinkt <b>'+x[1]+'</b>?',pic:()=>emo(x[0]),type:'choice',optCls:'word2',options:O(['schwimmt','sinkt']),ans:a,hint:()=>'Holz und leichte Dinge schwimmen, Metall und Steine sinken.',after:x[1][0].toUpperCase()+x[1].slice(1)+' '+a+'.'};}
+  if(f===1){const z=pick([1,0]);const n=[4,6,8][lv],k=[2,3,4][lv];const ok=shuffle(pool.filter(x=>x[2]===z)).slice(0,k),no=shuffle(pool.filter(x=>x[2]!==z)).slice(0,n-k);
+    return {prompt:'Tippe alles an, was <b>'+(z?'schwimmt':'sinkt')+'</b>.',type:'tap',unit:'sm',tokens:shuffle([...ok.map(x=>({html:x[0]+' '+NOM(x[1]),ok:1})),...no.map(x=>({html:x[0]+' '+NOM(x[1]),ok:0}))]),hint:()=>'Denk an das Material: Holz, Metall, Stein, Luft?'};}
+  const s=uniq(()=>pick(SFACT[lv]));return {prompt:'Stimmt das?',pic:()=>sent(s[0],'🛥️'),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>'Denk an das Experiment mit der Knete.'};}
+function loesTask(lv,i){const f=i%3;const pool=LOES.filter(x=>lv>0||!x[3]);
+  if(f===0){const x=uniq(()=>pick(pool));const a=x[2]?'Ja, es löst sich auf.':'Nein, es löst sich nicht auf.';return {prompt:'Löst sich <b>'+x[1]+'</b> im Wasser auf?',pic:()=>emo(x[0]),type:'choice',optCls:'sentopt',options:O(['Ja, es löst sich auf.','Nein, es löst sich nicht auf.']),ans:a,hint:()=>'Zucker und Salz lösen sich auf. Sand, Öl und Steine nicht.'};}
+  if(f===1){const n=[4,6,8][lv],k=[2,2,3][lv];const ok=shuffle(pool.filter(x=>x[2])).slice(0,k),no=shuffle(pool.filter(x=>!x[2])).slice(0,n-k);
+    return {prompt:'Tippe alles an, was sich im Wasser <b>auflöst</b>.',type:'tap',unit:'sm',tokens:shuffle([...ok,...no].map(x=>({html:x[0]+' '+NOM(x[1]),ok:x[2]}))),hint:()=>'Was verschwindet beim Umrühren?'};}
+  const s=uniq(()=>pick(LFACT[lv]));return {prompt:'Stimmt das?',pic:()=>sent(s[0],'🥄'),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>'Denk an das Experiment mit Zucker, Salz und Sand.'};}
+function wortTask(lv,i){const f=i%3;
+  if(f===0){const z=uniq(()=>pick(ZW));const w=NOM(z[4]);
+    if(lv===0){const wr=ZW.filter(y=>y!==z).flatMap(y=>[z[1]+y[3].toLowerCase(),y[1]+z[3].toLowerCase()]).filter(x=>!ZW.some(y=>NOM(y[4])===x));
+      return {prompt:'Welches Wort entsteht?',pic:()=>'<div class="emo" style="font-size:4rem">'+z[0]+' + '+z[2]+'</div><div class="word"><span class="wN">'+z[1]+'</span> + <span class="wN">'+z[3]+'</span></div>',type:'choice',optCls:'word2 cN',options:O(mix(w,shuffle(ZW.filter(y=>y!==z).map(y=>NOM(y[4]))),3)),ans:w,hint:()=>'Setze die beiden Wörter zusammen.'};}
+    if(lv===1)return {prompt:'Welcher Artikel passt zu <b>'+w+'</b>?',pic:()=>'<div class="emo" style="font-size:4rem">'+z[0]+' + '+z[2]+'</div>',type:'choice',optCls:'word2 cT',options:O(['der','die','das']),ans:ART(z[4]),hint:()=>'Das letzte Wort bestimmt den Artikel: '+ART(z[4])+' '+z[3]+'.',after:z[4]};
+    const pr=z[1]+' + '+z[3];const wr=shuffle(ZW.filter(y=>y!==z&&NOM(y[4])!==w)).slice(0,3).map(y=>y[1]+' + '+y[3]).filter(x=>x!==pr);
+    return {prompt:'Aus welchen zwei Wörtern besteht <b>'+w+'</b>?',type:'choice',optCls:'word2',options:O(shuffle(uniqArr([pr,...wr]).slice(0,4))),ans:pr,hint:()=>'Zerlege das lange Wort in zwei Teile.'};}
+  if(f===1){const s=uniq(()=>pick(SIL[lv]));const syl=s[0].split('-');return {prompt:'Lege die Silben in die richtige Reihenfolge.',pic:()=>emo(s[1]),type:'order',what:'Silben',items:shuffle(syl.map((x,k)=>({html:x,k:k+x}))),ans:syl.map((x,k)=>k+x),hint:'Sprich das Wort langsam und schwinge mit.',after:syl.join('')};}
+  const q=uniq(()=>pick(LUECK));return {prompt:'Welches Wort passt in die Lücke?',pic:()=>'<div class="sent">'+q[0].replace('___','<span class="gap">___</span>')+'</div>',type:'choice',optCls:'word2 cN',options:O(shuffle([q[1],...q[2]])),ans:q[1],hint:()=>'Lies den Satz mit jedem Wort.'};}
+
+
+/* ---------- Wassertiere ---------- */
+const WT=[['🐋','der Wal','meer'],['🦈','der Hai','meer'],['🪼','die Qualle','meer'],['⭐','der Seestern','meer'],['🦀','die Krabbe','meer'],['🦭','die Robbe','meer'],['🐬','der Delfin','meer'],['🐙','der Tintenfisch','meer'],
+ ['🐟','die Forelle','suess'],['🐟','der Hecht','suess'],['🐠','der Karpfen','suess'],['🦞','der Flusskrebs','suess'],
+ ['🐸','der Frosch','beides'],['🦆','die Ente','beides'],['🦫','der Biber','beides'],['🦦','der Otter','beides'],['🦢','der Schwan','beides'],
+ ['🐕','der Hund','land'],['🐈','die Katze','land'],['🐎','das Pferd','land'],['🐄','die Kuh','land'],['🐁','die Maus','land'],['🦊','der Fuchs','land']];
+const WOH={meer:'im Meer',suess:'im See oder Fluss',beides:'im Wasser und an Land'};
+const FROSCH=[['Froschlaich','der Laich'],['Kaulquappe','die Kaulquappe'],['Kaulquappe mit Hinterbeinen','Kaulquappe mit Hinterbeinen'],['Kaulquappe mit vier Beinen','Kaulquappe mit vier Beinen'],['Frosch','der Frosch']];
+const WTQ={0:[['Womit schwimmt der Fisch?','mit den Flossen',['mit den Beinen','mit den Flügeln']],['Was hat der Fisch auf der Haut?','Schuppen',['Federn','Fell']],['Was legt der Frosch ins Wasser?','Eier',['Steine','Blätter']],['Was hat die Ente zwischen den Zehen?','Schwimmhäute',['Federn','Krallen']],['Wo atmet der Fisch?','unter Wasser',['nur an Land','in der Luft']]],
+ 1:[['Womit atmet der Fisch?','mit den Kiemen',['mit der Lunge','mit der Nase']],['Warum kommt der Wal nach oben?','zum Luftholen',['zum Schlafen','zum Fressen']],['Woraus schlüpfen die Kaulquappen?','aus dem Laich',['aus dem Nest','aus der Höhle']],['Wozu hat die Ente Schwimmhäute?','zum Paddeln',['zum Fliegen','zum Graben']],['Was schützt die Haut der Fische?','Schuppen',['Fell','Federn']]],
+ 2:[['Der Wal ist kein Fisch. Er ist ein …','Säugetier',['Vogel','Lurch']],['Frösche leben im Wasser und an Land. Sie sind …','Amphibien (Lurche)',['Fische','Säugetiere']],['Fische atmen den Sauerstoff im Wasser mit den …','Kiemen',['Flossen','Schuppen']],['Die Kaulquappe ist die … des Frosches.','Larve',['Mutter','Puppe']],['Das Wasser wird schmutzig. Was passiert mit den Fischen?','Sie werden krank.',['Sie wachsen schneller.','Nichts.']]]};
+function tierTask(lv,i){const f=i%3;
+  if(f===0){let pool,opts;
+    if(lv===0){pool=WT.filter(x=>x[2]!=='beides');opts=['im Wasser','an Land'];const x=uniq(()=>pick(pool));const a=x[2]==='land'?'an Land':'im Wasser';return {prompt:'Wo lebt <b>'+x[1]+'</b>?',pic:()=>emo(x[0]),type:'choice',optCls:'word2',options:O(opts),ans:a,hint:()=>'Kann das Tier im Wasser leben?'};}
+    pool=WT.filter(x=>lv===1?(x[2]==='meer'||x[2]==='suess'):x[2]!=='land');opts=lv===1?[WOH.meer,WOH.suess]:[WOH.meer,WOH.suess,WOH.beides];const x=uniq(()=>pick(pool));
+    return {prompt:'Wo lebt <b>'+x[1]+'</b>?',pic:()=>emo(x[0]),type:'choice',optCls:'word2',options:O(opts),ans:WOH[x[2]],hint:()=>'Im Meer ist Salzwasser. Im See und im Fluss ist Süßwasser.'};}
+  if(f===1){const it=lv===0?[FROSCH[0],FROSCH[1],FROSCH[4]]:lv===1?[FROSCH[0],FROSCH[1],FROSCH[3],FROSCH[4]]:FROSCH;
+    return {prompt:'Wie wird aus dem Laich ein Frosch? Ordne.',type:'order',ordCls:'sm',items:shuffle(it.map(x=>({html:x[1],k:x[0]}))),ans:it.map(x=>x[0]),legend:'Tippe der Reihe nach an: Was kommt zuerst?',hint:'Zuerst der Laich, dann die Kaulquappe, die Beine wachsen, zum Schluss der Frosch.'};}
+  const q=uniq(()=>pick(WTQ[lv]));return {prompt:'Was ist richtig?',pic:()=>sent(q[0],'🐟'),type:'choice',optCls:'word2',options:O(mix(q[1],q[2],3)),ans:q[1],hint:()=>'Schau in die Merkhilfe.'};}
+
+/* ---------- Experimente zum Nachmachen ---------- */
+const EXP=[
+ {t:'Schwimmt die Knete?',e:'🟫',m:'Schüssel mit Wasser, Knete',s:['Forme eine Kugel und lege sie ins Wasser.','Forme aus der Knete ein Boot und lege es ins Wasser.'],q:'Was passiert mit dem Knetboot?',a:'Es schwimmt.',w:['Es sinkt.','Es löst sich auf.'],x:'Die Kugel sinkt. Das Boot verdrängt mehr Wasser und schwimmt.',lv:0},
+ {t:'Eis in der Hand',e:'🧊',m:'Eiswürfel, Teller',s:['Lege einen Eiswürfel auf den Teller.','Stelle ihn in die Sonne oder halte ihn in der Hand.'],q:'Was passiert mit dem Eiswürfel?',a:'Er schmilzt.',w:['Er wird größer.','Er bleibt gleich.'],x:'Wärme lässt das Eis schmelzen. Aus Eis wird Wasser.',lv:0},
+ {t:'Wasser hat keine Form',e:'🫙',m:'Wasser, verschiedene Gefäße',s:['Gieße das Wasser in ein Glas.','Gieße es danach in eine Schale und in eine Flasche.'],q:'Welche Form hat das Wasser?',a:'die Form vom Gefäß',w:['immer eine Kugel','immer ein Würfel'],x:'Flüssiges Wasser fließt und passt sich jedem Gefäß an.',lv:0},
+ {t:'Zucker verschwindet',e:'🍬',m:'zwei Gläser, kaltes und warmes Wasser, Zucker, Löffel',s:['Gib in jedes Glas einen Löffel Zucker.','Rühre in beiden Gläsern gleich lang um.'],q:'Wo löst sich der Zucker schneller auf?',a:'im warmen Wasser',w:['im kalten Wasser','gar nicht'],x:'In warmem Wasser löst sich Zucker schneller auf.',lv:1},
+ {t:'Die Pfütze wird kleiner',e:'☀️',m:'eine Pfütze, Kreide',s:['Male mit Kreide einen Kreis um die Pfütze.','Schau nach ein paar Stunden Sonne wieder nach.'],q:'Was siehst du?',a:'Die Pfütze ist kleiner.',w:['Die Pfütze ist größer.','Die Pfütze ist gefroren.'],x:'Die Sonne wärmt das Wasser. Es verdunstet.',lv:1},
+ {t:'Schmutziges Wasser filtern',e:'☕',m:'Glas, Kaffeefilter, Wasser mit Erde',s:['Lege den Filter auf das Glas.','Gieße das schmutzige Wasser langsam hinein.'],q:'Wie sieht das Wasser danach aus?',a:'Es ist klarer.',w:['Es ist schmutziger.','Es ist weg.'],x:'Die Erde bleibt im Filter hängen. Trinken darf man das Wasser trotzdem nicht!',lv:1},
+ {t:'Die kalte Flasche schwitzt',e:'🍾',m:'Flasche aus dem Kühlschrank',s:['Stelle die kalte Flasche auf den Tisch.','Warte ein paar Minuten.'],q:'Was siehst du außen an der Flasche?',a:'Wassertropfen',w:['Eis','Salz'],x:'Der Wasserdampf in der Luft kühlt an der Flasche ab und kondensiert zu Tropfen.',lv:2},
+ {t:'Salz kommt zurück',e:'🧂',m:'Salz, Wasser, Teller',s:['Löse Salz in etwas Wasser auf.','Gieße es auf einen Teller und stelle ihn ein paar Tage auf die Heizung.'],q:'Was bleibt auf dem Teller übrig?',a:'Salz',w:['Zucker','nichts'],x:'Das Wasser verdunstet. Das Salz bleibt als Kristalle übrig.',lv:2},
+ {t:'Eis braucht Platz',e:'🥤',m:'Plastikbecher, Wasser, Gefrierfach',s:['Fülle den Becher bis zum Rand mit Wasser.','Stelle ihn über Nacht ins Gefrierfach.'],q:'Was siehst du am nächsten Morgen?',a:'Das Eis ragt über den Rand.',w:['Der Becher ist halb leer.','Das Wasser ist noch flüssig.'],x:'Wenn Wasser gefriert, dehnt es sich aus. Eis braucht mehr Platz als Wasser.',lv:2}];
+function expCard(x){return '<div class="expc"><div class="expt">'+x.e+' '+x.t+'</div><div><b>Das brauchst du:</b> '+x.m+'</div><ol>'+x.s.map(s=>'<li>'+s+'</li>').join('')+'</ol><div class="expq">'+x.q+'</div></div>';}
+function expTask(lv,i){const x=uniq(()=>pick(EXP.filter(e=>e.lv<=lv&&(lv===0||e.lv>=lv-1))));
+  return {prompt:'Was vermutest du?',pic:()=>expCard(x),type:'choice',optCls:'sentopt',options:O(lv===0?shuffle([x.a,x.w[0]]):shuffle([x.a,...x.w])),ans:x.a,hint:()=>'Überlege, was du schon über Wasser weißt.',after:x.x};}
+
+/* ---------- Merkhilfen ---------- */
+const MERK={
+tier:SYM('tropfen','sym')+' <b>Im Meer</b> (Salzwasser): Wal, Hai, Delfin, Qualle, Seestern · <b>Im See oder Fluss</b> (Süßwasser): Forelle, Hecht, Karpfen<br><b>Im Wasser und an Land:</b> Frosch, Ente, Biber, Otter<br>Fische schwimmen mit <b>Flossen</b>, atmen mit <b>Kiemen</b> und haben <b>Schuppen</b>. Laich → Kaulquappe → Frosch',
+tier_0:SYM('tropfen','sym')+' Fische, Wale und Quallen leben <b>im Wasser</b>. Hund, Katze und Pferd leben <b>an Land</b>.<br>Fische schwimmen mit <b>Flossen</b>. Aus den Froscheiern (<b>Laich</b>) werden <b>Kaulquappen</b>, dann <b>Frösche</b>.',
+tier_2:SYM('tropfen','sym')+' Fische atmen mit <b>Kiemen</b>. Der <b>Wal</b> und der Delfin sind <b>Säugetiere</b>: Sie atmen mit einer Lunge und holen oben Luft.<br>Frösche sind <b>Amphibien (Lurche)</b>: Laich → <b>Larve</b> (Kaulquappe) → Frosch. Schmutziges Wasser macht Wassertiere krank.',
+exp:SYM('lupe','sym')+' <b>So forsche ich:</b> 1. Frage stellen · 2. <b>Vermuten</b>: Was passiert? · 3. Ausprobieren und genau beobachten · 4. Ergebnis aufschreiben: Hatte ich recht?',
+exp_2:SYM('lupe','sym')+' <b>So forsche ich:</b> 1. Frage · 2. <b>Vermutung</b> · 3. <b>Versuch</b> durchführen · 4. <b>Beobachtung</b> · 5. <b>Ergebnis</b>: Stimmt meine Vermutung?<br>Wichtige Wörter: schmelzen, gefrieren, verdunsten, kondensieren, auflösen, filtern',
+zu_0:SYM('eis','sym')+' Wasser kann so sein:<br>🧊 <b>fest</b>: hart wie Eis und Schnee · 💧 <b>flüssig</b>: es fließt, wie Wasser im Glas · 💨 <b>gasförmig</b>: Dampf, er steigt nach oben',
+ver_0:SYM('eis','sym')+' Wird es <b>warm</b> ☀️: Eis wird zu Wasser. Das heißt <b>schmelzen</b>.<br>Wird es <b>kalt</b> ❄️: Wasser wird zu Eis. Das heißt <b>gefrieren</b>.',
+kreis_0:SYM('tropfen','sym')+' Die <b>Sonne</b> wärmt das Wasser. Es steigt als Dampf nach oben. Oben wird es zu <b>Wolken</b>. Aus den Wolken <b>regnet</b> es. Das Wasser fließt zurück ins <b>Meer</b>. Und alles geht von vorn los.',
+kreis_2:SYM('tropfen','sym')+' Das Wasser <b>verdunstet</b> durch die Wärme der Sonne. Oben <b>kondensiert</b> der Wasserdampf zu Tröpfchen: Es entstehen <b>Wolken</b>. Regen, Schnee und Hagel heißen <b>Niederschlag</b>. Ein Teil <b>versickert</b> im Boden und wird zu <b>Grundwasser</b>, der Rest fließt über Bäche und Flüsse ins Meer.',
+sch_0:SYM('lupe','sym')+' <b>Schwimmt</b> oben: Holz, Korken, Ball, Feder · <b>Sinkt</b> nach unten: Stein, Nagel, Schlüssel, Münze<br>Eine Knetkugel sinkt. Ein Knetboot schwimmt.',
+loes_0:SYM('lupe','sym')+' <b>Zucker</b> und <b>Salz</b> verschwinden im Wasser. Man schmeckt sie aber noch.<br><b>Sand</b> und Steine sinken nach unten. <b>Öl</b> schwimmt oben.',
+gew_0:SYM('tropfen','sym')+' Wasser, das <b>fließt</b>: Bach, Fluss, Wasserfall · Wasser, das <b>still steht</b>: Pfütze, Teich, See<br>Das <b>Meer</b> ist riesig und salzig.',
+gew:SYM('tropfen','sym')+' <b>Fließendes Wasser:</b> Quelle, Bach, Fluss, Wasserfall · <b>Stehendes Wasser:</b> Pfütze, Teich, See<br>Das <b>Meer</b> ist riesig und hat <b>Salzwasser</b>. Flüsse, Seen und Bäche haben <b>Süßwasser</b>.<br>Weg des Wassers: Quelle → Bach → Fluss → Meer',
+need:SYM('tropfen','sym')+' <b>Alle Lebewesen brauchen Wasser:</b> Menschen, Tiere und Pflanzen.<br>Wir brauchen Wasser zum Trinken, Kochen, Waschen, Putzen und Gießen.<br>Pflanzen nehmen Wasser mit den <b>Wurzeln</b> auf. Am besten trinkst du jeden Tag <b>Wasser</b>.',
+spar:SYM('tropfen','sym')+' <b>Wasser ist kostbar.</b> So sparst du: Hahn beim Zähneputzen zudrehen · kurz duschen statt baden · Spartaste an der Toilette · Regenwasser zum Gießen · tropfende Hähne reparieren lassen',
+zu:SYM('eis','sym')+' Wasser gibt es in <b>drei Zuständen</b>:<br>🧊 <b>fest</b> = Eis, Schnee (ab 0 °C abwärts) · 💧 <b>flüssig</b> = Wasser · 💨 <b>gasförmig</b> = Wasserdampf<br>Wasser <b>verdunstet bei jeder Temperatur</b>, mit Wärme schneller. Bei <b>100 °C kocht</b> es und verdampft ganz schnell.',
+ver:SYM('eis','sym')+' <b>schmelzen:</b> Eis → Wasser (über 0 °C) · <b>gefrieren:</b> Wasser → Eis (bei 0 °C)<br><b>verdunsten:</b> Wasser → Wasserdampf (bei jeder Temperatur, mit Wärme schneller; bei 100 °C kocht es) · <b>kondensieren:</b> Wasserdampf → Wassertropfen (Abkühlen)',
+kreis:SYM('tropfen','sym')+' <b>Der Wasserkreislauf:</b> Die Sonne erwärmt das Wasser → es <b>verdunstet</b> → oben kühlt der Dampf ab, es bilden sich <b>Wolken</b> → es <b>regnet</b> → das Wasser fließt in Bäche und Flüsse → zurück ins <b>Meer</b>. Dann beginnt alles von vorn.',
+sch:SYM('lupe','sym')+' <b>Schwimmt:</b> Holz, Kork, Luft, Wachs, Eis, Plastik mit Luft darin · <b>Sinkt:</b> Metall, Stein, Glas<br>Auch die <b>Form</b> ist wichtig: Eine Knetkugel sinkt, ein Knetboot schwimmt.',
+loes:SYM('lupe','sym')+' <b>Löst sich auf:</b> Zucker, Salz, Brausepulver – man sieht es nicht mehr, aber man <b>schmeckt</b> es noch.<br><b>Löst sich nicht auf:</b> Sand, Steine, Reis (sinken nach unten), Öl (schwimmt oben).<br>Warmes Wasser und Umrühren helfen beim Auflösen.',
+wort:SYM('abc','sym')+' <b>Zusammengesetzte Nomen:</b> <span class="wN">Regen</span> + <span class="wN">Schirm</span> = <span class="wN">Regenschirm</span>. Das <b>letzte Wort</b> bestimmt den Artikel: <span class="wT">der</span> Schirm → <span class="wT">der</span> Regenschirm.<br><b>Silben</b> schwingen: Was-ser-hahn · Re-gen-bo-gen'};
+
+const ST=[
+{t:'Wo gibt es Wasser?',g:'Wasser um uns',d:'Meer, See, Fluss, Bach, Teich …',m:'gew',icon:'🌊 🏞️',gen:[i=>gewTask(0,i),i=>gewTask(1,i),i=>gewTask(2,i)]},
+{t:'Wofür brauchen wir Wasser?',g:'Wasser um uns',d:'Menschen, Tiere, Pflanzen',m:'need',icon:'🥤 🌻 🐟',gen:[i=>needTask(0,i),i=>needTask(1,i),i=>needTask(2,i)]},
+{t:'Wassertiere',g:'Wasser um uns',d:'Wer lebt wo? Vom Laich zum Frosch',m:'tier',icon:'🐟 🐸 🐋',gen:[i=>tierTask(0,i),i=>tierTask(1,i),i=>tierTask(2,i)]},
+{t:'Wasser sparen',g:'Wasser um uns',d:'Was spart, was verschwendet?',m:'spar',icon:'🚰 👍',gen:[i=>sparTask(0,i),i=>sparTask(1,i),i=>sparTask(2,i)]},
+{t:'Fest, flüssig, gasförmig',g:'Wasser verändert sich',d:'Eis, Wasser, Wasserdampf',m:'zu',icon:'🧊 💧 💨',gen:[i=>zuTask(0,i),i=>zuTask(1,i),i=>zuTask(2,i)]},
+{t:'Wasser verwandelt sich',g:'Wasser verändert sich',d:'schmelzen, gefrieren, verdunsten, kondensieren',m:'ver',icon:'🧊 → 💧',gen:[i=>verTask(0,i),i=>verTask(1,i),i=>verTask(2,i)]},
+{t:'Der Wasserkreislauf',g:'Wasser verändert sich',d:'Sonne, Wolke, Regen, Meer',m:'kreis',icon:'☀️ ☁️ 🌧️',gen:[i=>kreisTask(0,i),i=>kreisTask(1,i),i=>kreisTask(2,i)]},
+{t:'Schwimmt oder sinkt es?',g:'Wasser erforschen',d:'vermuten und prüfen',m:'sch',icon:'🦆 🪨',gen:[i=>schTask(0,i),i=>schTask(1,i),i=>schTask(2,i)]},
+{t:'Löst es sich auf?',g:'Wasser erforschen',d:'Zucker, Salz, Sand, Öl',m:'loes',icon:'🧂 🥄',gen:[i=>loesTask(0,i),i=>loesTask(1,i),i=>loesTask(2,i)]},
+{t:'Experimente zum Nachmachen',g:'Wasser erforschen',d:'Vermuten, ausprobieren, beobachten',m:'exp',icon:'🧪 💧',gen:[i=>expTask(0,i),i=>expTask(1,i),i=>expTask(2,i)]},
+{t:'Wörter rund ums Wasser',g:'Wörter rund ums Wasser',d:'Nomen zusammensetzen, Silben, Lücken',m:'wort',icon:'Regen + Schirm',gen:[i=>wortTask(0,i),i=>wortTask(1,i),i=>wortTask(2,i)]}
+];
+const GROUPS=['Wasser um uns','Wasser verändert sich','Wasser erforschen','Wörter rund ums Wasser'];
+const GSYM={'Wasser um uns':'tropfen','Wasser verändert sich':'eis','Wasser erforschen':'lupe','Wörter rund ums Wasser':'abc'};
+const LV=['leicht','mittel','schwer'];
+function merkOf(k){const l=(typeof S!=='undefined'&&S&&S.lv!=null)?S.lv:0;return MERK[k+'_'+l]||MERK[k];}
+function colorize(t,m){}
+function doneColor(){}
+
+/* ---------- Sprache ---------- */
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;const v=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));if(v.length)u.voice=v[0];speechSynthesis.speak(u);}catch(e){}}
+function plain(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/[👧👦]/gu,'');}
+
+/* ---------- Anzeige ---------- */
+let cur=null;
+function renderTask(t,report0,merkKey,showMerk){S0.help=showMerk?1:0;cur={t:t};if(!t._col){colorize(t,merkKey);t._col=1;}
+  const report=(ok,h)=>{report0(ok,h);if(ok)doneColor();};
+  const fb=$('#fb');fb.className='';fb.textContent='';
+  const pr=$('#prompt');pr.innerHTML='';const sp=el('button','spk','&#128264;');sp.title='Vorlesen';sp.onclick=()=>say(t.say?plain(t.prompt)+' '+t.say:plain(t.prompt));pr.appendChild(sp);pr.appendChild(el('span','',t.prompt));
+  $('#help').innerHTML=showMerk&&merkOf(merkKey)?'<div class="merk">'+merkOf(merkKey)+'</div>':'';
+  $('#pic').innerHTML=t.pic?t.pic():'';
+  const A=$('#answer');A.innerHTML='';
+  if(t.type==='choice'){const o=el('div','opts');t.options.forEach(op=>{const b=el('button','opt '+(t.optCls||''),op.html);b.onclick=()=>{if(cur.locked()||b.classList.contains('bad'))return;if(op.val===t.ans){b.classList.add('good');report(true);}else{b.classList.add('bad');report(false,t.hint?t.hint(op.val):'Schau noch einmal genau.');}};o.appendChild(b);});A.appendChild(o);cur.check=null;}
+  else if(t.type==='tap'){const box=el('div','taps '+t.unit);cur.sel=t.tokens.map(()=>false);cur.btns=[];
+    t.tokens.forEach((tk,k)=>{const b=el('button','tapb',tk.html);b.onclick=()=>{if(cur.locked())return;cur.sel[k]=!cur.sel[k];b.classList.toggle('on',cur.sel[k]);b.classList.remove('bad');};box.appendChild(b);cur.btns.push(b);});
+    if(t.tail)box.appendChild(el('span','tail',t.tail));A.appendChild(box);
+    const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;if(!cur.sel.some(Boolean)){fb.className='warn';fb.textContent='Tippe zuerst an.';return;}
+      const wrong=t.tokens.map((tk,k)=>cur.sel[k]&&!tk.ok);const miss=t.tokens.filter((tk,k)=>tk.ok&&!cur.sel[k]).length;
+      if(!wrong.some(Boolean)&&!miss){cur.btns.forEach((b,k)=>{if(cur.sel[k])b.classList.add('good');});report(true);return;}
+      cur.btns.forEach((b,k)=>{if(wrong[k]){b.classList.add('bad');cur.sel[k]=false;b.classList.remove('on');}});
+      report(false,(wrong.some(Boolean)?'Ein Wort passt nicht. ':'')+(miss?'Es fehlt noch '+(miss===1?'eins':'etwas')+'. ':'')+(t.hint?t.hint():''));};
+    ck.onclick=cur.check;}
+  else if(t.type==='custom'){const box=el('div','custom');A.appendChild(box);const m=t.mount(box);cur.custom=m;const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;const r=m.check();if(r.ok)report(true);else report(false,r.hint);};ck.onclick=cur.check;}
+  else{const slots=el('div','slots '+(t.ordCls||''));const pool=el('div','opts '+(t.ordCls||''));cur.seq=[];
+    const draw=()=>{slots.innerHTML='';t.ans.forEach((x,k)=>{const s=el('button','slot'+(cur.seq[k]!=null?' full':''),(cur.seq[k]!=null?t.items[cur.seq[k]].html:''));s.onclick=()=>{if(cur.locked()||cur.seq[k]==null)return;cur.seq.splice(k,1);draw();};slots.appendChild(s);});
+      pool.innerHTML='';t.items.forEach((it,k)=>{const b=el('button','opt ord'+(cur.seq.includes(k)?' usedx':''),it.html);b.onclick=()=>{if(cur.locked()||cur.seq.includes(k))return;cur.seq.push(k);draw();};pool.appendChild(b);});};
+    A.appendChild(pool);A.appendChild(slots);A.appendChild(el('div','legend',t.legend||'Tippe der Reihe nach an. Zum Zurücknehmen unten auf ein Feld tippen.'));
+    const ck=el('button','check','Prüfen');A.appendChild(ck);draw();cur.draw=draw;
+    cur.check=()=>{if(cur.locked())return;if(cur.seq.length<t.ans.length){fb.className='warn';fb.textContent='Lege zuerst alle '+(t.what||'Kärtchen')+'.';return;}
+      const got=cur.seq.map(k=>t.items[k].k);if(got.every((x,k)=>x===t.ans[k]))report(true);else{const k=got.findIndex((x,j)=>x!==t.ans[j]);cur.seq=cur.seq.slice(0,k);draw();report(false,'Platz '+(k+1)+' stimmt noch nicht. '+t.hint);}};
+    ck.onclick=cur.check;}
+}
+function solution(){const t=cur.t;if(t.type==='custom')return '<b>'+t.solution+'</b>';if(t.type==='choice')return '<b>'+t.ans+'</b>'+(t.after?' ('+t.after+')':'');if(t.type==='tap')return '<b>'+t.tokens.filter(x=>x.ok).map(x=>x.html).join(', ')+'</b>';return '<b>'+t.ans.join(' – ')+'</b>';}
+function showSolution(){setTimeout(doneColor,0);const t=cur.t;if(t.type==='choice')document.querySelectorAll('#answer .opt').forEach((b,k)=>{if(t.options[k].val===t.ans)b.classList.add('good');});
+  else if(t.type==='tap')cur.btns.forEach((b,k)=>{b.classList.remove('bad','on');if(t.tokens[k].ok)b.classList.add('good');});
+  else if(t.type==='custom')cur.custom.solve();
+  else{cur.seq=t.ans.map(a=>t.items.findIndex(x=>x.k===a));cur.draw();}}
+function solveAuto(){const t=cur.t;if(t.type==='choice'){document.querySelectorAll('#answer .opt')[t.options.findIndex(o=>o.val===t.ans)].click();}
+  else if(t.type==='tap'){t.tokens.forEach((tk,k)=>{if(tk.ok)cur.btns[k].click();});cur.check();}
+  else if(t.type==='custom'){cur.custom.solve();cur.check();}
+  else{t.ans.forEach(a=>{const k=t.items.findIndex(x=>x.k===a);document.querySelectorAll('#answer .opt.ord')[k].click();});cur.check();}}
+function validate(t,tag,errs){
+  if(t.type==='choice'){const vs=t.options.map(o=>o.val);if(!vs.includes(t.ans))errs.push(tag+' Lösung fehlt '+t.ans+' in '+vs);if(new Set(vs).size!==vs.length)errs.push(tag+' doppelt '+vs);if(vs.length<2)errs.push(tag+' zu wenig');
+    vs.forEach(v=>{if(v==null||v===''||/undefined|null|NaN/.test(String(v)))errs.push(tag+' leer '+vs);});}
+  if(t.type==='tap'){if(!t.tokens.some(x=>x.ok))errs.push(tag+' nichts zu tippen');}
+  if(t.type==='order'){if(new Set(t.ans).size!==t.ans.length)errs.push(tag+' Silben doppelt');}
+  if(/undefined|NaN|null/.test(t.prompt+(t.pic?t.pic():'')))errs.push(tag+' Text kaputt: '+t.prompt);}
+
+/* ---------- Werkstatt ---------- */
+const S={lv:0,help:false,st:0,tasks:[],i:0,tries:0,locked:false,res:[],best:{}};
+try{const b=JSON.parse(localStorage.getItem('wa_best')||'{}');if(b&&typeof b==='object')S.best=b;}catch(e){}
+S.hidden=new Set(typeof DEFAULT_HIDDEN!=='undefined'?DEFAULT_HIDDEN:[]);S.edit=false;try{const raw=localStorage.getItem('wa_hidden');if(raw!=null){const h=JSON.parse(raw);if(Array.isArray(h))S.hidden=new Set(h);}}catch(e){}
+function saveHidden(){try{localStorage.setItem('wa_hidden',JSON.stringify([...S.hidden]));}catch(e){}}
+function saveBest(){try{localStorage.setItem('wa_best',JSON.stringify(S.best));}catch(e){}}
+function seg(id,key,cb){document.querySelectorAll(id+' button').forEach(b=>{b.onclick=()=>{S[key]=+b.dataset.v;mark(id,S[key]);cb&&cb();};});mark(id,S[key]);}
+function mark(id,v){document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+v));}
+function buildHome(){const box=$('#stations');box.innerHTML='';$('#editBtn').classList.toggle('on',S.edit);$('#editBtn').textContent=S.edit?'Fertig ✓':'Stationen ein-/ausblenden';$('#editHint').classList.toggle('hidden',!S.edit);
+  GROUPS.forEach(g=>{const ids=ST.map((s,i)=>s.g===g?i:-1).filter(i=>i>=0);if(!S.edit&&ids.every(i=>S.hidden.has(i)))return;
+    const hd=el('div','group',SYM(GSYM[g],'sym')+' '+g);if(S.edit){const allOff=ids.every(i=>S.hidden.has(i));const gb=el('button','plain small',allOff?'Gruppe einblenden':'Gruppe ausblenden');gb.onclick=()=>{ids.forEach(i=>allOff?S.hidden.delete(i):S.hidden.add(i));saveHidden();buildHome();};hd.appendChild(gb);}
+    box.appendChild(hd);const grid=el('div','grid');
+    ST.forEach((s,id)=>{if(s.g!==g)return;const off=S.hidden.has(id);if(off&&!S.edit)return;const b=el('button','st'+(off?' off':''));const best=S.best[id]||{};
+      b.innerHTML='<div class="ic"><span>'+s.icon+'</span></div><b><span class="nr">'+(id+1)+'</span>'+s.t+'</b><small>'+s.d+'</small><div class="stars">'+(S.edit?(off?'🚫 ausgeblendet':'👁 sichtbar'):LV.map((l,k)=>best[k]!=null?l[0].toUpperCase()+': '+'★'.repeat(best[k]):'').filter(Boolean).join('  '))+'</div>';
+      b.onclick=()=>{if(S.edit){off?S.hidden.delete(id):S.hidden.add(id);saveHidden();buildHome();}else start(id,S.lv);};grid.appendChild(b);});box.appendChild(grid);});}
+$('#editBtn').onclick=()=>{S.edit=!S.edit;buildHome();};
+function start(id,lv){S.st=id;S.lv=lv;used=new Set();S.tasks=[];
+  for(let i=0;i<6;i++)S.tasks.push(ST[id].gen[lv](i));
+  S.i=0;S.res=[];$('#home').classList.add('hidden');$('#end').classList.add('hidden');$('#game').classList.remove('hidden');
+  $('#title').innerHTML='<span class="nr" style="display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:2rem;height:2rem;text-align:center;line-height:2rem;font-size:1.1rem;margin-right:.4rem">'+(id+1)+'</span>'+ST[id].t;
+  mark('#gLv',lv);render();}
+function dots(){const d=$('#dots');d.innerHTML='';for(let i=0;i<6;i++){const x=el('i');if(i<S.res.length)x.className=S.res[i];else if(i===S.i)x.className='cur';d.appendChild(x);}}
+function render(){const t=S.tasks[S.i];S.tries=0;S.locked=false;$('#next').disabled=true;renderTask(t,report,ST[S.st].m,S.help);cur.locked=()=>S.locked;dots();}
+const PRAISE=['Super!','Richtig!','Klasse!','Prima!','Toll gemacht!','Stark!'];
+function report(ok,hint){if(S.locked)return;const fb=$('#fb');const t=cur.t;
+  if(ok){S.locked=true;S.res[S.i]=S.tries===0?'star':'ok';fb.className='ok';fb.innerHTML=pick(PRAISE)+(S.tries===0?' ★':'')+(t.after?' <span style="font-weight:normal">'+t.after+'</span>':'');finish();return;}
+  S.tries++;
+  if(S.tries>=3){S.locked=true;S.res[S.i]='miss';fb.className='warn';fb.innerHTML='Schau dir die Lösung an: '+solution();showSolution();finish();return;}
+  fb.className='warn';fb.textContent=hint||'Versuche es noch einmal.';}
+function finish(){dots();const n=$('#next');n.disabled=false;n.textContent=S.i<5?'Weiter →':'Fertig ✓';}
+$('#next').onclick=()=>{if(S.i<5){S.i++;render();}else endRound();};
+function endRound(){const st=S.res.filter(r=>r==='star').length;S.best[S.st]=S.best[S.st]||{};S.best[S.st][S.lv]=Math.max(S.best[S.st][S.lv]||0,st);saveBest();
+  $('#endS').textContent='★'.repeat(st)+'☆'.repeat(6-st);$('#endT').textContent=st>=5?'Super gemacht!':st>=3?'Gut gemacht!':'Geschafft!';
+  $('#endP').textContent=ST[S.st].t+' – '+LV[S.lv]+': '+st+' von 6 Sternen.'+(st>=5&&S.lv<2?' Probier doch die nächste Stufe!':st<3&&S.lv>0?' Tipp: Üb noch einmal oder nimm eine leichtere Stufe.':'');
+  $('#harder').classList.toggle('hidden',S.lv>=2);$('#end').classList.remove('hidden');}
+$('#again').onclick=()=>start(S.st,S.lv);
+$('#harder').onclick=()=>start(S.st,Math.min(2,S.lv+1));
+$('#other').onclick=goHome;$('#homeBtn').onclick=goHome;
+function goHome(){$('#end').classList.add('hidden');$('#game').classList.add('hidden');$('#home').classList.remove('hidden');buildHome();try{speechSynthesis.cancel();}catch(e){}}
+$('#helpBtn').onclick=()=>{S.help=!S.help;S0.help=S.help?1:0;$('#helpBtn').classList.toggle('on',S.help);const t=S.tasks[S.i];const m=merkOf(ST[S.st].m);$('#help').innerHTML=S.help&&m?'<div class="merk">'+m+'</div>':'';$('#pic').innerHTML=t.pic?t.pic():'';};
+$('#fsBtn').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+seg('#sLv','lv');seg('#gLv','lv',()=>start(S.st,S.lv));
+document.addEventListener('keydown',e=>{if($('#game').classList.contains('hidden'))return;if(e.key==='Enter'){if(!$('#next').disabled)$('#next').click();else if(cur&&cur.check)cur.check();}});
+buildHome();
+window.__selftest=function(rounds){rounds=rounds||20;const errs=[];let count=0;const keep=S.best;
+  [false,true].forEach(h=>{S.help=h;ST.forEach((s,id)=>{for(let lv=0;lv<3;lv++)for(let r=0;r<rounds;r++){
+    try{start(id,lv);for(let i=0;i<6;i++){const t=S.tasks[i];count++;const tag=s.t+'/'+LV[lv]+'#'+i;validate(t,tag,errs);
+      if(r%4===3&&t.type==='choice'&&t.options.length>2){const bad=t.options.findIndex(o=>o.val!==t.ans);document.querySelectorAll('#answer .opt')[bad].click();if(S.locked)errs.push(tag+' falsch gesperrt');solveAuto();if(S.res[i]!=='ok')errs.push(tag+' 2. Versuch');}
+      else{solveAuto();if(!S.locked||S.res[i]!=='star')errs.push(tag+' nicht gelöst: '+$('#fb').textContent);}
+      if(i<5){S.i++;render();}}}catch(e){errs.push(s.t+'/'+lv+' '+e.message+' '+e.stack.split('\n')[1]);}
+  }});});S.best={};saveBest();S.hidden=new Set();saveHidden();goHome();return {count:count,errs:errs.slice(0,40),nerr:errs.length};};
+</script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+return {title:"Das weiß ich über Wasser",topics:[
+{icon:"🌊",t:"Wo gibt es Wasser?",r:"Wasser gibt es in <b>Meer, See, Fluss, Bach, Teich, Quelle</b> und <b>Pfütze</b>. Manches Wasser <b>fließt</b>, manches <b>steht still</b>.",
+ ex:["Fließendes Wasser: Quelle, Bach, Fluss, Wasserfall","Stehendes Wasser: Pfütze, Teich, See","Das Meer hat Salzwasser. Seen und Flüsse haben Süßwasser.","Weg des Wassers: Quelle → Bach → Fluss → Meer","Von klein nach groß: Pfütze, Teich, See, Meer"],n:3},
+{icon:"🥤",t:"Wofür brauchen wir Wasser?",r:"<b>Alle Lebewesen</b> brauchen Wasser: Menschen, Tiere und Pflanzen. Ohne Wasser gibt es kein Leben.",
+ ex:["Wir brauchen Wasser zum Trinken, Kochen, Waschen und Putzen.","Pflanzen nehmen Wasser mit den Wurzeln auf.","Der Elefant trinkt mit dem Rüssel.","Unser Körper besteht zu mehr als der Hälfte aus Wasser.","Wasser ist der beste Durstlöscher."],n:3},
+{icon:"🐟",t:"Wassertiere",r:"Manche Tiere leben <b>im Meer</b>, manche <b>im See oder Fluss</b>, manche <b>im Wasser und an Land</b>.",
+ ex:["Im Meer: Wal, Hai, Delfin, Qualle, Seestern","Im See oder Fluss: Forelle, Hecht, Karpfen","Im Wasser und an Land: Frosch, Ente, Biber, Otter","Fische haben Flossen, Schuppen und Kiemen.","Laich → Kaulquappe → Frosch","Der Wal ist ein Säugetier. Er holt oben Luft."],n:3},
+{icon:"🚰",t:"Wasser sparen",r:"Sauberes Wasser ist <b>kostbar</b>. Ich gehe sparsam damit um.",
+ ex:["Beim Zähneputzen drehe ich den Hahn zu.","Ich dusche kurz, statt zu baden.","Ich gieße mit Regenwasser.","Ich drücke die Spartaste an der Toilette.","Ein tropfender Hahn wird repariert."],n:3},
+{icon:"🧊",t:"Fest, flüssig, gasförmig",r:"Wasser gibt es in <b>drei Zuständen</b>: <b>fest</b> (Eis), <b>flüssig</b> (Wasser) und <b>gasförmig</b> (Wasserdampf).",
+ ex:["🧊 fest: Eiswürfel, Schnee, Hagel, Eiszapfen","💧 flüssig: Regen, Wasser im Glas, Tee, Pfütze","💨 gasförmig: Dampf über dem Kochtopf","Bei 0 °C gefriert Wasser zu Eis. Über 0 °C schmilzt Eis.","Wasser verdunstet bei jeder Temperatur, mit Wärme schneller.","Bei 100 °C kocht Wasser und verdampft ganz schnell."],n:4},
+{icon:"🔄",t:"Wasser verwandelt sich",r:"Durch <b>Wärme</b> oder <b>Kälte</b> verändert sich Wasser.",
+ ex:()=>["schmelzen: Eis wird zu Wasser (über 0 °C)","gefrieren: Wasser wird zu Eis (bei 0 °C)","verdunsten: Wasser wird zu Wasserdampf – bei jeder Temperatur, mit Wärme schneller (Pfütze, nasse Wäsche)","verdampfen: Bei 100 °C kocht Wasser und wird ganz schnell zu Dampf.","kondensieren: Wasserdampf kühlt ab und wird zu Tropfen"]},
+{icon:"🌧️",t:"Der Wasserkreislauf",r:"Das Wasser ist immer unterwegs: <b>Sonne → Verdunsten → Wolken → Regen → Flüsse → Meer</b>.",
+ ex:()=>["1. Die Sonne erwärmt das Wasser im Meer.","2. Das Wasser verdunstet und steigt auf.","3. Oben kühlt der Dampf ab. Es bilden sich Wolken.","4. Die Tropfen werden schwer. Es regnet.","5. Das Wasser fließt über Bäche und Flüsse zurück ins Meer.","Fachwörter: verdunsten, kondensieren, Niederschlag, versickern, Grundwasser"]},
+{icon:"🦆",t:"Schwimmt oder sinkt es?",r:"Ob etwas schwimmt, hängt vom <b>Material</b> und von der <b>Form</b> ab.",
+ ex:["Schwimmt: Holz, Korken, Feder, Tischtennisball, Eiswürfel","Sinkt: Stein, Nagel, Schlüssel, Münze, Murmel","Eine Knetkugel sinkt, ein Knetboot schwimmt.","Ein Schiff aus Eisen kann schwimmen."],n:3},
+{icon:"🧂",t:"Löst es sich auf?",r:"Zucker und Salz <b>lösen sich</b> im Wasser <b>auf</b>. Man sieht sie nicht mehr, aber man schmeckt sie.",
+ ex:["Löst sich auf: Zucker, Salz, Brausepulver","Löst sich nicht auf: Sand, Steine, Reis, Öl","Öl schwimmt oben auf dem Wasser.","In warmem Wasser geht das Auflösen schneller.","Umrühren hilft beim Auflösen."],n:3},
+{icon:"🧪",t:"Experimente zum Nachmachen",r:"So forsche ich: <b>Frage → Vermutung → Versuch → Beobachtung → Ergebnis</b>.",
+ ex:["Knete: Kugel und Boot ins Wasser legen.","Eiswürfel in die Sonne legen.","Zucker in kaltes und warmes Wasser rühren.","Kreidekreis um eine Pfütze malen.","Schmutziges Wasser durch einen Kaffeefilter gießen.","Kalte Flasche auf den Tisch stellen.","Salzwasser auf einem Teller verdunsten lassen.","Becher randvoll Wasser einfrieren."],n:4},
+{icon:"🔤",t:"Wörter rund ums Wasser",r:"Aus zwei Nomen wird ein neues Nomen. Das <b>letzte Wort</b> bestimmt den Artikel.",
+ ex:["<span class='uv-n'>Regen</span> + <span class='uv-n'>Schirm</span> = <span class='uv-art'>der</span> <span class='uv-n'>Regenschirm</span>","<span class='uv-n'>Wasser</span> + <span class='uv-n'>Flasche</span> = <span class='uv-art'>die</span> <span class='uv-n'>Wasserflasche</span>","<span class='uv-n'>Schnee</span> + <span class='uv-n'>Mann</span> = <span class='uv-art'>der</span> <span class='uv-n'>Schneemann</span>","<span class='uv-n'>Wasser</span> + <span class='uv-n'>Glas</span> = <span class='uv-art'>das</span> <span class='uv-n'>Wasserglas</span>","Silben: Was-ser-hahn · Re-gen-bo-gen · Gieß-kan-ne"],n:3}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
+</body>
+</html>

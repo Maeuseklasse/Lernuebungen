@@ -793,5 +793,132 @@ window.__selftest=function(){const errs=[];let count=0,mism=0;
   });return {count:count,mism:mism,errs:errs.slice(0,30),nerr:errs.length};};
 
 </script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const c=n=>{n=String(n);return n.length===1?`<span class="uv-e">${n}</span>`:`<span class="uv-z">${n[0]}</span><span class="uv-e">${n[1]}</span>`;};
+const geh=n=>`<span class="uv-g"><span class="uv-z">${"|".repeat(Math.floor(n/10))}</span> <span class="uv-e">${"•".repeat(n%10)}</span></span>`;
+const rep=(k,f)=>Array.from({length:k},f);
+const pk=(a,b)=>`<table class="uv-tab">${a.map((r,i)=>`<tr><td>${c(r[0])}</td><td>${b}</td><td>${c(r[1])}</td><td>=</td><td>${c(r[2])}</td></tr>`).join("")}</table>`;
+return {title:"Das weiß ich über Rechnen bis 100",topics:[
+{icon:"🔢",t:"Zehner und Einer",r:"Eine Zahl hat <span class='uv-z'>Zehner</span> und <span class='uv-e'>Einer</span>. Die erste Ziffer zeigt die Zehner, die zweite die Einer.",
+ ex:()=>rep(3,()=>{const n=R(11,99);return `${c(n)} = <span class="uv-z">${Math.floor(n/10)} Z</span> + <span class="uv-e">${n%10} E</span> = <span class="uv-z">${Math.floor(n/10)*10}</span> + <span class="uv-e">${n%10}</span>`;})},
+{icon:"✏️",t:"Geheimschrift",r:"In der Geheimschrift ist ein <span class='uv-z'>Strich |</span> ein Zehner und ein <span class='uv-e'>Punkt •</span> ein Einer.",
+ ex:()=>rep(3,()=>{const n=R(12,68);return `${geh(n)} &nbsp;=&nbsp; ${c(n)}`;})},
+{icon:"🔟",t:"Zehnerzahlen",r:"Zehnerzahlen rechne ich wie kleine Zahlen – nur mit Zehnern. Das ist die Zwergaufgabe.",
+ ex:()=>rep(3,()=>{const a=R(1,6),b=R(1,9-a);const p=Math.random()<.5;return p?`${a} + ${b} = ${a+b} &nbsp;→&nbsp; ${c(a*10)} + ${c(b*10)} = ${c((a+b)*10)}`:`${a+b} − ${b} = ${a} &nbsp;→&nbsp; ${c((a+b)*10)} − ${c(b*10)} = ${c(a*10)}`;})},
+{icon:"➕",t:"ZE + Z und ZE − Z",r:"Ich rechne mit einer Zehnerzahl: Nur die <span class='uv-z'>Zehner</span> verändern sich. Die <span class='uv-e'>Einer</span> bleiben gleich.",
+ ex:()=>rep(3,()=>{const z=R(1,5),e=R(1,9),b=R(1,9-z);const n=z*10+e;return Math.random()<.5?`${c(n)} + ${c(b*10)} = ${c(n+b*10)}`:`${c(n+b*10)} − ${c(b*10)} = ${c(n)}`;})},
+{icon:"🟢",t:"ZE + E ohne Überschreitung",r:"Ich rechne mit Einern und komme nicht über den nächsten Zehner: Nur die <span class='uv-e'>Einer</span> verändern sich.",
+ ex:()=>rep(3,()=>{const z=R(1,8),e=R(1,6),b=R(1,9-e);const n=z*10+e;return Math.random()<.5?`${c(n)} + ${c(b)} = ${c(n+b)}`:`${c(n+b)} − ${c(b)} = ${c(n)}`;})},
+{icon:"🎯",t:"Zum Zehner ergänzen",r:"Wie viele fehlen bis zum nächsten Zehner? Ich schaue auf die <span class='uv-e'>Einer</span>: Zusammen müssen es 10 sein.",
+ ex:()=>rep(3,()=>{const z=R(1,8),e=R(1,9);const n=z*10+e;return `${c(n)} + <span class="uv-hl">${10-e}</span> = ${c(n+10-e)} &nbsp; (${e} + ${10-e} = 10)`;})},
+{icon:"🪜",t:"ZE + E mit Überschreitung",r:"Ich rechne in zwei Schritten: <b>erst bis zum Zehner, dann den Rest</b>.",
+ ex:()=>rep(3,()=>{let z=R(1,8),e,b;do{e=R(2,9);b=R(2,9);}while(e+b<=10);const n=z*10+e,s=10-e;return `${c(n)} + ${c(b)} = ${c(n)} + <span class="uv-hl">${s}</span> + <span class="uv-hl">${b-s}</span> = ${c(n+b)}`;})},
+{icon:"🧩",t:"ZE + ZE",r:"Ich rechne in zwei Schritten: <b>erst die <span class='uv-z'>Zehner</span>, dann die <span class='uv-e'>Einer</span></b>.",
+ ex:()=>rep(3,()=>{const a=R(11,58),bz=R(1,Math.floor((99-a)/10)-1||1),be=R(1,9);const b=bz*10+be;if(a+b>99)return `${c(23)} + ${c(45)} = ${c(23)} + ${c(40)} + ${c(5)} = ${c(68)}`;return `${c(a)} + ${c(b)} = ${c(a)} + ${c(bz*10)} + ${c(be)} = ${c(a+b)}`;})},
+{icon:"↩️",t:"Zurück zum Zehner",r:"Ich ziehe so viel ab, dass ich genau beim Zehner lande: so viele, wie <span class='uv-e'>Einer</span> da sind.",
+ ex:()=>rep(3,()=>{const z=R(2,9),e=R(1,9);const n=z*10+e;return `${c(n)} − <span class="uv-hl">${e}</span> = ${c(z*10)}`;})},
+{icon:"🪜",t:"ZE − E mit Unterschreitung",r:"Ich rechne in zwei Schritten: <b>erst zurück zum Zehner, dann den Rest</b>.",
+ ex:()=>rep(3,()=>{let z=R(2,9),e,b;do{e=R(1,8);b=R(2,9);}while(b<=e);const n=z*10+e;return `${c(n)} − ${c(b)} = ${c(n)} − <span class="uv-hl">${e}</span> − <span class="uv-hl">${b-e}</span> = ${c(n-b)}`;})},
+{icon:"🧩",t:"ZE − ZE",r:"Ich rechne in zwei Schritten: <b>erst die <span class='uv-z'>Zehner</span> abziehen, dann die <span class='uv-e'>Einer</span></b>.",
+ ex:()=>rep(3,()=>{const a=R(45,99),bz=R(1,Math.floor(a/10)-2),be=R(1,9);const b=bz*10+be;return `${c(a)} − ${c(b)} = ${c(a)} − ${c(bz*10)} − ${c(be)} = ${c(a-b)}`;})},
+{icon:"🔍",t:"Entdeckerpäckchen",r:"Ich schreibe stellengerecht: <span class='uv-z'>Zehner</span> unter Zehner, <span class='uv-e'>Einer</span> unter Einer. Dann schaue ich: <b>Was fällt dir auf?</b>",
+ ex:()=>{const a=R(3,6),b=R(2,3),z=R(2,5);const ex1=pk([[a,b,a+b],[a*10,b*10,(a+b)*10]],"+")+`<div>Zwergaufgabe → Riesenaufgabe: alles mal 10.</div>`;
+  const x=z*10+R(1,8),y=R(2,8);const ex2=pk([[x,y,x+y],[y,x,x+y]],"+")+`<div>Tauschaufgabe: Das Ergebnis bleibt gleich.</div>`;
+  const n=z*10+R(1,9);const ex3=`${c(n)} + ${c(9)} = ${c(n)} + ${c(10)} − ${c(1)} = ${c(n+9)} <div>9er-Trick: +9 ist +10 und −1.</div>`;
+  return [ex1,ex2,ex3];}},
+{icon:"📏",t:"Rechenstrich und Zahlenstrahl",r:"Auf dem Rechenstrich mache ich <b>Sprünge</b>: erst große Sprünge (Zehner) oder bis zum Zehner, dann kleine Sprünge (Einer). Pfeile zeigen die Richtung.",
+ ex:()=>rep(3,()=>{const a=R(21,57),b=R(12,38);const z=Math.floor(b/10)*10,e=b%10;return Math.random()<.5?`${c(a)} ⟶<sup>+${z}</sup> ${c(a+z)} ⟶<sup>+${e}</sup> ${c(a+b)}`:`${c(a+b)} ⟶<sup>−${z}</sup> ${c(a+b-z)} ⟶<sup>−${e}</sup> ${c(a)}`;})},
+{icon:"🔄",t:"Umkehraufgabe",r:"Mit der Umkehraufgabe kann ich prüfen: Aus Plus wird Minus, aus Minus wird Plus.",
+ ex:()=>rep(3,()=>{const a=R(23,68),b=R(5,29);return `${c(a)} + ${c(b)} = ${c(a+b)} &nbsp;→&nbsp; ${c(a+b)} − ${c(b)} = ${c(a)}`;})}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
 </body>
 </html>

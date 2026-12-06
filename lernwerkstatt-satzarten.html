@@ -1,0 +1,637 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Satzarten-Werkstatt</title>
+<style>
+:root{
+  --blau:#1f5fbf; --blau-hell:#e6efff; --rot:#d62828; --gruen:#2a9d3a;
+  --gelb:#ffe066; --gelb-rand:#c9a300; --lila:#6a4fb3; --lila-hell:#efe9ff;
+  --bg:#fdf8ef; --text:#222;
+  font-size:clamp(15px, 1.6vmin + 9px, 28px);
+}
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%}
+body{
+  font-family:"Andika","Century Gothic","Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--text);display:flex;flex-direction:column;min-height:100vh;min-height:100dvh;
+  -webkit-tap-highlight-color:transparent;
+}
+header{display:flex;align-items:center;gap:.4rem;padding:.45rem .7rem;background:var(--blau);color:#fff;flex-wrap:wrap}
+header h1{font-size:1.25rem;margin:0;flex:1;white-space:nowrap}
+.hbtn{background:#fff;color:var(--blau);border:none;border-radius:.6rem;font-size:.95rem;padding:.35rem .6rem;cursor:pointer;font-weight:bold;min-height:2.3rem;font-family:inherit}
+main{flex:1;padding:.7rem;display:flex;flex-direction:column;align-items:center;width:100%;max-width:1150px;margin:0 auto}
+/* Signatur */
+.sig{position:fixed;right:.6rem;bottom:.4rem;width:min(6.2rem,10vh);opacity:.85;pointer-events:none;z-index:3}
+.sig svg{display:block;width:100%;height:auto}
+main{padding-bottom:4.5rem!important}
+
+.intro{font-size:1rem;text-align:center;margin:.2rem 0 .7rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,16rem),1fr));gap:.75rem;width:100%}
+.station{background:#fff;border-radius:1rem;padding:.75rem;box-shadow:0 2px 6px rgba(0,0,0,.12);border-top:.4rem solid var(--blau)}
+.station h2{margin:.1rem 0 .2rem;font-size:1.1rem}
+.station p{margin:0 0 .5rem;font-size:.85rem;color:#555}
+.levels{display:flex;gap:.4rem}
+.lvl{flex:1;border:none;border-radius:.6rem;padding:.45rem .2rem;font-size:.9rem;cursor:pointer;font-family:inherit;font-weight:bold;color:#fff;line-height:1.25}
+.l1{background:#43a047}.l2{background:#ef9f00}.l3{background:#d84315}
+.stars{display:block;font-size:.8rem;letter-spacing:.05rem;min-height:1em}
+.top{display:flex;justify-content:space-between;align-items:center;width:100%;gap:.5rem;flex-wrap:wrap}
+.tag{font-weight:bold;font-size:1rem}
+.prog{display:flex;gap:.25rem;flex-wrap:wrap}
+.dot{width:.85rem;height:.85rem;border-radius:50%;background:#ddd}
+.dot.ok{background:var(--gruen)}.dot.err{background:#f0a400}.dot.now{background:var(--blau)}
+.card{background:#fff;border-radius:1rem;box-shadow:0 2px 8px rgba(0,0,0,.12);padding:1rem;width:100%;margin-top:.7rem;text-align:center;position:relative}
+.prompt{font-size:1.1rem;margin:0 2.4rem .7rem;font-weight:bold}
+.say{position:absolute;right:.6rem;top:.6rem;border:none;background:var(--blau-hell);border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.2rem;cursor:pointer}
+.big{font-size:2.3rem;font-weight:bold;margin:.3rem 0}
+.sub{font-size:1rem;color:#555}
+.opts{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;margin-top:.8rem}
+.opt{font-family:inherit;font-size:1.4rem;padding:.55rem 1.1rem;border-radius:.8rem;border:3px solid #bbb;background:#fff;cursor:pointer;min-width:6rem;min-height:3rem;color:var(--blau);font-weight:bold}
+.opt.ok{border-color:var(--gruen);background:#dff5e1}
+.opt.bad{border-color:var(--rot);background:#fde2e2;opacity:.55}
+.pron{color:var(--lila);font-weight:bold}
+.stamm{color:var(--blau);font-weight:bold}
+.end{background:var(--gelb);color:#1a1a1a;border-radius:.3rem;padding:0 .08em;font-weight:bold}
+.verb{color:var(--blau);font-weight:bold}
+/* Zerlegen */
+.cut{display:inline-flex;align-items:stretch;font-size:2.4rem;font-weight:bold;color:var(--blau);margin:.6rem 0;flex-wrap:nowrap}
+.cut .ch{padding:0 .02em}
+.cut .gap{width:.55em;border:none;background:transparent;cursor:pointer;position:relative;padding:0}
+.cut .gap::after{content:"";position:absolute;left:50%;top:15%;bottom:15%;border-left:2px dotted #aaa}
+.cut .gap:hover::after{border-left:3px solid var(--blau)}
+.cut .gap.bad::after{border-left:4px solid var(--rot)}
+.cut .gap.ok::after{border-left:4px solid var(--gruen)}
+/* Drag */
+.rows{display:flex;flex-direction:column;align-items:center;gap:.55rem;margin:.6rem 0}
+.row{font-size:2rem;display:flex;align-items:center;gap:.25em;flex-wrap:wrap;justify-content:center}
+.table .row{font-size:1.6rem;justify-content:flex-start;width:min(100%,16rem)}
+.table .row .pron{display:inline-block;width:5.5em;text-align:left}
+.slot{display:inline-flex;align-items:center;justify-content:center;min-width:2.3em;height:1.45em;border:3px dashed var(--blau);border-radius:.45rem;background:#fff;padding:0 .2em;cursor:pointer;vertical-align:middle}
+.slot.wide{min-width:5.5em}
+.slot.hover{background:var(--blau-hell)}
+.slot.filled{border-style:solid;background:var(--gelb);font-weight:bold;color:#1a1a1a}
+.slot.p.filled{background:var(--lila-hell);color:var(--lila)}
+.slot.ok{border-color:var(--gruen);background:#c9efcd}
+.slot.bad{border-color:var(--rot);background:#fde2e2}
+.tiles{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;margin-top:.9rem;padding:.6rem;border-radius:.8rem;background:#f6f1e6}
+.tile{display:inline-flex;align-items:center;justify-content:center;font-size:1.7rem;font-weight:bold;padding:.25rem .8rem;min-width:3.2rem;min-height:2.8rem;background:var(--gelb);border:3px solid var(--gelb-rand);border-radius:.6rem;touch-action:none;user-select:none;-webkit-user-select:none;cursor:grab}
+.tile.p{background:var(--lila-hell);border-color:var(--lila);color:var(--lila);font-size:1.4rem}
+.tile.v{background:var(--blau-hell);border-color:var(--blau);color:var(--blau);font-size:1.5rem}
+.slot.v.filled{background:var(--blau-hell);color:var(--blau)}
+.row.story{font-size:1.6rem}
+.tile.sel{outline:4px solid var(--blau);outline-offset:2px}
+.rule{border:3px solid var(--blau);border-radius:.8rem;padding:.5rem .7rem;margin:.6rem 0;background:#fbfcff}
+.rule .rt{font-weight:bold;font-size:1.1rem;margin-bottom:.3rem}
+.rule .ex{font-size:1.1rem;line-height:1.7;background:#fff;border-radius:.5rem;padding:.2rem .4rem}
+.ov{display:flex;flex-wrap:wrap;justify-content:center;gap:.2rem;margin-bottom:.2rem}
+.mbox h3{color:var(--blau);margin:.8rem 0 .2rem}
+.sg{display:inline-block;border:2px solid #999;border-radius:.4rem;padding:0 .3rem;margin:.1rem .15rem;background:#fff}
+.sg.v{border-color:var(--blau);color:var(--blau);font-weight:bold;background:var(--blau-hell)}
+.wgrid.blocks{align-items:flex-end;gap:.4rem}
+.wgrid.blocks .wcard{color:#222;font-weight:normal;display:flex;flex-direction:column;align-items:center}
+.wgrid.blocks .wcard small{font-size:.75rem;color:#888}
+.wgrid.blocks .wcard.ok{color:var(--blau);font-weight:bold}
+.punct{font-size:2rem;font-weight:bold;align-self:center}
+.tgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.tcard{font-family:inherit;font-size:1.05rem;font-weight:bold;color:var(--blau);background:var(--blau-hell);border:3px solid var(--blau);border-radius:.9rem;padding:.7rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:6rem;justify-content:center}
+.tcard .ti{font-size:2rem}
+.tcard:hover{background:#d4e3ff}
+.rule{position:relative}
+.rule .rt{padding-right:2.6rem}
+.exbox{border-color:var(--gelb-rand);background:#fffbea}
+.exl{font-size:1.2rem;line-height:1.8;margin:.2rem 0}
+.art{color:#e67700;font-weight:bold}
+.nom{color:var(--rot);font-weight:bold}
+.gk{color:var(--gruen);text-decoration:underline}
+.lrow{font-size:2rem;line-height:1.9;margin:.5rem 0}
+.lw{white-space:nowrap}
+.lgap{display:inline-flex;align-items:center;justify-content:center;width:1.15em;height:1.3em;border:3px dashed var(--blau);border-radius:.35rem;background:#fff;vertical-align:-.15em;cursor:pointer;margin-right:.02em}
+.lgap.act{border-style:solid;box-shadow:0 0 0 3px #9cc0ff}
+.lgap.filled{background:var(--blau-hell)}
+.lgap.ok{border-color:var(--gruen);background:#c9efcd}
+.lgap.bad{border-color:var(--rot);background:#fde2e2}
+.kb{display:flex;flex-direction:column;align-items:center;gap:.3rem;margin-top:.8rem;user-select:none}
+.kb div{display:flex;gap:.25rem;flex-wrap:nowrap}
+.key{font-family:inherit;font-size:1.3rem;min-width:2.3rem;height:2.6rem;border-radius:.45rem;border:2px solid #bbb;background:#fff;cursor:pointer;padding:0 .2rem}
+.key:active{background:var(--blau-hell)}
+.key.shift,.key.bs{min-width:3.2rem;background:#eee}
+.key.shift.on{background:var(--blau);color:#fff;border-color:var(--blau)}
+@media (max-width:520px){.key{min-width:1.7rem;font-size:1.05rem;height:2.4rem}.key.shift,.key.bs{min-width:2.4rem}.lrow{font-size:1.5rem}}
+.mtab tr.chg td{background:#fff3bf}
+.pz{font-weight:bold;color:#c2185b;font-size:1.15em;padding:0 .05em}
+.big2{font-size:2.2rem;align-self:center}
+.wq{color:#00897b;font-weight:bold}
+.tile.pzt{font-size:2.2rem;min-width:3.4rem;background:#fde4ef;border-color:#c2185b;color:#c2185b}
+.slot.pz{min-width:1.4em}
+.tile.w{background:#e0f2f1;border-color:#00897b;color:#00695c;font-size:1.5rem}
+.oline{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;align-items:center;min-height:3.6rem;padding:.5rem;border:3px dashed #bbb;border-radius:.8rem;margin:.5rem 0;background:#fff}
+.ohint{color:#999;font-size:1rem}
+.ocard{font-family:inherit;font-size:1.5rem;padding:.35rem .8rem;border-radius:.6rem;border:3px solid #888;background:#fff;cursor:pointer}
+.ocard.in{border-color:var(--blau);background:var(--blau-hell)}
+.ocard.ok{border-color:var(--gruen);background:#dff5e1}.ocard.bad{border-color:var(--rot);background:#fde2e2}
+.srow{font-size:1.8rem;line-height:2.2;display:flex;flex-wrap:wrap;justify-content:center;align-items:center;margin:.5rem 0}
+.sgap{width:1.1rem;height:2.2rem;border:none;background:transparent;cursor:pointer;position:relative;padding:0;margin:0 .1rem}
+.sgap::after{content:"";position:absolute;left:50%;top:20%;bottom:20%;border-left:2px dotted #bbb}
+.sgap.on::after{border-left:5px solid #c2185b;top:5%;bottom:5%}
+.sgap.ok::after{border-left:5px solid var(--gruen)}
+.sgap.bad::after{border-left:5px solid var(--rot)}
+.lgap.pg{width:.9em;border-color:#c2185b}
+.key.pk{min-width:3rem;font-weight:bold;color:#c2185b}
+.mw{display:flex;flex-wrap:wrap;gap:.35rem .6rem;justify-content:center;margin:.4rem 0 .8rem}
+.mw span.w{font-size:1.15rem;background:#f7f9ff;border:1px solid #d5e0f5;border-radius:.4rem;padding:.1rem .4rem}
+.ghost{position:fixed;pointer-events:none;z-index:999;opacity:.9;transform:translate(-50%,-50%) scale(1.1);box-shadow:0 6px 14px rgba(0,0,0,.3)}
+.hint{font-size:.85rem;color:#666;margin-top:.4rem}
+/* Antippen-Gitter */
+.wgrid{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin:.6rem 0}
+.wcard{font-family:inherit;font-size:1.5rem;padding:.4rem .8rem;border-radius:.7rem;border:3px solid #ccc;background:#fff;cursor:pointer;color:var(--blau);font-weight:bold}
+.wcard.sel{border-color:var(--blau);background:var(--blau-hell)}
+.wcard.bad{border-color:var(--rot);background:#fde2e2}
+.wcard.ok{border-color:var(--gruen);background:#dff5e1}
+.btn{font-family:inherit;font-size:1.15rem;font-weight:bold;border:none;border-radius:.8rem;padding:.55rem 1.3rem;cursor:pointer;background:var(--blau);color:#fff;margin:.3rem}
+.btn.grey{background:#888}.btn.green{background:var(--gruen)}
+.fb{min-height:2.2rem;margin-top:.7rem;font-size:1.2rem;font-weight:bold}
+.fb.ok{color:var(--gruen)}.fb.bad{color:var(--rot)}
+.shake{animation:sh .35s}
+@keyframes sh{0%,100%{transform:translateX(0)}25%{transform:translateX(-6px)}75%{transform:translateX(6px)}}
+/* Hilfe */
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:500;padding:.8rem}
+.modal[hidden]{display:none}
+.mbox{background:#fff;border-radius:1rem;max-width:40rem;width:100%;max-height:90vh;overflow:auto;padding:1rem 1.2rem;position:relative}
+.mbox h2{margin-top:0;color:var(--blau)}
+.mbox p,.mbox li{font-size:1.05rem;line-height:1.5}
+.mtab{border-collapse:collapse;margin:.5rem auto;font-size:1.3rem}
+.mtab td{padding:.2rem .6rem;border-bottom:1px solid #eee}
+.res{font-size:3rem;margin:.4rem 0}
+.sig{font-size:.8rem;color:#888;margin-top:.6rem}
+@media (max-width:520px){.row{font-size:1.5rem}.row.story,.table .row{font-size:1.3rem}.big{font-size:1.9rem}.cut{font-size:2rem}header h1{font-size:1.1rem}}
+@media (max-height:520px) and (orientation:landscape){
+  :root{font-size:clamp(13px,2.4vmin + 5px,22px)}
+  .card{padding:.6rem}.big{font-size:1.9rem}.row{font-size:1.7rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐭 Satzarten-Werkstatt</h1>
+  <button class="hbtn" id="bHome" title="Zur Übersicht">🏠</button>
+  <button class="hbtn" id="bMerk" title="Übersicht">📘 Übersicht</button>
+  <button class="hbtn" id="bHelp" title="Hilfe">❓ Hilfe</button>
+  <button class="hbtn" id="bFull" title="Vollbild">⛶</button>
+</header>
+<main id="main"></main>
+<div class="sig" title="by J.Otto"><svg viewBox="478 66 164 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maus mit Schild: by J.Otto"><circle cx="526" cy="92" r="20" fill="#c3beb7"/><circle cx="526" cy="92" r="13" fill="#f4b6c2"/><circle cx="594" cy="92" r="20" fill="#c3beb7"/><circle cx="594" cy="92" r="13" fill="#f4b6c2"/><path d="M522 170 A38 38 0 0 1 598 170 Z" fill="#c3beb7"/><circle cx="560" cy="136" r="38" fill="#c3beb7"/><ellipse cx="545" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="547" cy="129" r="1.8" fill="#fff"/><ellipse cx="575" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="577" cy="129" r="1.8" fill="#fff"/><ellipse cx="536" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><ellipse cx="584" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><circle cx="560" cy="145" r="5" fill="#ef7f97"/><path d="M555 152 Q560 157 565 152" fill="none" stroke="#5a4a44" stroke-width="2" stroke-linecap="round"/><path d="M549 147 L526 143 M549 151 L526 155 M571 147 L594 143 M571 151 L594 155" stroke="#8d867e" stroke-width="1.4" stroke-linecap="round"/><rect x="485" y="168" width="150" height="44" rx="8" fill="#f6ecd8" stroke="#a8854a" stroke-width="2"/><text x="560" y="197" text-anchor="middle" font-family="Verdana,DejaVu Sans,FreeSans,Arial,sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6b4f2a">by J.Otto</text><ellipse cx="530" cy="170" rx="11" ry="8" fill="#c3beb7"/><ellipse cx="590" cy="170" rx="11" ry="8" fill="#c3beb7"/><path d="M524 166 L524 172 M530 165 L530 172 M536 166 L536 172 M584 166 L584 172 M590 165 L590 172 M596 166 L596 172" stroke="#9c958d" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+<div id="modal" class="modal" hidden><div class="mbox" id="mbox"></div></div>
+
+<script>
+"use strict";
+/* ---------- Hilfsfunktionen ---------- */
+const $=s=>document.querySelector(s);
+const main=$("#main");
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const pick=(a,n)=>shuffle(a).slice(0,n);
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const LOB=["Super!","Toll gemacht!","Prima!","Klasse!","Richtig!","Spitze!","Sehr gut!"];
+const STORE="satzartenWerkstatt_jotto_v1";
+let stars={};
+try{stars=JSON.parse(localStorage.getItem(STORE))||{};}catch(e){stars={};}
+function save(){try{localStorage.setItem(STORE,JSON.stringify(stars));}catch(e){}}
+function speak(t){
+  try{
+    if(!("speechSynthesis" in window))return;
+    speechSynthesis.cancel();
+    const u=new SpeechSynthesisUtterance(t.replace(/👥/g," mehrere ").replace(/_+/g," Lücke "));
+    u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);
+  }catch(e){}
+}
+
+/* ---------- Sprachdaten ---------- */
+const E=["e","st","t","en","t","en"];
+const st=v=>v.slice(0,-2);
+const fo=(v,p)=>st(v)+E[p];
+const cap=w=>w[0].toUpperCase()+w.slice(1);
+const ZEI={".":"Punkt","?":"Fragezeichen","!":"Ausrufezeichen"};
+const ART={".":"Aussagesatz","?":"Fragesatz","!":"Ausrufesatz"};
+const endOf=s=>s.slice(-1);
+const body=s=>s.slice(0,-1);
+const P=s=>`${body(s)}<b class="pz">${endOf(s)}</b>`;
+// Aussagesätze
+const SA=["Mia malt ein Bild.","Der Hund liegt im Körbchen.","Wir spielen im Hof.","Opa liest die Zeitung.","Die Sonne scheint.","Ich trinke Milch.",
+"Du schreibst einen Brief.","Ihr singt ein Lied.","Die Kinder lachen laut.","Mama kocht Suppe.","Der Frosch quakt im Teich.","Lea zählt bis zehn.",
+"Tom kauft Brot.","Die Blumen blühen.","Der Vogel fliegt weg.","Heute regnet es.","Ich lerne das ABC.","Du hörst Musik.","Wir bauen einen Turm.","Ihr wohnt in Kassel."];
+// Ja-Nein-Fragen
+const SQ=["Spielst du mit mir?","Kommt ihr heute?","Hast du einen Stift?","Schläft die Katze?","Kocht Mama Suppe?","Malst du ein Bild?","Wohnt ihr in Kassel?",
+"Liest Opa die Zeitung?","Singen wir ein Lied?","Regnet es heute?","Darf ich mitspielen?","Kommen die Kinder mit?"];
+// W-Fragen [W-Wort, Rest, Antwort]
+const SW=[["Wo","wohnst du?","In Kassel."],["Wer","malt ein Bild?","Mia malt ein Bild."],["Was","isst du gern?","Nudeln."],["Wo","liegt der Ball?","Unter dem Tisch."],
+["Wer","kommt heute?","Oma kommt heute."],["Was","machst du?","Ich lese ein Buch."],["Wer","hilft mir?","Ich helfe dir."],["Was","malt ihr?","Wir malen eine Katze."],
+["Wann","kommt der Bus?","Um acht Uhr."],["Wann","spielen wir?","Nach der Schule."],["Wie","heißt du?","Ich heiße Ben."],["Wie","geht es dir?","Gut, danke."],
+["Warum","lachst du?","Der Witz ist lustig."],["Wohin","fährt Papa?","Nach Kassel."],["Wohin","geht ihr?","In den Zoo."],["Woher","kommst du?","Aus der Schule."],
+["Warum","bist du müde?","Ich habe schlecht geschlafen."],["Wo","sind meine Schuhe?","Unter dem Bett."]];
+const W1=["Wer","Was","Wo"],W2=["Wer","Was","Wo","Wann","Wie"],W3=["Wer","Was","Wo","Wann","Wie","Warum","Wohin","Woher"];
+const wq=x=>`${x[0]} ${x[1]}`;
+// Aufforderungen und Ausrufe
+const SF=["Komm bitte her!","Hol den Ball!","Hör gut zu!","Gib mir die Schere!","Kommt bitte her!","Holt eure Hefte!","Sei bitte leise!","Seid bitte leise!",
+"Schau an die Tafel!","Zeigt mir eure Bilder!","Bring mir das Buch!","Singt alle mit!"];
+const SE=["Hurra, wir haben frei!","Au, das tut weh!","Oh, wie schön!","Toll, du hast es geschafft!","Vorsicht, der Bus kommt!","Juhu, es schneit!","Super, das ist richtig!"];
+// kleine Texte mit drei Satzarten
+const TX=[["Lea sucht ihren Ball.","Wo ist er nur?","Hurra, da ist er!"],["Ben ruft laut.","Kommst du mit?","Wir spielen Fußball."],
+["Opa kommt zu Besuch.","Wer ist an der Tür?","Hurra, es ist Opa!"],["Mia malt ein Bild.","Was malt sie?","Sie malt eine Katze."],
+["Es schneit.","Holt eure Schlitten!","Wir bauen einen Schneemann."],["Tom hat Hunger.","Was gibt es heute?","Mama kocht Nudeln."],
+["Die Sonne scheint.","Gehen wir in den Zoo?","Juhu, das wird toll!"],["Ich lese ein Buch.","Liest du mit?","Das Buch ist lustig."],
+["Wir haben Sport.","Wo ist mein Turnbeutel?","Schau unter den Tisch!"],["Ihr spielt im Hof.","Wer hat den Ball?","Gib mir bitte den Ball!"]];
+// Sätze trennen
+const T2=[["Mia malt.","Tom singt."],["Die Sonne scheint.","Wir spielen im Hof."],["Opa kocht Suppe.","Oma liest ein Buch."],["Ich trinke Milch.","Du isst ein Brot."],
+["Der Frosch quakt.","Die Vögel fliegen."],["Lea hat einen Ball.","Sie spielt im Garten."],["Heute regnet es.","Wir bleiben im Haus."],["Ben baut einen Turm.","Der Turm ist hoch."],
+["Ihr lernt das ABC.","Wir rechnen."],["Die Katze schläft.","Der Hund sucht den Ball."]];
+const T3=[["Tom kommt nach Hause.","Er hat Hunger.","Mama kocht Nudeln."],["Es ist Winter.","Die Kinder bauen einen Schneemann.","Sie lachen laut."],
+["Mia hat Geburtstag.","Sie bekommt ein Buch.","Sie freut sich."],["Wir gehen in den Zoo.","Dort sehen wir Affen.","Die Affen springen."],
+["Ich lerne das ABC.","Mein Bruder hilft mir.","Das macht Spaß."],["Die Sonne scheint.","Wir spielen draußen.","Paul holt den Ball."],
+["Du schreibst einen Brief.","Ich male ein Bild.","Oma freut sich."],["Ihr turnt in der Halle.","Lea springt hoch.","Ben rollt den Ball."]];
+// Sätze bauen (Satzteile in richtiger Reihenfolge)
+const OA=[["Mia","malt","ein Bild"],["Der Hund","liegt","im Körbchen"],["Wir","spielen","im Hof"],["Opa","liest","die Zeitung"],["Ich","trinke","ein Glas Milch"],
+["Du","schreibst","einen Brief"],["Ihr","singt","ein Lied"],["Die Kinder","lachen","laut"],["Heute","spielen","wir","im Hof"],["Am Morgen","trinke","ich","ein Glas Milch"],
+["Lea","zählt","bis zehn"],["Im Hof","turnt","ihr"],["Der Vogel","fliegt","weg"],["Nach der Schule","lese","ich","ein Buch"]];
+const OQ=[["Spielst","du","mit mir"],["Kommt","ihr","heute"],["Wo","wohnst","du"],["Was","malst","du"],["Wann","kommt","der Bus"],["Wer","spielt","mit mir"],
+["Malt","ihr","ein Bild"],["Singen","wir","ein Lied"],["Hast","du","einen Stift"],["Wie","heißt","du"],["Wohin","fahrt","ihr"],["Darf","ich","mitspielen"]];
+const OF=[["Komm","bitte","her"],["Hol","den Ball"],["Gib","mir","die Schere"],["Kommt","bitte","her"],["Zeigt","mir","eure Bilder"],["Hör","gut","zu"],
+["Bring","mir","das Buch"],["Schau","an die Tafel"],["Holt","eure Hefte"],["Sei","bitte","leise"]];
+// Sätze umbauen [Satzgegenstand Aussage, Satzgegenstand Frage, Verb, Person, Rest]
+const QA=[["Tom","Tom","spielen",2,"Fußball"],["Mia","Mia","malen",2,"ein Bild"],["Oma","Oma","kochen",2,"Suppe"],["Du","du","singen",1,"ein Lied"],
+["Ihr","ihr","kommen",4,"heute"],["Wir","wir","spielen",3,"im Hof"],["Der Hund","der Hund","suchen",2,"den Ball"],["Die Kinder","die Kinder","lachen",5,"laut"],
+["Papa","Papa","kaufen",2,"Brot"],["Lea","Lea","wohnen",2,"in Kassel"],["Du","du","trinken",1,"Milch"],["Ihr","ihr","bauen",4,"einen Turm"],
+["Ich","ich","lernen",0,"das ABC"],["Die Vögel","die Vögel","fliegen",5,"weg"]];
+const AUF=[["holen","den Ball"],["bringen","mir das Buch"],["zeigen","mir dein Bild"],["singen","ein Lied"],["malen","ein Bild"],["kaufen","Brot"],
+["schreiben","einen Brief"],["suchen","den Schlüssel"],["zählen","bis zehn"],["bauen","einen Turm"],["schauen","an die Tafel"],["spielen","mit mir"],["trinken","deine Milch"]];
+const other=p=>one([0,1,2,3,4,5].filter(q=>E[q]!==E[p]));
+
+/* ---------- Stationen ---------- */
+const N=8;
+const PZ=[{l:".",v:"."},{l:"?",v:"?"},{l:"!",v:"!"}].map(x=>({...x,c:"pzt"}));
+const zeichenT=s=>({type:"drag",prompt:"Welches Satzzeichen passt? Ziehe es an das Satzende.",say:"Welches Satzzeichen passt? "+body(s),
+  rows:[[{t:body(s)},{slot:true,ans:[endOf(s)],pz:true}]],tiles:PZ,after:`${P(s)} – ${ART[endOf(s)]}, am Ende steht ein ${ZEI[endOf(s)]}.`});
+const artT=(s,noPunct)=>({type:"choice",prompt:noPunct?"Was für ein Satz ist das? Das Satzzeichen fehlt.":"Was für ein Satz ist das?",
+  html:`<div class="big" style="font-size:1.9rem">${noPunct?body(s):P(s)}</div>`,say:"Was für ein Satz ist das? "+(noPunct?body(s):s),
+  options:["Aussagesatz","Fragesatz","Ausrufesatz"],correct:[ART[endOf(s)]],after:`${P(s)} ist ein ${ART[endOf(s)]}.`});
+const splitT=ss=>({type:"split",prompt:"Wo endet ein Satz? Tippe zwischen die Wörter.",say:"Wo endet ein Satz? "+ss.map(body).join(" "),sents:ss,
+  after:ss.map(P).join(" ")});
+const orderT=(c,z)=>({type:"order",prompt:"Baue den Satz. Tippe die Kärtchen in der richtigen Reihenfolge an.",say:"Baue den Satz. "+shuffle(c).join(", "),cards:c,z,
+  after:`${c.join(" ")}<b class="pz">${z}</b> – ${ART[z]}`});
+const lpT=ss=>({type:"letters",punct:true,prompt:ss.length>1?"Schreibe die Satzanfänge und die Satzzeichen.":"Schreibe den Satzanfang und das Satzzeichen.",
+  say:"Schreibe den Satzanfang und das Satzzeichen. "+ss.map(body).join(". "),
+  parts:ss.flatMap(s=>{const w=body(s).split(" ");return w.map((x,i)=>i===0?{w:x}:i===w.length-1?{t:x,p:endOf(s)}:{t:x}).map((p,i,a)=>a.length===1?{w:p.w,p:endOf(s)}:p);}),
+  after:ss.map(s=>`<b class="gk">${s[0]}</b>${s.slice(1,-1)}<b class="pz">${endOf(s)}</b>`).join(" ")});
+const STATIONEN=[
+{id:"zeichen",icon:"❗",name:"Welches Satzzeichen?",info:"Ziehe das passende Satzzeichen an das Satzende.",
+ help:`<p>Lies den Satz. Erzählt er etwas? Fragt er etwas? Ruft oder fordert er etwas?</p><p>Ziehe <b>.</b> &nbsp;<b>?</b> &nbsp;<b>!</b> an das Ende des Satzes. Oder: erst antippen, dann das Kästchen antippen.</p>`,
+ gen(l){
+  if(l===1) return shuffle(pick(SA,3).concat(pick(SW,3).map(wq),pick(SF,2))).map(zeichenT);
+  if(l===2) return shuffle(pick(SA,2).concat(pick(SQ,3),pick(SF,1),pick(SE,2))).map(zeichenT);
+  return pick(TX,4).map(ss=>({type:"drag",check:true,story:true,prompt:"Ziehe die passenden Satzzeichen in den Text. Dann tippe auf „Prüfen“.",
+    say:"Ziehe die passenden Satzzeichen in den Text. "+ss.map(body).join(". "),rows:ss.map(s=>[{t:body(s)},{slot:true,ans:[endOf(s)],pz:true}]),tiles:PZ,
+    after:ss.map(P).join(" ")}));
+ }},
+{id:"satzart",icon:"🏷️",name:"Welche Satzart?",info:"Ist es ein Aussagesatz, ein Fragesatz oder ein Ausrufesatz?",
+ help:`<p>Schau auf das Satzzeichen am Ende:</p><p><b>.</b> → Aussagesatz &nbsp; <b>?</b> → Fragesatz &nbsp; <b>!</b> → Ausrufesatz</p><p>Bei „schwer“ fehlt das Satzzeichen. Lies den Satz und überlege: Erzählt, fragt oder ruft er?</p>`,
+ gen(l){
+  if(l===1) return shuffle(pick(SA,3).concat(pick(SW,3).map(wq),pick(SF,2))).map(s=>artT(s));
+  if(l===2) return shuffle(pick(SA,3).concat(pick(SQ,2),pick(SW,1).map(wq),pick(SE,2))).map(s=>artT(s));
+  return shuffle(pick(SA,3).concat(pick(SQ,2),pick(SW,1).map(wq),pick(SF,2))).map(s=>artT(s,true));
+ }},
+{id:"trennen",icon:"✂️",name:"Sätze trennen",info:"Wo endet ein Satz? Tippe die Stelle an.",
+ help:`<p>Lies die Wörter. Wo ist ein Satz zu Ende? Der nächste Satz beginnt mit einem <b>großen</b> Buchstaben.</p><p>Tippe zwischen die Wörter. Dann tippe auf „Prüfen“.</p>`,
+ gen(l){return (l===1?pick(T2,N):l===2?pick(T3,6):pick(TX,6)).map(splitT);}},
+{id:"wfragen",icon:"🔎",name:"W-Fragen",info:"Ziehe das passende W-Wort an den Satzanfang.",
+ help:`<p>Lies zuerst die Antwort. Dann überlege, welches W-Wort passt:</p><p><b>Wer?</b> eine Person &nbsp; <b>Was?</b> eine Sache &nbsp; <b>Wo?</b> ein Ort &nbsp; <b>Wann?</b> eine Zeit &nbsp; <b>Wie?</b> wie etwas ist &nbsp; <b>Warum?</b> ein Grund &nbsp; <b>Wohin?</b> ein Ziel &nbsp; <b>Woher?</b> woher jemand kommt</p>`,
+ gen(l){const ws=l===1?W1:l===2?W2:W3;
+  return pick(SW.filter(x=>ws.includes(x[0])),N).map(([w,r,a])=>({type:"drag",prompt:"Welches W-Wort passt? Ziehe es an den Satzanfang.",
+   top:`<div class="sub">Antwort: <b>${a}</b></div>`,say:`Welches W-Wort passt? Lücke ${r} Antwort: ${a}`,rows:[[{slot:true,ans:[w],wide:true,v:true},{t:r.slice(0,-1)+"<b class='pz'>?</b>"}]],
+   tiles:ws.map(x=>({l:x,v:x,c:"w"})),after:`<b class="wq">${w}</b> ${r} – ${a}`}));}},
+{id:"bauen",icon:"🧱",name:"Sätze bauen",info:"Lege die Satzteile in die richtige Reihenfolge.",
+ help:`<p>Tippe die Kärtchen nacheinander an. Das erste Kärtchen beginnt mit einem großen Buchstaben.</p><p>Schau auf das Satzzeichen: Bei <b>.</b> steht das Verb an 2. Stelle. Bei <b>!</b> und oft bei <b>?</b> steht das Verb vorne.</p><p>Tippe auf ein Kärtchen im Satz, um es zurückzulegen.</p>`,
+ gen(l){
+  if(l===1) return pick(OA,N).map(c=>orderT(c,"."));
+  if(l===2) return pick(OQ,N).map(c=>orderT(c,"?"));
+  return shuffle(pick(OA,3).map(c=>orderT(c,".")).concat(pick(OQ,2).map(c=>orderT(c,"?")),pick(OF,3).map(c=>orderT(c,"!"))));
+ }},
+{id:"anfang",icon:"🔠",name:"Satzanfang und Satzzeichen",info:"Schreibe den ersten Buchstaben und das Satzzeichen.",
+ help:`<p>Am <b>Satzanfang</b> schreibt man <b>groß</b>. Am <b>Satzende</b> steht ein Satzzeichen.</p><p>Tippe auf die Lücke und schreibe mit der Tastatur. Für große Buchstaben zuerst <b>⇧</b> antippen.</p>`,
+ gen(l){
+  if(l===1) return pick(SA,N).map(s=>lpT([s]));
+  if(l===2) return shuffle(pick(SA,2).concat(pick(SQ,2),pick(SW,2).map(wq),pick(SF,2))).map(s=>lpT([s]));
+  return pick(TX,5).map(lpT);
+ }},
+{id:"umbauen",icon:"🔄",name:"Sätze umbauen",info:"Mache aus einem Satz eine Frage, eine Aussage oder eine Aufforderung.",
+ help:`<p><b>Aussage → Frage:</b> Das Verb geht nach vorne. Tom spielt. → <b>Spielt</b> Tom?</p><p><b>Frage → Aussage:</b> Das Verb geht an die 2. Stelle. Spielt Tom? → Tom <b>spielt</b>.</p><p><b>Aufforderung:</b> Das Verb steht vorne. Du holst den Ball. → <b>Hol</b> den Ball!</p><p>Achte auf den großen Buchstaben am Satzanfang!</p>`,
+ gen(l){
+  if(l===1) return pick(QA,N).map(([sa,sq,v,p,r])=>{const f=fo(v,p);const o=fo(v,other(p));return {type:"drag",prompt:"Mache eine Frage daraus. Ziehe das Verb nach vorne.",
+    top:`<div class="big" style="font-size:1.6rem">${sa} <span class="verb">${f}</span> ${r}<b class="pz">.</b></div><div class="sub">⬇</div>`,say:`Mache eine Frage daraus. ${sa} ${f} ${r}.`,
+    rows:[[{slot:true,ans:[cap(f)],wide:true,v:true},{t:sq},{t:r+"<b class='pz'>?</b>"}]],tiles:shuffle([cap(f),f,cap(o)]).map(x=>({l:x,v:x,c:"v"})),
+    after:`<span class="verb">${cap(f)}</span> ${sq} ${r}<b class="pz">?</b>`};});
+  if(l===2) return pick(QA,N).map(([sa,sq,v,p,r])=>{const f=fo(v,p);const o=fo(v,other(p));return {type:"drag",prompt:"Mache eine Aussage daraus. Ziehe das Verb an die 2. Stelle.",
+    top:`<div class="big" style="font-size:1.6rem"><span class="verb">${cap(f)}</span> ${sq} ${r}<b class="pz">?</b></div><div class="sub">⬇</div>`,say:`Mache eine Aussage daraus. ${cap(f)} ${sq} ${r}?`,
+    rows:[[{t:sa},{slot:true,ans:[f],wide:true,v:true},{t:r+"<b class='pz'>.</b>"}]],tiles:shuffle([f,cap(f),o]).map(x=>({l:x,v:x,c:"v"})),
+    after:`${sa} <span class="verb">${f}</span> ${r}<b class="pz">.</b>`};});
+  return pick(AUF,N).map(([v,r])=>{const p=one([1,4]);const pr=p===1?"Du":"Ihr";const f=fo(v,p);const imp=p===1?cap(st(v)):cap(fo(v,4));
+    const tiles=p===1?[imp,cap(fo(v,1)),st(v)]:[imp,cap(fo(v,1)),fo(v,4)];
+    return {type:"drag",prompt:"Mache eine Aufforderung daraus. Ziehe das passende Verb nach vorne.",
+     top:`<div class="big" style="font-size:1.6rem">${pr} <span class="verb">${f}</span> ${r}<b class="pz">.</b></div><div class="sub">⬇</div>`,say:`Mache eine Aufforderung daraus. ${pr} ${f} ${r}.`,
+     rows:[[{slot:true,ans:[imp],wide:true,v:true},{t:r+"<b class='pz'>!</b>"}]],tiles:shuffle(tiles).map(x=>({l:x,v:x,c:"v"})),
+     after:`<span class="verb">${imp}</span> ${r}<b class="pz">!</b>`};});
+ }}
+];
+const LV=["","leicht","mittel","schwer"];
+const SR={zeichen:[0,1,2,5],satzart:[1,2,5],trennen:[0],wfragen:[3],bauen:[1,4,5,7],anfang:[0],umbauen:[6,7]};
+const RULE=new Proxy({},{get:(_,k)=>{const x=TOPICS[+k];return `<div class="rule"><div class="rt">${x.icon} ${x.t}</div><div class="ex">${x.r}</div><div class="ex">${x.ex()}</div></div>`;}});
+
+
+/* ---------- Ablauf ---------- */
+let cur=null; // {st,l,tasks,i,errs,results}
+function home(){
+  cur=null;kbHandler=null;try{speechSynthesis.cancel();}catch(e){}
+  main.innerHTML=`<div class="ov"><button class="btn" id="hUeb">📘 Übersicht: Das weiß ich über Sätze</button><button class="btn green" id="hWort">📚 Merkwörter</button></div>
+  <div class="intro">Wähle eine Station und eine Stufe. Für jede Runde bekommst du bis zu ⭐⭐⭐.</div><div class="grid">`+
+  STATIONEN.map((s,si)=>`<div class="station"><h2>${s.icon} ${si+1}. ${s.name}</h2><p>${s.info}</p><div class="levels">`+
+   [1,2,3].map(l=>`<button class="lvl l${l}" data-s="${si}" data-l="${l}">${LV[l]}<span class="stars">${"⭐".repeat(stars[s.id+l]||0)}</span></button>`).join("")+
+   `</div></div>`).join("")+`</div>`;
+  main.querySelectorAll(".lvl").forEach(b=>b.onclick=()=>start(+b.dataset.s,+b.dataset.l));
+  $("#hUeb").onclick=uebersicht;$("#hWort").onclick=()=>modal(WORT);
+}
+function start(si,l){
+  const s=STATIONEN[si];
+  cur={si,s,l,tasks:s.gen(l),i:0,results:[]};
+  show();
+}
+function header(){
+  return `<div class="top"><span class="tag">${cur.s.icon} ${cur.s.name} – ${LV[cur.l]}</span><span class="prog">`+
+   cur.tasks.map((_,k)=>`<span class="dot ${k<cur.i?(cur.results[k]?"err":"ok"):k===cur.i?"now":""}"></span>`).join("")+`</span></div>`;
+}
+function show(){
+  if(cur.i>=cur.tasks.length)return finish();
+  const t=cur.tasks[cur.i];t.err=false;
+  main.innerHTML=header()+`<div class="card" id="card"><button class="say" id="say" title="Vorlesen">🔊</button>
+    <div class="prompt">${t.prompt}</div>${t.top||t.html||""}<div id="area"></div><div class="fb" id="fb"></div><div id="next"></div></div>`;
+  $("#say").onclick=()=>speak(t.say||t.prompt);
+  kbHandler=null;({choice:rChoice,cut:rCut,tap:rTap,drag:rDrag,letters:rLetters,order:rOrder,split:rSplit})[t.type](t,$("#area"));
+}
+function wrong(el,msg){
+  cur.tasks[cur.i].err=true;
+  const fb=$("#fb");fb.className="fb bad";fb.textContent=msg||"Versuche es noch einmal.";
+  if(el){el.classList.remove("shake");void el.offsetWidth;el.classList.add("shake");}
+}
+function solved(t){
+  const fb=$("#fb");fb.className="fb ok";fb.innerHTML=`${one(LOB)} <span style="font-weight:normal;color:#222">${t.after||""}</span>`;
+  $("#next").innerHTML=`<button class="btn" id="bNext">Weiter ➜</button>`;
+  $("#bNext").onclick=()=>{cur.results[cur.i]=t.err;cur.i++;show();};
+  $("#bNext").focus({preventScroll:true});
+}
+function finish(){
+  const w=cur.results.filter(Boolean).length,n=cur.tasks.length;
+  const s=w===0?3:w<=Math.ceil(n/4)?2:1;
+  const key=cur.s.id+cur.l;
+  if(s>(stars[key]||0)){stars[key]=s;save();}
+  main.innerHTML=`<div class="card"><div class="prompt">Geschafft!</div><div class="res">${"⭐".repeat(s)}${"☆".repeat(3-s)}</div>
+   <p style="font-size:1.1rem">${n-w} von ${n} Aufgaben auf Anhieb richtig.</p>
+   <button class="btn" id="rAgain">🔁 Nochmal</button>${cur.l<3?`<button class="btn green" id="rNext">➜ Stufe ${LV[cur.l+1]}</button>`:""}
+   <button class="btn grey" id="rHome">🏠 Übersicht</button><div class="sig">by J.Otto</div></div>`;
+  const {si,l}=cur;
+  $("#rAgain").onclick=()=>start(si,l);
+  if($("#rNext"))$("#rNext").onclick=()=>start(si,l+1);
+  $("#rHome").onclick=home;
+}
+
+/* ---------- Aufgabentypen ---------- */
+function rChoice(t,a){
+  a.innerHTML=`<div class="opts">`+t.options.map(o=>`<button class="opt">${o}</button>`).join("")+`</div>`;
+  a.querySelectorAll(".opt").forEach(b=>b.onclick=()=>{
+    if(b.disabled)return;
+    if(t.correct.includes(b.textContent)){b.classList.add("ok");a.querySelectorAll(".opt").forEach(x=>x.disabled=true);solved(t);}
+    else{b.classList.add("bad");b.disabled=true;wrong(b);}
+  });
+}
+function rCut(t,a){
+  const w=t.word;let h=`<div>${t.pre?`<span class="pron" style="font-size:2.4rem">${t.pre}</span> `:""}<span class="cut" id="cut">`;
+  for(let i=0;i<w.length;i++){if(i>0)h+=`<button class="gap" data-i="${i}" aria-label="hier trennen"></button>`;h+=`<span class="ch">${w[i]}</span>`;}
+  a.innerHTML=h+`</span></div><div class="hint">Tippe zwischen zwei Buchstaben.</div>`;
+  a.querySelectorAll(".gap").forEach(g=>g.onclick=()=>{
+    if(+g.dataset.i===t.at){g.classList.add("ok");
+      $("#cut").innerHTML=`<span class="stamm">${w.slice(0,t.at)}</span><span style="color:#999">&nbsp;|&nbsp;</span><span class="end">${w.slice(t.at)}</span>`;solved(t);}
+    else{g.classList.add("bad");setTimeout(()=>g.classList.remove("bad"),700);wrong($("#cut"));}
+  });
+}
+function rTap(t,a){
+  a.innerHTML=`<div class="wgrid${t.blocks?" blocks":""}">`+t.words.map((o,k)=>`<button class="wcard" data-k="${k}">${o.w}${t.blocks?`<small>${k+1}.</small>`:""}</button>`).join("")+
+   (t.punct?`<span class="punct">${t.punct}</span>`:"")+`</div><button class="btn" id="chk">✔ Prüfen</button>`;
+  a.querySelectorAll(".wcard").forEach(b=>b.onclick=()=>{b.classList.remove("bad");b.classList.toggle("sel");});
+  $("#chk").onclick=()=>{
+    let ok=true;
+    a.querySelectorAll(".wcard").forEach(b=>{const o=t.words[+b.dataset.k];const s=b.classList.contains("sel");
+      if(s&&!o.t){b.classList.add("bad");b.classList.remove("sel");ok=false;}
+      if(!s&&o.t)ok=false;});
+    if(ok){a.querySelectorAll(".wcard").forEach(b=>{b.disabled=true;if(b.classList.contains("sel"))b.classList.add("ok");});$("#chk").remove();solved(t);}
+    else wrong(null,t.blocks?"Noch nicht ganz. Welches Kärtchen sagt, was jemand tut?":"Noch nicht ganz. Schau genau auf den Wortstamm.");
+  };
+}
+function rDrag(t,a){
+  let h=`<div class="rows ${t.table?"table":""}">`;
+  t.rows.forEach((r,ri)=>{h+=`<div class="row${t.story?" story":""}">`+r.map(p=>p.slot?`<span class="slot${p.wide?" wide":""}${p.p?" p":""}${p.v?" v":""}" data-r="${ri}"></span>`:`<span class="${p.c||""}">${p.t}</span>`).join("")+`</div>`;});
+  h+=`</div><div class="tiles">`+t.tiles.map((x,k)=>`<span class="tile${typeof x.v==="number"?" p":""}${x.c?" "+x.c:""}" data-k="${k}">${x.l}</span>`).join("")+`</div>`;
+  h+=`<div class="hint">Ziehen – oder erst antippen, dann das Kästchen antippen.</div>`;
+  if(t.check)h+=`<button class="btn" id="chk">✔ Prüfen</button>`;
+  a.innerHTML=h;
+  const slots=[...a.querySelectorAll(".slot")];
+  let selected=null,done=false;
+  const ansOf=s=>{const ps=t.rows[+s.dataset.r].filter(p=>p.slot);return ps[[...s.parentNode.querySelectorAll(".slot")].indexOf(s)].ans;};
+  function drop(slot,k){
+    if(done||slot.classList.contains("ok"))return;
+    const tile=t.tiles[k];
+    let txt=typeof tile.v==="number"?tile.l:tile.v;
+    if(t.rows[+slot.dataset.r].find(p=>p.slot&&p.cap)&&slot===slot.parentNode.querySelector(".slot"))txt=txt[0].toUpperCase()+txt.slice(1);
+    slot.textContent=txt;slot.dataset.v=k;
+    slot.classList.add("filled");slot.classList.remove("bad");
+    clearSel();
+    if(!t.check){
+      if(ansOf(slot).includes(tile.v)){slot.classList.add("ok");done=true;solved(t);}
+      else{slot.classList.add("bad");wrong(slot,"Diese Endung passt nicht. Versuche es noch einmal.".replace("Endung",typeof tile.v==="number"?"Pronomen":"Endung"));
+        setTimeout(()=>{if(!done){slot.textContent="";slot.classList.remove("filled","bad");delete slot.dataset.v;}},800);}
+    }
+  }
+  function clearSel(){selected=null;a.querySelectorAll(".tile.sel").forEach(x=>x.classList.remove("sel"));}
+  slots.forEach(s=>s.addEventListener("click",()=>{
+    if(selected!==null)drop(s,selected);
+    else if(t.check&&s.dataset.v!==undefined&&!s.classList.contains("ok")){s.textContent="";s.classList.remove("filled","bad");delete s.dataset.v;}
+  }));
+  a.querySelectorAll(".tile").forEach(el=>{
+    const k=+el.dataset.k;
+    el.addEventListener("pointerdown",ev=>{
+      if(done)return;
+      ev.preventDefault();
+      const sx=ev.clientX,sy=ev.clientY;let ghost=null,over=null;
+      const move=e=>{
+        if(!ghost&&Math.hypot(e.clientX-sx,e.clientY-sy)>8){ghost=el.cloneNode(true);ghost.classList.add("ghost");ghost.classList.remove("sel");document.body.appendChild(ghost);}
+        if(ghost){ghost.style.left=e.clientX+"px";ghost.style.top=e.clientY+"px";
+          const u=document.elementFromPoint(e.clientX,e.clientY);const s=u&&u.closest(".slot");
+          if(over&&over!==s)over.classList.remove("hover");if(s&&a.contains(s)){s.classList.add("hover");over=s;}else over=null;}
+      };
+      const up=e=>{
+        document.removeEventListener("pointermove",move);document.removeEventListener("pointerup",up);document.removeEventListener("pointercancel",up);
+        if(over)over.classList.remove("hover");
+        if(ghost){ghost.remove();const u=document.elementFromPoint(e.clientX,e.clientY);const s=u&&u.closest(".slot");
+          if(s&&a.contains(s))drop(s,k);}
+        else{const was=el.classList.contains("sel");clearSel();if(!was){el.classList.add("sel");selected=k;}}
+      };
+      document.addEventListener("pointermove",move);document.addEventListener("pointerup",up);document.addEventListener("pointercancel",up);
+    });
+  });
+  if(t.check)$("#chk").onclick=()=>{
+    if(slots.some(s=>s.dataset.v===undefined)){const fb=$("#fb");fb.className="fb bad";fb.textContent="Fülle zuerst alle Kästchen aus.";return;}
+    let ok=true;
+    slots.forEach(s=>{if(s.classList.contains("ok"))return;
+      if(ansOf(s).includes(t.tiles[+s.dataset.v].v))s.classList.add("ok");
+      else{ok=false;s.classList.add("bad");const ss=s;setTimeout(()=>{ss.textContent="";ss.classList.remove("filled","bad");delete ss.dataset.v;},900);}});
+    if(ok){done=true;$("#chk").remove();solved(t);}else wrong(null,"Die roten Kästchen stimmen noch nicht. Versuche es noch einmal.");
+  };
+}
+
+let kbHandler=null;
+document.addEventListener("keydown",e=>{if(kbHandler&&$("#modal").hidden)kbHandler(e);});
+function rLetters(t,a){
+  let gi=0;
+  const pg=p=>p.p?`<span class="lgap pg" data-g="${gi++}" data-a="${p.p}"></span>`:"";
+  const html=t.parts.map(p=>p.w?`<span class="lw"><span class="lgap" data-g="${gi++}" data-a="${p.w[0]}"></span>${p.w.slice(1)}${pg(p)}</span>`:`<span class="lw ${p.c||""}">${p.t}${pg(p)}</span>`).join(" ");
+  const rows=["qwertzuiopü","asdfghjklöä","⇧yxcvbnm⌫"].concat(t.punct?[".?!"]:[]);
+  a.innerHTML=`<div class="lrow">${html}</div><div class="kb" id="kb">`+rows.map(r=>`<div>`+[...r].map(k=>`<button class="key${k==="⇧"?" shift":""}${k==="⌫"?" bs":""}${".?!".includes(k)?" pk":""}" data-k="${k}">${k}</button>`).join("")+`</div>`).join("")+
+   `</div><button class="btn" id="chk">✔ Prüfen</button>`;
+  const gaps=[...a.querySelectorAll(".lgap")];let cur=0,shift=false,done=false;
+  const sel=i=>{cur=i;gaps.forEach((g,k)=>g.classList.toggle("act",k===i));};
+  const setShift=v=>{shift=v;a.querySelectorAll(".key").forEach(b=>{const k=b.dataset.k;if(k.length===1&&!"⇧⌫.?!".includes(k))b.textContent=v?k.toUpperCase():k;});a.querySelector(".shift").classList.toggle("on",v);};
+  const put=ch=>{if(done)return;const g=gaps[cur];g.textContent=ch;g.classList.remove("bad");g.classList.add("filled");
+    const nx=gaps.findIndex((x,k)=>k>cur&&!x.textContent);if(nx>=0)sel(nx);else{const any=gaps.findIndex(x=>!x.textContent);if(any>=0)sel(any);}};
+  const back=()=>{if(done)return;if(!gaps[cur].textContent&&cur>0)sel(cur-1);gaps[cur].textContent="";gaps[cur].classList.remove("filled","bad");};
+  gaps.forEach((g,k)=>g.onclick=()=>sel(k));sel(0);
+  a.querySelectorAll(".key").forEach(b=>b.onclick=()=>{const k=b.dataset.k;
+    if(k==="⇧")return setShift(!shift);if(k==="⌫")return back();
+    put(shift&&!".?!".includes(k)?k.toUpperCase():k);setShift(false);});
+  kbHandler=e=>{if(done)return;if(e.key==="Backspace"){e.preventDefault();back();}
+    else if(e.key==="Enter"){e.preventDefault();$("#chk")&&$("#chk").click();}
+    else if(/^[a-zA-ZäöüÄÖÜ]$/.test(e.key)||(t.punct&&/^[.?!]$/.test(e.key))){e.preventDefault();put(e.key);}};
+  $("#chk").onclick=()=>{
+    if(gaps.some(g=>!g.textContent)){const fb=$("#fb");fb.className="fb bad";fb.textContent="Fülle zuerst alle Lücken aus.";return;}
+    let ok=true,caseOnly=true;
+    gaps.forEach(g=>{if(g.textContent===g.dataset.a){g.classList.add("ok");return;}
+      ok=false;if(g.textContent.toLowerCase()!==g.dataset.a.toLowerCase())caseOnly=false;
+      g.classList.add("bad");setTimeout(()=>{g.textContent="";g.classList.remove("bad","filled");},900);});
+    if(ok){done=true;kbHandler=null;$("#chk").remove();$("#kb").remove();solved(t);}
+    else{wrong(null,caseOnly?"Der Buchstabe stimmt – aber groß oder klein? Schau noch einmal.":"Die roten Lücken stimmen noch nicht. Versuche es noch einmal.");
+      setTimeout(()=>{const f=gaps.findIndex(x=>!x.textContent);if(f>=0)sel(f);},950);}
+  };
+}
+
+function rOrder(t,a){
+  let pool=shuffle(t.cards.map((w,k)=>k));let guard=0;while(pool.every((k,i)=>k===i)&&guard++<10)pool=shuffle(pool);
+  const line=[];let done=false;
+  const draw=()=>{
+    a.innerHTML=`<div class="oline" id="oline">${line.map((k,i)=>`<button class="ocard in" data-i="${i}">${t.cards[k]}</button>`).join("")||'<span class="ohint">Tippe die Kärtchen an …</span>'}<b class="pz big2">${t.z}</b></div>
+     <div class="tiles">${pool.map((k,i)=>`<button class="ocard" data-p="${i}">${t.cards[k]}</button>`).join("")}</div>`;
+    a.querySelectorAll(".ocard[data-p]").forEach(b=>b.onclick=()=>{if(done)return;line.push(pool.splice(+b.dataset.p,1)[0]);draw();check();});
+    a.querySelectorAll(".ocard[data-i]").forEach(b=>b.onclick=()=>{if(done)return;pool.push(line.splice(+b.dataset.i,1)[0]);draw();});
+  };
+  const check=()=>{if(pool.length)return;
+    if(line.every((k,i)=>k===i)){done=true;a.querySelectorAll(".ocard").forEach(b=>b.classList.add("ok"));solved(t);}
+    else{wrong($("#oline"),"Die Reihenfolge stimmt noch nicht. Tippe auf ein Kärtchen, um es zurückzulegen.");
+      const f=line.findIndex((k,i)=>k!==i);const b=a.querySelector(`.ocard[data-i="${f}"]`);if(b)b.classList.add("bad");}
+  };
+  draw();
+}
+function rSplit(t,a){
+  const words=[],ends=new Set();
+  t.sents.forEach(s=>{const w=body(s).split(" ");w.forEach(x=>words.push(x));ends.add(words.length-1);});
+  const last=words.length-1;ends.delete(last);
+  a.innerHTML=`<div class="srow" id="srow">`+words.map((w,i)=>`<span class="sw">${w}</span>`+(i<last?`<button class="sgap" data-i="${i}" aria-label="Satzende"></button>`:`<b class="pz">${endOf(t.sents[t.sents.length-1])}</b>`)).join("")+
+   `</div><div class="hint">Tippe zwischen die Wörter, wo ein Satz endet.</div><button class="btn" id="chk">✔ Prüfen</button>`;
+  a.querySelectorAll(".sgap").forEach(g=>g.onclick=()=>{g.classList.remove("bad");g.classList.toggle("on");});
+  $("#chk").onclick=()=>{
+    let ok=true,miss=0;
+    a.querySelectorAll(".sgap").forEach(g=>{const i=+g.dataset.i,on=g.classList.contains("on");
+      if(on&&!ends.has(i)){ok=false;g.classList.add("bad");g.classList.remove("on");}
+      if(!on&&ends.has(i)){ok=false;miss++;}});
+    if(ok){$("#chk").remove();a.querySelectorAll(".sgap.on").forEach(g=>g.classList.add("ok"));solved(t);}
+    else wrong(null,miss?`Noch nicht ganz. Es fehlt ${miss===1?"noch ein Satzende":"noch "+miss+" Satzenden"}. Achte auf große Buchstaben.`:"Die rote Stelle ist kein Satzende.");
+  };
+}
+
+/* ---------- Hilfe, Merkkarte, Vollbild ---------- */
+function modal(html){
+  $("#mbox").innerHTML=html+`<p style="text-align:center"><button class="btn" id="mClose">Schließen</button></p><div class="sig" style="text-align:right">by J.Otto</div>`;
+  $("#modal").hidden=false;$("#mClose").onclick=()=>{$("#modal").hidden=true;};
+}
+$("#modal").onclick=e=>{if(e.target.id==="modal")$("#modal").hidden=true;};
+/* ---------- Übersicht im Anklickmodus ---------- */
+const sgs=(a,vi,z)=>a.map((w,k)=>`<span class="sg${k===vi?" v":""}">${w}</span>`).join("")+`<b class="pz">${z}</b>`;
+const firstBig=s=>`<b class="gk">${s[0]}</b>${s.slice(1,-1)}<b class="pz">${endOf(s)}</b>`;
+const VI=c=>["Wo","Was","Wann","Wer","Wie","Wohin","Warum","Woher"].includes(c[0])?1:0;
+const TOPICS=[
+ {icon:"✍️",t:"Was ist ein Satz?",r:"Ein Satz beginnt mit einem <b>großen Buchstaben</b>. Am Ende steht ein <b>Satzzeichen</b>: Punkt <b class='pz'>.</b> &nbsp; Fragezeichen <b class='pz'>?</b> &nbsp; Ausrufezeichen <b class='pz'>!</b>",
+  ex:()=>[one(SA),one(SQ),wq(one(SW)),one(SF)].map(s=>`<div class="exl">${firstBig(s)}</div>`).join("")},
+ {icon:"💬",t:"Aussagesatz",r:"Mit einem <b>Aussagesatz</b> erzähle ich etwas. Am Ende steht ein <b>Punkt</b> <b class='pz'>.</b> Das <span class='verb'>Verb</span> steht an <b>2. Stelle</b>.",
+  ex:()=>pick(OA,3).map(c=>`<div class="exl">${sgs(c,1,".")}</div>`).join("")},
+ {icon:"❓",t:"Fragesatz",r:"Mit einem <b>Fragesatz</b> frage ich etwas. Am Ende steht ein <b>Fragezeichen</b> <b class='pz'>?</b>",
+  ex:()=>pick(OQ.filter(c=>!VI(c)),2).concat(pick(OQ.filter(c=>VI(c)),1)).map(c=>`<div class="exl">${sgs(c,VI(c),"?")}</div>`).join("")},
+ {icon:"🔎",t:"W-Fragen",r:"<b>W-Fragen</b> beginnen mit einem <b class='wq'>W-Wort</b>: Wer? Was? Wo? Wann? Wie? Warum? Wohin? Woher? Danach kommt das <span class='verb'>Verb</span>.",
+  ex:()=>pick(SW,3).map(([w,r,a])=>`<div class="exl"><b class="wq">${w}</b> ${r} – <i>${a}</i></div>`).join("")},
+ {icon:"👍",t:"Ja-Nein-Fragen",r:"Bei <b>Ja-Nein-Fragen</b> steht das <span class='verb'>Verb</span> an <b>1. Stelle</b>. Die Antwort heißt <b>Ja</b> oder <b>Nein</b>.",
+  ex:()=>pick(OQ.filter(c=>!VI(c)),3).map(c=>`<div class="exl">${sgs(c,0,"?")} – <i>${one(["Ja.","Nein."])}</i></div>`).join("")},
+ {icon:"📣",t:"Ausrufesatz",r:"Mit einem <b>Ausrufesatz</b> rufe ich etwas oder ich fordere jemanden auf. Am Ende steht ein <b>Ausrufezeichen</b> <b class='pz'>!</b> Bei einer Aufforderung steht das <span class='verb'>Verb</span> vorne.",
+  ex:()=>pick(OF,2).map(c=>`<div class="exl">Aufforderung: ${sgs(c,0,"!")}</div>`).join("")+`<div class="exl">Ausruf: ${P(one(SE))}</div>`},
+ {icon:"🔄",t:"Sätze umbauen",r:"Aus einer <b>Aussage</b> mache ich eine <b>Frage</b>: Das <span class='verb'>Verb</span> geht nach vorne. Bei einer <b>Aufforderung</b> steht das Verb auch vorne.",
+  ex:()=>{const [sa,sq,v,p,r]=one(QA);const f=fo(v,p);const [v2,r2]=one(AUF);const p2=one([1,4]);
+   return `<div class="exl">${sa} <span class="verb">${f}</span> ${r}<b class="pz">.</b> → <span class="verb">${cap(f)}</span> ${sq} ${r}<b class="pz">?</b></div>
+   <div class="exl">${p2===1?"Du":"Ihr"} <span class="verb">${fo(v2,p2)}</span> ${r2}<b class="pz">.</b> → <span class="verb">${p2===1?cap(st(v2)):cap(fo(v2,4))}</span> ${r2}<b class="pz">!</b></div>`;}},
+ {icon:"🔢",t:"Wo steht das Verb?",r:"<b class='pz'>.</b> Aussagesatz: Verb an <b>2. Stelle</b> &nbsp; <b class='pz'>?</b> Fragesatz: Verb <b>manchmal</b> an <b>1. Stelle</b> &nbsp; <b class='pz'>!</b> Aufforderung: Verb an <b>1. Stelle</b>",
+  ex:()=>{const q=one(OQ);return `<div class="exl">${sgs(one(OA),1,".")}</div><div class="exl">${sgs(q,VI(q),"?")}</div><div class="exl">${sgs(one(OF),0,"!")}</div>`;}}
+];
+
+function uebersicht(){
+  modal(`<h2>📘 Übersicht: Das weiß ich über Sätze</h2><p>Tippe auf ein Kärtchen.</p><div class="tgrid">`+
+   TOPICS.map((x,i)=>`<button class="tcard" data-i="${i}"><span class="ti">${x.icon}</span>${x.t}</button>`).join("")+`</div>`);
+  document.querySelectorAll(".tcard").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=TOPICS[i];
+  modal(`<button class="btn grey" id="tBack">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="rule"><div class="rt">${x.r}</div><button class="say" id="tSay" style="top:.3rem">🔊</button></div>
+   <h3>Beispiele</h3><div id="tEx" class="rule exbox"></div>
+   <p style="text-align:center"><button class="btn green" id="tNew">🔄 Neue Beispiele</button>
+   ${i>0?`<button class="btn" id="tPrev">◀</button>`:""}${i<TOPICS.length-1?`<button class="btn" id="tNext">▶</button>`:""}</p>`);
+  const fill=()=>{$("#tEx").innerHTML=x.ex();};fill();
+  $("#tNew").onclick=fill;$("#tBack").onclick=uebersicht;
+  $("#tSay").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent.replace(/\./g,"Punkt").replace(/\?/g,"Fragezeichen").replace(/!/g,"Ausrufezeichen"));};
+  if($("#tPrev"))$("#tPrev").onclick=()=>topic(i-1);
+  if($("#tNext"))$("#tNext").onclick=()=>topic(i+1);
+}
+const WORT=`<h2>📚 Merkwörter: Sätze</h2>
+<h3>Die Satzzeichen</h3><table class="mtab"><tr><td><b class="pz">.</b></td><td>Punkt</td><td>Aussagesatz</td></tr><tr><td><b class="pz">?</b></td><td>Fragezeichen</td><td>Fragesatz</td></tr><tr><td><b class="pz">!</b></td><td>Ausrufezeichen</td><td>Ausrufesatz</td></tr></table>
+<h3>Die W-Wörter</h3><div class="mw">${W3.map(w=>`<span class="w"><b class="wq">${w}</b>?</span>`).join("")}</div>
+<h3>Wichtige Wörter</h3><div class="mw">${["der Satz","die Sätze","die Frage","fragen","die Antwort","antworten","rufen","erzählen","bitte","danke"].map(w=>`<span class="w">${w}</span>`).join("")}</div>`;
+$("#bMerk").onclick=uebersicht;
+document.addEventListener("click",e=>{if(e.target&&e.target.id==="toWort")modal(WORT);});
+$("#bHelp").onclick=()=>{
+  if(cur)modal(`<h2>${cur.s.icon} ${cur.s.name}</h2>`+SR[cur.s.id].map(k=>RULE[k]).join("")+`<h3>So geht's</h3>`+cur.s.help);
+  else modal(`<h2>❓ So geht die Werkstatt</h2><ul><li>Wähle eine Station und eine Stufe: <b style="color:#43a047">leicht</b>, <b style="color:#ef9f00">mittel</b> oder <b style="color:#d84315">schwer</b>.</li>
+   <li>Eine Runde hat meistens ${N} Aufgaben, bei Texten weniger.</li><li>🔊 liest die Aufgabe vor.</li><li>📘 Übersicht zeigt dir alles, was du über Sätze weißt – mit Beispielen.</li><li>📚 Merkwörter zeigt dir die Satzzeichen und W-Wörter.</li>
+   <li>Ziehen: Halte das Kärtchen fest und lege es in das Kästchen. Oder tippe erst das Kärtchen und dann das Kästchen an.</li>
+   <li>Alles auf Anhieb richtig: ⭐⭐⭐</li><li>🏠 bringt dich zur Startseite.</li></ul>`);
+};
+$("#bHome").onclick=home;
+const fsOK=document.fullscreenEnabled||document.webkitFullscreenEnabled;
+if(!fsOK)$("#bFull").style.display="none";
+$("#bFull").onclick=()=>{
+  try{
+    if(document.fullscreenElement||document.webkitFullscreenElement){(document.exitFullscreen||document.webkitExitFullscreen).call(document);}
+    else{const d=document.documentElement;(d.requestFullscreen||d.webkitRequestFullscreen).call(d);}
+  }catch(e){}
+};
+home();
+</script>
+</body>
+</html>

@@ -1,0 +1,725 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernwerkstatt Wetter</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--z:#1d4e89;--e:#2f8f3a;--el:#a6dc8f;--f:#8ec5ef;--bg:#faf6ee;--card:#fff;--line:#d9cfbd;--ink:#2b2b2b;--ok:#2e8b57;--warn:#d97a12;--hl:#ffe27a;--beige:#efdcb5;--beigel:#a8844f;--muted:#6b6250}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.cz{color:var(--z)}.ce{color:var(--e)}.ck{color:var(--ink)}
+body.nocol .cz,body.nocol .ce,body.nocol .wz,body.nocol .we{color:inherit}
+.wz{color:var(--z)}.we{color:var(--e)}.wk{color:var(--ink)}
+.hidden{display:none!important}
+/* Start */
+#home{max-width:1150px;margin:0 auto;padding:1.2rem 1.2rem 2rem}
+#home h1{font-size:2.3rem;margin:.2rem 0 .2rem;display:flex;align-items:center;gap:.6rem}
+#home .sub{color:var(--muted);margin:0 0 1rem;font-size:1.1rem}
+.settings{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem 1rem;margin-bottom:1rem}
+.settings span{font-weight:bold}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:.8rem;overflow:hidden}
+.seg button{border:0;background:#fff;padding:.45rem .9rem;font-size:1.05rem}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button.on{background:var(--z);color:#fff}
+.group{margin:1.1rem 0 .5rem;font-size:1.25rem;color:var(--muted);font-weight:bold;border-bottom:2px solid var(--line);padding-bottom:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.8rem}
+.st{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem .7rem .6rem;text-align:left;display:flex;flex-direction:column;gap:.35rem;min-height:170px;transition:transform .1s}
+.st:active{transform:scale(.97)}
+.st .ic{height:74px;display:flex;align-items:center;justify-content:center}
+.st .ic svg{max-height:74px;max-width:100%}
+.st b{font-size:1.15rem}
+.st .nr{display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;text-align:center;line-height:1.6rem;font-size:.95rem;margin-right:.3rem}
+.st small{color:var(--muted);font-size:.9rem}
+.st .stars{font-size:.95rem;color:#c8961a;min-height:1.1rem}
+.foot{margin-top:1.4rem;color:var(--muted);text-align:right;font-size:.95rem}
+/* Game */
+#game{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;background:var(--card);border-bottom:2px solid var(--line);flex-wrap:wrap}
+header h2{margin:0;font-size:1.35rem;flex:1;min-width:150px}
+.plain{border:2px solid var(--line);background:#fff;border-radius:.7rem;padding:.4rem .8rem;font-size:1.05rem}
+.plain.on{background:var(--hl);border-color:#e0b800}
+#homeBtn{font-size:1.5rem;padding:.2rem .9rem}
+#dots{display:flex;gap:.4rem;justify-content:center;padding:.6rem 0 .1rem}
+#dots i{width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid var(--line);background:#fff}
+#dots i.cur{border-color:var(--z)}
+#dots i.star{background:#f2c230;border-color:#d9a400}
+#dots i.ok{background:var(--el);border-color:var(--e)}
+#dots i.miss{background:#f5c58f;border-color:var(--warn)}
+main{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:.4rem 1rem 1rem;gap:.8rem}
+#prompt{font-size:1.75rem;font-weight:bold;text-align:center;display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:wrap}
+#prompt .big{font-size:2.3rem}
+.spk{border:2px solid var(--line);background:#fff;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.3rem;padding:0;flex:none}
+.legend{font-size:1.1rem;color:var(--muted);display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.legend b{font-size:1.5rem;color:var(--ink)}
+#pic{display:flex;justify-content:center;align-items:center;max-width:100%}
+.pic{display:block;max-width:100%}
+svg.dienes{height:230px}
+svg.field{height:300px}
+svg.strahl{width:min(980px,94vw)}
+svg.kette{width:min(900px,94vw)}
+svg.money{max-height:260px;width:auto;max-width:min(700px,92vw)}
+#answer{display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%}
+.opts{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.opt{min-width:7rem;padding:.6rem 1.2rem;font-size:2.4rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem}
+.opt.word{font-size:1.9rem;min-width:13rem}
+.opt.pic{padding:.5rem;min-width:0;display:flex;align-items:center;justify-content:center;width:min(300px,29vw);height:230px}
+.opt.pic.four{width:min(250px,22vw);height:210px}
+.opt.pic svg{max-width:100%;max-height:100%}
+.opt.pic .wordbox{font-size:1.7rem}
+.opt.arrow{font-size:3rem;min-width:5.5rem}
+.opt.bad{border-color:var(--warn);background:#fde9d2;opacity:.6}
+.opt.good{border-color:var(--ok);background:#dff3e4}
+.eq{font-size:2.4rem;font-weight:bold;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.eq .op{color:var(--muted)}
+.eq .lab{font-size:1.6rem}
+.fld{min-width:4.6rem;height:4rem;border:3px dashed #b8ab92;border-radius:.8rem;background:#fff;font-size:2.3rem;font-weight:bold;padding:0 .4rem}
+.fld.act{border-style:solid;border-color:#e0b800;background:#fff8d6}
+.fld.bad{border-style:solid;border-color:var(--warn);background:#fde9d2}
+.fld.good{border-style:solid;border-color:var(--ok);background:#dff3e4}
+.keys{display:grid;grid-template-columns:repeat(6,4.4rem);gap:.45rem}
+.key{height:4rem;font-size:2.1rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.8rem}
+.key.wide{grid-column:span 2;font-size:1.4rem}
+.key:active,.opt:active,.tool:active{transform:scale(.95)}
+.check{background:var(--z);color:#fff;border:0;border-radius:.9rem;font-size:1.5rem;padding:.6rem 1.8rem;font-weight:bold}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.tool{background:#fff;border:2px solid var(--line);border-radius:.8rem;font-size:1.4rem;padding:.5rem 1rem;font-weight:bold;min-width:5rem}
+.tool.z{border-color:var(--z);color:var(--z)}
+.tool.e{border-color:var(--e);color:var(--e)}
+#fb{min-height:3.2rem;font-size:1.4rem;font-weight:bold;text-align:center;padding:.4rem 1rem;border-radius:.8rem;max-width:900px}
+#fb.ok{background:#dff3e4;color:#1d6b3e}
+#fb.warn{background:#fdebd3;color:#8a4a00}
+footer{display:flex;justify-content:flex-end;padding:.5rem 1rem;border-top:2px solid var(--line);background:var(--card)}
+#next{font-size:1.5rem;padding:.6rem 2rem;border-radius:.9rem;border:0;background:var(--ok);color:#fff;font-weight:bold}
+#next:disabled{background:#c9c2b4}
+/* Tafel */
+table.tafel{border-collapse:collapse;font-weight:bold;font-size:1.35rem;background:#fff}
+table.tafel td{border:1.5px solid #bdb19a;width:2.9rem;height:2.45rem;text-align:center;padding:0}
+table.tafel tr:nth-child(5) td{border-bottom:3px solid #8e8270}
+table.tafel td:nth-child(5){border-right:3px solid #8e8270}
+table.tafel.click td{cursor:pointer}
+table.tafel td.hl{background:var(--hl)}
+table.tafel td.start{background:var(--hl);outline:3px solid #e0b800;outline-offset:-3px}
+table.tafel td.bad{background:#f8cf9c}
+table.tafel td.good{background:#bfe8c5}
+.cross{display:grid;grid-template-columns:repeat(3,6rem);grid-template-rows:repeat(3,5rem);gap:0}
+.cross>div{border:2px solid #bdb19a;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:bold}
+.cross>div.no{border:0;background:transparent}
+.cross>div.mid{background:var(--hl)}
+.cross .fld{min-width:5.2rem;height:4.2rem;border-radius:.5rem}
+/* Stellenwerttafel */
+table.swt{border-collapse:collapse;background:#fff;font-weight:bold}
+table.swt th{font-size:2rem;padding:.2rem 1.5rem;border:2px solid #8e8270;color:#fff}
+table.swt th.hz{background:var(--z)}table.swt th.he{background:var(--e)}
+table.swt td{border:2px solid #8e8270;vertical-align:middle;text-align:center;padding:.5rem;min-width:9.5rem;height:8rem}
+table.swt td.num{height:auto;font-size:2.4rem;padding:.3rem}
+.pl{display:inline-grid;grid-template-columns:repeat(5,1.5rem);gap:.3rem}
+.pl i{width:1.5rem;height:1.5rem;border-radius:50%;display:block}
+.pl i.pz{background:var(--z)}.pl i.pe{background:var(--el);border:2px solid var(--e)}
+.pl i.mv{outline:3px dashed var(--warn);outline-offset:2px}
+table.swt th.hh{background:#8a6d3b}table.swt td.tdh{min-width:5rem}
+.pl i.ph{background:#c9a86a;border:2px solid #8a6d3b;border-radius:.2rem}
+.gh{fill:none;stroke:#333;stroke-width:3}.gz{stroke:var(--z);stroke-width:5;stroke-linecap:round}.ge{fill:var(--e)}
+svg.geheim{height:90px;max-width:92vw}
+.tiles{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.tile{font-size:1.8rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .9rem}
+.tile.used{opacity:.3}
+.wline{min-height:4.2rem;min-width:22rem;border-bottom:4px solid #b8ab92;font-size:2.4rem;font-weight:bold;display:flex;align-items:flex-end;justify-content:center;padding:0 .5rem}
+.zdt{font-size:1.2rem;color:var(--muted);font-weight:bold}
+.settings input{font:inherit;font-size:1.1rem;width:7rem;padding:.35rem .5rem;border:2px solid var(--line);border-radius:.6rem}
+.mvnote{font-size:1.4rem;font-weight:bold;color:var(--muted)}
+.wordbig{font-size:3rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem 1.6rem}
+.seq{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;justify-content:center;font-size:2.3rem;font-weight:bold}
+.seq .box{min-width:4.8rem;height:4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;display:flex;align-items:center;justify-content:center}
+.seq .ar{color:var(--muted);font-size:1.6rem}
+.nb{border-collapse:collapse;background:#fff}
+.nb th{font-size:1.05rem;padding:.3rem .5rem;border:2px solid #bdb19a;background:#f3ecdf}
+.nb td{border:2px solid #bdb19a;padding:.4rem;text-align:center;font-size:2.3rem;font-weight:bold;min-width:6rem}
+.nb td.mid{background:var(--hl)}
+.arrows{display:inline-flex;gap:.3rem;align-items:center}
+.arr{display:inline-flex;width:3rem;height:3rem;border:2px solid var(--line);border-radius:.6rem;background:#fff;align-items:center;justify-content:center;font-size:2rem}
+/* SVG classes */
+.db{fill:var(--beige);stroke:var(--beigel);stroke-width:1}
+.dbo{fill:none;stroke:#7d6136;stroke-width:1.6}
+.du{fill:var(--beige);stroke:#7d6136;stroke-width:1.4}
+.lbl{font:bold 15px sans-serif;fill:var(--muted);text-anchor:middle}
+.fd{fill:var(--z)}.fe{fill:#fff;stroke:#b9b0a0;stroke-width:1.6}
+.fclick circle{cursor:pointer}
+.ax{stroke:#333;stroke-width:3}
+.tk{stroke:#333;stroke-width:2}
+.sl{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.mk{fill:var(--warn)}
+.kb{fill:var(--z);stroke:#0f2f57;stroke-width:1}.kw{fill:#fff;stroke:#777;stroke-width:1.2}
+.ks{stroke:#777;stroke-width:1.5}
+.clip{fill:#555}
+.kclick circle{cursor:pointer}
+.n10{fill:#f3c9c2;stroke:#a85a4e;stroke-width:2}.n5{fill:#dcdcd5;stroke:#7d7d73;stroke-width:2}
+.mt{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.gold{fill:#e2c25a;stroke:#9f8020;stroke-width:1.5}.silv{fill:#d5d9dd;stroke:#8a9097;stroke-width:1.5}
+.ct{font:bold 15px sans-serif;fill:#222;text-anchor:middle}
+.mclick g{cursor:pointer}
+/* End */
+#end{position:fixed;inset:0;background:rgba(40,35,25,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+#end .box{background:#fff;border-radius:1.4rem;padding:1.6rem 2rem;text-align:center;max-width:620px}
+#end h3{font-size:2.2rem;margin:.2rem 0}
+#end .stars{font-size:3rem;color:#e0a800;letter-spacing:.2rem;margin:.4rem 0 1rem}
+#end .row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+#end button{font-size:1.3rem;padding:.6rem 1.2rem;border-radius:.8rem;border:2px solid var(--line);background:#fff;font-weight:bold}
+#end button.main{background:var(--ok);color:#fff;border-color:var(--ok)}
+@media (max-width:700px){.keys{grid-template-columns:repeat(4,4rem)}#prompt{font-size:1.4rem}svg.field{height:240px}svg.dienes{height:180px}}
+
+/* Signatur */
+.sig{position:fixed;right:.7rem;bottom:.4rem;width:min(6.2rem,11vh);opacity:.85;pointer-events:none;z-index:3}
+.sig svg{display:block;width:100%;height:auto}
+#game:not(.hidden) ~ .sig{right:auto;left:.5rem;bottom:.25rem;width:min(4.6rem,8vh)}
+#game footer{padding-left:5.6rem}
+.emo{font-size:6rem;line-height:1.1;text-align:center}
+.word{font-size:2.4rem;font-weight:bold;text-align:center;letter-spacing:.03em}
+.wbig{font-size:3rem}
+.sent{font-size:2.3rem;font-weight:bold;text-align:center;line-height:1.5;max-width:min(1000px,94vw)}
+.big2{font-size:2.8rem}
+.mk2{background:var(--hl);border-radius:.35rem;padding:0 .25rem;box-shadow:0 0 0 2px #e0b800 inset}
+.gap{color:var(--warn);padding:0 .15rem}
+.hint2{color:var(--muted);font-size:1.3rem;font-weight:normal}
+.opt.word2{font-size:2.1rem;min-width:9rem}
+.opt.let{font-size:2.8rem;min-width:5.5rem}
+.opt.ord{font-size:2.3rem}
+.opt.usedx{opacity:.25}
+.taps{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:flex-end;max-width:min(1000px,96vw)}
+.tapb{background:#fff;border:3px solid var(--line);border-radius:.8rem;font-weight:bold;font-size:2.2rem;padding:.25rem .7rem}
+.taps.letter .tapb{min-width:4.2rem;height:4.6rem;font-size:2.8rem;padding:0}
+.taps.letter{gap:.35rem}
+.tapb.on{background:var(--hl);border-color:#e0b800}
+.tapb.good{background:#dff3e4;border-color:var(--ok)}
+.tapb.bad{background:#fde9d2;border-color:var(--warn)}
+.tail{font-size:2.2rem;font-weight:bold;margin-left:-.3rem}
+#help{display:flex;justify-content:center;width:100%}
+.merk{background:#fffbe8;border:2px dashed #e0b800;border-radius:1rem;padding:.5rem 1.1rem;font-size:1.2rem;line-height:1.55;max-width:min(880px,94vw);text-align:center}
+.ptab{border-collapse:collapse;margin:.2rem auto .3rem;font-size:1.2rem}
+.ptab td{border:1.5px solid #d9c27a;padding:.15rem .6rem;background:#fff}
+.vh{background:#ffe9a8;border-radius:.3rem;padding:0 .2rem}
+.steig{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.sbox,.fld.fake{display:inline-flex;align-items:center;justify-content:center;min-width:10rem;height:4.4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;font-size:2.1rem;font-weight:bold;padding:0 .6rem}
+.fld.fake{border-style:dashed;color:var(--muted)}
+.steig .ar{color:var(--muted);font-size:1.8rem}
+.slab{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:1rem}
+.slab span{min-width:10.9rem;text-align:center}
+.sb{color:var(--warn);padding:0 .25rem}
+.slots{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.slot{min-width:7rem;height:4.2rem;border:3px dashed #b8ab92;border-radius:.9rem;background:#fff;font-size:2.2rem;font-weight:bold;display:flex;align-items:center;justify-content:center;padding:0 .8rem}
+.slot.full{border-style:solid;border-color:var(--z)}
+.st .ic{font-size:1.45rem;font-weight:bold;color:var(--ink);text-align:center;line-height:1.2}
+@media (max-width:700px){.emo{font-size:4.2rem}.sent{font-size:1.6rem}.word{font-size:1.8rem}.wbig{font-size:2.2rem}.big2{font-size:2rem}.opt.word2{font-size:1.6rem;min-width:7rem}.tapb{font-size:1.6rem}.taps.letter .tapb{min-width:3rem;height:3.6rem;font-size:2rem}.sbox,.fld.fake{min-width:7rem;font-size:1.5rem;height:3.4rem}.slab span{min-width:7.5rem}.merk{font-size:1rem}}
+@media (max-height:560px) and (orientation:landscape){.emo{font-size:3.4rem}main{gap:.4rem}.sent{font-size:1.6rem}.wbig{font-size:2.2rem}}
+#pic{flex-direction:column;gap:.3rem}
+.wN{color:#cf2e2e}.wV{color:#1f5fbf}.wA{color:#2a8a3a}.wT{color:#e07a10}
+.tapb.cN,.opt.cN{color:#cf2e2e}.tapb.cV,.opt.cV{color:#1f5fbf}.tapb.cA,.opt.cA{color:#2a8a3a}.tapb.cT,.opt.cT{color:#e07a10}
+.tapb.good.cN,.tapb.good.cV,.tapb.good.cA,.tapb.good.cT{font-weight:bold}
+.merk .wN,.merk .wV,.merk .wA,.merk .wT{font-weight:bold}
+.sym{width:1.7em;height:1.7em;vertical-align:-.5em;display:inline-block}
+.symbig{width:4.4rem;height:4.4rem;display:block;margin:0 auto .2rem}
+.opt.symopt{display:flex;flex-direction:column;align-items:center;min-width:9.5rem;padding:.5rem .8rem}
+.opt.symopt small{font-size:1.15rem;font-weight:bold}
+.opt.sentopt{font-size:1.7rem;min-width:0}
+.vhint{font-size:1.6rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;justify-content:center;font-weight:bold}
+.group{display:flex;align-items:center;gap:.5rem}
+.group .plain.small{margin-left:auto;font-size:.9rem;padding:.2rem .7rem}
+.st.off{opacity:.4;border-style:dashed}
+.st .ic .sym{width:2.6rem;height:2.6rem;margin:0 .1rem}
+.merk .sym{width:1.9em;height:1.9em}
+#editHint{color:var(--muted);font-size:1rem}
+.grow .gname{display:inline-flex;align-items:center;gap:.3rem}
+@media (max-width:700px){.symbig{width:3.2rem;height:3.2rem}.opt.symopt{min-width:6.5rem}.opt.symopt small{font-size:.9rem}.opt.sentopt{font-size:1.2rem}}
+.clk{width:min(290px,62vw);height:auto;display:block}
+.clk.sm{width:110px}
+.st .ic .clk.sm{width:74px}
+.opt.clkopt{padding:.35rem;min-width:0}
+.opt.clkopt svg{width:min(165px,26vw)}
+.money{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;max-width:min(900px,94vw)}
+.note{width:128px;height:auto;display:block}
+.coin{height:auto;display:block}
+.st .ic .note{width:90px}.st .ic .coin{width:56px!important}
+.opt.monopt{padding:.4rem;min-width:0}
+.pursebox{min-height:96px;border:3px dashed #b8ab92;border-radius:1rem;padding:.5rem;display:flex;flex-wrap:wrap;gap:.35rem;width:min(760px,92vw);justify-content:center;align-items:center;background:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;max-width:min(900px,94vw)}
+.mbtn{border:0;background:transparent;padding:0}
+.mbtn:active{transform:scale(.94)}
+.empty{color:var(--muted);font-size:1.2rem}
+.clkctr{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.clab{font-weight:bold;margin-left:.8rem;font-size:1.2rem}
+.clkctr .tool{font-size:1.8rem;min-width:4rem}
+.ruler{width:min(900px,95vw);height:auto;display:block}
+.custom{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.group .sym{width:1.9em;height:1.9em}
+@media (max-width:700px){.note{width:96px}.clk{width:min(230px,70vw)}}
+.opt.repopt{display:flex;flex-direction:column;align-items:center;min-width:10rem;max-width:15rem;padding:.4rem .7rem}.opt.repopt .em{font-size:3.4rem;line-height:1.2}.opt.repopt small{font-size:1.05rem;line-height:1.25}
+
+.sentopt{font-size:1.6rem}
+.opts.sm .opt.ord{font-size:1.35rem;padding:.4rem .8rem}
+.slots.sm{flex-direction:column;align-items:center}
+.slots.sm .slot{font-size:1.3rem;height:auto;min-height:3.2rem;min-width:min(34rem,90vw);justify-content:flex-start;padding:.3rem .8rem}
+.slots.sm .slot::before{content:counter(sl)". ";counter-increment:sl;color:var(--muted);margin-right:.4rem}
+.slots.sm{counter-reset:sl}
+.taps.sm .tapb{font-size:1.55rem;padding:.35rem .8rem}
+svg.kreis{width:min(560px,92vw);height:auto;display:block}
+.expc{background:#fff;border:3px solid #5aa9e6;border-radius:1rem;padding:.6rem 1.1rem;font-size:1.3rem;max-width:min(760px,94vw);text-align:left;line-height:1.45}
+.expt{font-size:1.6rem;font-weight:bold;color:#1d4e89;margin-bottom:.2rem}
+.expc ol{margin:.3rem 0 .3rem 1.2rem;padding:0}
+.expq{font-weight:bold;background:#fffbe8;border-radius:.5rem;padding:.2rem .5rem;margin-top:.3rem}
+@media (max-width:700px){.sentopt{font-size:1.2rem}.expc{font-size:1.05rem}.expt{font-size:1.25rem}.taps.sm .tapb{font-size:1.15rem}.slots.sm .slot{font-size:1.05rem}}
+svg.thermo{height:min(460px,52vh);width:auto;display:block}
+.thv{font-size:2rem;font-weight:bold;text-align:center}
+table.wb{border-collapse:collapse;background:#fff;font-size:1.25rem;text-align:center}
+table.wb th{background:#1d4e89;color:#fff;padding:.3rem .7rem;border:2px solid #8e8270}
+table.wb td{border:2px solid #8e8270;padding:.3rem .6rem;min-width:6.5rem}
+.wbe{font-size:2.4rem}.wbt{font-weight:bold;font-size:1.5rem}
+.opt.let{font-size:3rem}
+@media (max-width:700px){table.wb{font-size:.85rem}table.wb td{min-width:3.6rem;padding:.2rem}.wbe{font-size:1.6rem}.wbt{font-size:1rem}table.wb th{padding:.2rem .3rem}}
+svg.kompass{display:block}
+@media (max-width:700px){svg.kompass{width:220px;height:220px}}
+</style>
+</head>
+<body>
+<div id="home">
+  <h1>Lernwerkstatt: Wetter und Thermometer</h1>
+  <p class="sub">Wetter beobachten, Temperatur und Thermometer, Wetter und ich, Wetterwörter. Jede Station hat 6 Aufgaben und drei Stufen: leicht mit einfacher Sprache, schwer mit Fachwörtern.</p>
+  <div class="settings">
+    <span>Stufe:</span>
+    <div class="seg" id="sLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="editBtn">Stationen ein-/ausblenden</button>
+    <span id="editHint" class="hidden">Tippe auf eine Station, um sie ein- oder auszublenden. Das Gerät merkt sich die Auswahl.</span>
+  </div>
+  <div id="stations"></div>
+</div>
+<div id="game" class="hidden">
+  <header>
+    <button class="plain" id="homeBtn" title="Zurück zu den Stationen" aria-label="Zurück zu den Stationen">&#8592;</button>
+    <h2 id="title"></h2>
+    <div class="seg" id="gLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="helpBtn">Merkhilfe</button>
+    <button class="plain" id="fsBtn">Vollbild</button>
+  </header>
+  <div id="dots"></div>
+  <main><div id="help"></div><div id="prompt"></div><div id="pic"></div><div id="answer"></div><div id="fb"></div></main>
+  <footer><button id="next" disabled>Weiter &#8594;</button></footer>
+</div>
+<div id="end" class="hidden"><div class="box">
+  <h3 id="endT">Geschafft!</h3>
+  <div class="stars" id="endS"></div>
+  <p id="endP" style="font-size:1.2rem"></p>
+  <div class="row"><button id="again">Nochmal spielen</button><button id="harder" class="main">Schwerer</button><button id="other">Andere Station</button></div>
+</div></div>
+<div class="sig" title="by J.Otto"><svg viewBox="478 66 164 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maus mit Schild: by J.Otto"><circle cx="526" cy="92" r="20" fill="#c3beb7"/><circle cx="526" cy="92" r="13" fill="#f4b6c2"/><circle cx="594" cy="92" r="20" fill="#c3beb7"/><circle cx="594" cy="92" r="13" fill="#f4b6c2"/><path d="M522 170 A38 38 0 0 1 598 170 Z" fill="#c3beb7"/><circle cx="560" cy="136" r="38" fill="#c3beb7"/><ellipse cx="545" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="547" cy="129" r="1.8" fill="#fff"/><ellipse cx="575" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="577" cy="129" r="1.8" fill="#fff"/><ellipse cx="536" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><ellipse cx="584" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><circle cx="560" cy="145" r="5" fill="#ef7f97"/><path d="M555 152 Q560 157 565 152" fill="none" stroke="#5a4a44" stroke-width="2" stroke-linecap="round"/><path d="M549 147 L526 143 M549 151 L526 155 M571 147 L594 143 M571 151 L594 155" stroke="#8d867e" stroke-width="1.4" stroke-linecap="round"/><rect x="485" y="168" width="150" height="44" rx="8" fill="#f6ecd8" stroke="#a8854a" stroke-width="2"/><text x="560" y="197" text-anchor="middle" font-family="Verdana,DejaVu Sans,FreeSans,Arial,sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6b4f2a">by J.Otto</text><ellipse cx="530" cy="170" rx="11" ry="8" fill="#c3beb7"/><ellipse cx="590" cy="170" rx="11" ry="8" fill="#c3beb7"/><path d="M524 166 L524 172 M530 165 L530 172 M536 166 L536 172 M584 166 L584 172 M590 165 L590 172 M596 166 L596 172" stroke="#9c958d" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+<script>
+"use strict";
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const uniqArr=a=>a.filter((x,k)=>a.indexOf(x)===k);
+let used=new Set();
+function uniq(fn){for(let k=0;k<80;k++){const v=fn();const s=JSON.stringify(v);if(!used.has(s)){used.add(s);return v;}}return fn();}
+const S0={help:0};
+const big=w=>'<span class="wbig">'+w+'</span>';
+
+/* ================= Wetter ================= */
+const O=a=>a.map(v=>({html:v,val:v}));
+function mix(correct,wrongs,n){return shuffle([correct,...shuffle(uniqArr(wrongs.filter(w=>w!==correct))).slice(0,n-1)]);}
+const emo=e=>'<div class="emo">'+e+'</div>';
+const sent=(s,e)=>'<div class="sent">'+(e?'<span style="font-size:1.3em">'+e+'</span><br>':'')+s+'</div>';
+const YN=['stimmt','stimmt nicht'];
+const NOM=w=>w.split(' ').slice(1).join(' '), ART=w=>w.split(' ')[0];
+const G=v=>(v<0?'−'+(-v):String(v))+' °C';
+
+/* ---------- Symbole ---------- */
+function SYM(k,cls){const c='<circle cx="24" cy="24" r="21.5" fill="#fff" stroke="#111" stroke-width="2.4"/>';let p='';
+  if(k==='sonne')p='<circle cx="24" cy="24" r="8" fill="#f7c843" stroke="#d99a00" stroke-width="2"/>'+[0,45,90,135,180,225,270,315].map(a=>{const r=a*Math.PI/180;return '<line x1="'+(24+11*Math.cos(r))+'" y1="'+(24+11*Math.sin(r))+'" x2="'+(24+16*Math.cos(r))+'" y2="'+(24+16*Math.sin(r))+'" stroke="#d99a00" stroke-width="2.4" stroke-linecap="round"/>';}).join('');
+  else if(k==='thermo')p='<rect x="20" y="8" width="8" height="24" rx="4" fill="#fff" stroke="#111" stroke-width="2.2"/><circle cx="24" cy="34" r="6.5" fill="#e04b3c" stroke="#111" stroke-width="2.2"/><rect x="22" y="18" width="4" height="14" fill="#e04b3c"/>';
+  else if(k==='kleid')p='<path d="M14 16 L20 11 Q24 15 28 11 L34 16 L31 21 L29 19 L29 37 L19 37 L19 19 L17 21 Z" fill="#5aa9e6" stroke="#1d4e89" stroke-width="2" stroke-linejoin="round"/>';
+  else if(k==='abc')p='<text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#cf2e2e">Abc</text>';
+  return '<svg class="'+(cls||'sym')+'" viewBox="0 0 48 48" aria-hidden="true">'+c+p+'</svg>';}
+
+/* Thermometer */
+function thermoSVG(v,min,max,lab,id){const H=420,top=24,bot=362,px=(bot-top)/(max-min);const y=x=>bot-(x-min)*px;let s='';
+  for(let x=min;x<=max;x++){const big=x%lab===0,mid=x%5===0;s+='<line x1="'+(big?52:mid?58:62)+'" y1="'+y(x)+'" x2="78" y2="'+y(x)+'" stroke="'+(x===0&&min<0?'#1d4e89':'#555')+'" stroke-width="'+(big?(x===0&&min<0?3.2:2.4):mid?1.6:1)+'"/>';
+    if(big)s+='<text x="44" y="'+(y(x)+7)+'" text-anchor="end" font-family="Arial,sans-serif" font-size="19" font-weight="bold" fill="'+(x<0?'#1d4e89':'#333')+'">'+(x<0?'−'+(-x):x)+'</text>';}
+  const col=v==null?'':'<rect id="'+(id||'')+'col" x="84" y="'+y(v)+'" width="12" height="'+(bot-y(v)+24)+'" fill="#e04b3c"/>';
+  return '<svg class="thermo" viewBox="0 0 150 '+H+'" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Thermometer"><rect x="80" y="12" width="20" height="372" rx="10" fill="#fff" stroke="#333" stroke-width="2.5"/>'+col+'<circle cx="90" cy="392" r="18" fill="#e04b3c" stroke="#333" stroke-width="2.5"/>'+s+'<text x="118" y="40" font-family="Arial,sans-serif" font-size="18" font-weight="bold" fill="#333">°C</text></svg>';}
+const TL=[{min:0,max:40,lab:10},{min:0,max:40,lab:10},{min:-20,max:30,lab:10}];
+
+/* ---------- Daten ---------- */
+const WA=[['☀️','sonnig','Die Sonne scheint. Am Himmel sind keine Wolken.'],['🌧️','Regen','Wassertropfen fallen aus den Wolken.'],['❄️','Schnee','Weiße Flocken fallen vom Himmel. Es ist kalt.'],['⛈️','Gewitter','Es blitzt und donnert.'],['🌫️','Nebel','Man kann nicht weit sehen. Alles ist grau.'],['💨','Wind','Die Blätter fliegen durch die Luft.'],['☁️','bewölkt','Viele Wolken verdecken die Sonne.'],['🌨️','Hagel','Kleine Eiskörner fallen vom Himmel.'],['🌈','Regenbogen','Die Sonne scheint in den Regen. Bunte Streifen sind am Himmel.']];
+const WA2=[['heiter','Die Sonne scheint, nur wenige Wolken.'],['bedeckt','Der ganze Himmel ist voller Wolken.'],['Niederschlag','Regen, Schnee und Hagel'],['Glatteis','Gefrorener Regen macht die Straße glatt.'],['Frost','Es ist kälter als 0 Grad.'],['Dürre','Es regnet lange nicht. Alles ist trocken.'],['Unwetter','Sehr starker Sturm, Regen oder Hagel'],['Wettervorhersage','Hier steht, wie das Wetter morgen wird.'],['Meteorologin','Sie erforscht das Wetter und sagt es vorher.']];
+const WFACT={0:[['Wenn es regnet, ist der Himmel bewölkt.',0],['Schnee fällt im Sommer.',1],['Bei Nebel kann man weit sehen.',1],['Ein Regenbogen entsteht aus Sonne und Regen.',0],['Bei Gewitter blitzt und donnert es.',0]],
+ 1:[['Regen fällt aus Wolken.',0],['Hagel ist gefrorener Regen aus Eis.',0],['Wolken bestehen aus Wassertröpfchen.',0],['Schnee entsteht, wenn es sehr warm ist.',1],['Nebel ist eine Wolke ganz unten am Boden.',0]],
+ 2:[['Regen, Schnee und Hagel nennt man Niederschlag.',0],['Je dunkler eine Wolke ist, desto weniger Wasser hat sie.',1],['Eine Meteorologin sagt das Wetter vorher.',0],['Schneeflocken sind kleine Eiskristalle.',0],['Wolken entstehen, wenn Wasserdampf abkühlt.',0],['Bei Frost ist es wärmer als 0 Grad.',1]]};
+const WOLK=[['Die Sonne erwärmt das Wasser.','☀️'],['Das Wasser verdunstet und steigt nach oben.','💨'],['Oben kühlt der Dampf ab. Es bilden sich Wolken.','☁️'],['Die Tropfen werden schwer. Es regnet.','🌧️']];
+const WIND=[['windstill','Der Rauch steigt gerade nach oben. Nichts bewegt sich.','🍃'],['leichter Wind','Die Blätter rascheln leise.','🍃'],['starker Wind','Die Äste bewegen sich. Der Regenschirm ist schwer zu halten.','🌬️'],['Sturm','Die Bäume biegen sich. Äste brechen ab.','🌪️'],['Orkan','Bäume fallen um. Dächer werden abgedeckt.','🌪️']];
+const WINDZ=[['Die Fahne weht.',1],['Das Windrad dreht sich.',1],['Die Blätter fliegen durch die Luft.',1],['Der Drachen steigt hoch.',1],['Die Wäsche flattert.',1],['Die Haare wehen.',1],['Die Sonne scheint.',0],['Es ist warm.',0],['Der Himmel ist blau.',0],['Die Pfütze glitzert.',0]];
+const WINDQ={0:[['Womit kann man sehen, ob Wind weht?','mit einem Windrad',['mit einem Thermometer','mit einer Uhr']],['Was macht der Wind mit dem Drachen?','Er lässt ihn steigen.',['Er macht ihn nass.','Er macht ihn warm.']],['Was ist stärker?','Sturm',['leichter Wind','windstill']]],
+ 1:[['Was zeigt die Windfahne?','woher der Wind kommt',['wie warm es ist','wie spät es ist']],['Wofür nutzen wir die Kraft des Windes?','Windräder machen Strom.',['Windräder machen Regen.','Windräder machen Schnee.']],['Was ist bei Sturm gefährlich?','herabfallende Äste',['Sonnenschein','leise Blätter']]],
+ 2:[['Wie heißt der stärkste Sturm?','Orkan',['Brise','Flaute']],['Wie heißt es, wenn kein Wind weht?','Windstille',['Orkan','Böe']],['Ein kurzer, plötzlicher Windstoß heißt …','Böe',['Flaute','Nebel']]]};
+const TSIT=[['Wir gehen im Sommer an den Strand.','🏖️',30,0],['Wir bauen einen Schneemann.','⛄',-2,0],['Im Frühling ist es angenehm.','🌷',15,0],['Ein heißer Sommertag','☀️',35,0],['Im Herbst brauche ich eine Jacke.','🍂',10,0],
+ ['So kalt ist es im Kühlschrank.','🧊',5,1],['So warm ist es im Klassenzimmer.','🏫',21,1],['So warm ist gutes Badewasser.','🛁',37,1],['Das Wasser im See ist gefroren.','⛸️',-5,1],
+ ['Bei dieser Temperatur gefriert Wasser.','🧊',0,2],['Bei dieser Temperatur kocht Wasser.','♨️',100,2],['So warm ist ein gesunder Mensch.','🧒',37,2],['Bei dieser Temperatur gibt es Frost.','❄️',-3,2]];
+const KL=[['🧥','Regenjacke','regen'],['👢','Gummistiefel','regen'],['☂️','Regenschirm','regen'],['🧤','Handschuhe','schnee'],['🧣','Schal','schnee'],['🧢','Mütze','schnee'],['🥾','Winterstiefel','schnee'],['🧥','Winterjacke','schnee'],['🧴','Sonnencreme','sonne'],['👒','Sonnenhut','sonne'],['🕶️','Sonnenbrille','sonne'],['🩳','kurze Hose','sonne'],['👡','Sandalen','sonne'],['👕','T-Shirt','sonne']];
+const KW={regen:['🌧️','Regen'],schnee:['❄️','Schnee'],sonne:['☀️','Sonne und Hitze']};
+const KQ={0:[['Es regnet. Was ziehst du an?','🌧️','die Regenjacke',['die Badehose','die Sonnenbrille']],['Es ist heiß und sonnig. Was brauchst du?','☀️','den Sonnenhut',['die Handschuhe','den Schal']],['Es schneit. Was ziehst du an?','❄️','die Mütze',['die Sandalen','die kurze Hose']]],
+ 1:[['Morgens 5 °C, mittags 18 °C. Was ist schlau?','🌤️','Zwiebellook: mehrere dünne Schichten',['nur ein T-Shirt','dicke Winterjacke den ganzen Tag']],['Es ist sonnig und 30 °C. Was ist wichtig?','☀️','viel trinken und Sonnencreme',['dicke Socken','Schal und Mütze']],['Es ist neblig und dunkel. Was hilft auf dem Schulweg?','🌫️','Kleidung mit Reflektoren',['eine Sonnenbrille','dunkle Kleidung']]],
+ 2:[['Es ist −8 °C. Wovor schützt warme Kleidung?','🥶','vor dem Auskühlen',['vor Sonnenbrand','vor Regen']],['Warum trägt man im Sommer helle Kleidung?','☀️','Helle Farben werden weniger heiß.',['Helle Farben sind schwerer.','Helle Farben sind wasserdicht.']],['Warum schützt eine Mütze im Winter so gut?','🧢','Über den Kopf geht viel Wärme verloren.',['Die Mütze macht Schnee.','Die Mütze ist leicht.']]]};
+const JZW=[['Es schneit und ist frostig.','Winter'],['Es ist heiß und es gibt Gewitter.','Sommer'],['Es ist neblig und stürmisch. Die Blätter fallen.','Herbst'],['Mal Sonne, mal Regen: Aprilwetter.','Frühling'],['Die Tage sind lang und warm.','Sommer'],['Die Tage sind kurz und kalt.','Winter'],['Die ersten Blumen blühen, es wird wärmer.','Frühling'],['Wir lassen Drachen steigen, es ist windig.','Herbst']];
+const JZE={Frühling:'🌷 Frühling',Sommer:'☀️ Sommer',Herbst:'🍂 Herbst',Winter:'⛄ Winter'};
+const MONJZ=[['März','Frühling'],['April','Frühling'],['Mai','Frühling'],['Juni','Sommer'],['Juli','Sommer'],['August','Sommer'],['September','Herbst'],['Oktober','Herbst'],['November','Herbst'],['Dezember','Winter'],['Januar','Winter'],['Februar','Winter']];
+const GEW={0:[['Bei Gewitter gehe ich schnell in ein Haus.',0],['Bei Gewitter stelle ich mich unter einen hohen Baum.',1],['Bei Gewitter gehe ich aus dem Schwimmbad.',0],['Bei Gewitter spiele ich weiter auf dem Fußballplatz.',1],['Den Blitz sieht man, bevor man den Donner hört.',0]],
+ 1:[['Im Auto ist man bei Gewitter sicher.',0],['Bei Gewitter halte ich einen Regenschirm hoch auf dem freien Feld.',1],['Ist kein Haus da, gehe ich in die Hocke, Füße zusammen.',0],['Der Donner ist das Geräusch vom Blitz.',0],['Blitze schlagen nie in hohe Dinge ein.',1]],
+ 2:[['Man sieht den Blitz, bevor man den Donner hört, weil das Licht schneller ist als der Schall.',0],['3 Sekunden zwischen Blitz und Donner: Das Gewitter ist etwa 1 Kilometer weit weg.',0],['Zählst du bis zum Donner immer weniger Sekunden, kommt das Gewitter näher.',0],['Blitze sind ungefährlich.',1],['Ein Blitzableiter schützt das Haus.',0]]};
+const TAGE=['Montag','Dienstag','Mittwoch','Donnerstag','Freitag'];
+const WB=[['☀️','sonnig'],['🌤️','heiter'],['☁️','bewölkt'],['🌧️','Regen'],['⛈️','Gewitter'],['❄️','Schnee']];
+const ZWW=[['🌧️','Regen','🌈','Bogen','der Regenbogen'],['☀️','Sonne','✨','Schein','der Sonnenschein'],['❄️','Schnee','❄️','Flocke','die Schneeflocke'],['⛈️','Gewitter','☁️','Wolke','die Gewitterwolke'],['🌤️','Wetter','📰','Bericht','der Wetterbericht'],['💨','Wind','🎡','Rad','das Windrad'],['🌨️','Hagel','⚪','Korn','das Hagelkorn'],['🌧️','Regen','🧥','Jacke','die Regenjacke'],['☀️','Sonne','👒','Hut','der Sonnenhut'],['❄️','Schnee','⛄','Mann','der Schneemann'],['🌧️','Regen','💧','Tropfen','der Regentropfen'],['⛈️','Donner','🔊','Schlag','der Donnerschlag']];
+const ADJ=[['die Sonne','sonnig'],['der Regen','regnerisch'],['der Wind','windig'],['der Nebel','neblig'],['der Sturm','stürmisch'],['der Frost','frostig'],['die Wolke','wolkig'],['der Schnee','verschneit']];
+const SILW={0:[['Son-ne','☀️'],['Re-gen','🌧️'],['Wol-ke','☁️'],['Ne-bel','🌫️'],['Ha-gel','🌨️'],['Blit-ze','⚡'],['Win-ter','⛄'],['Som-mer','🏖️']],
+ 1:[['Re-gen-schirm','☂️'],['Schnee-flo-cke','❄️'],['Ge-wit-ter','⛈️'],['Son-nen-hut','👒'],['Wet-ter-bericht','📰'],['Re-gen-ja-cke','🧥'],['Frühlings-tag','🌷'],['Win-ter-stie-fel','🥾']].map(x=>x[0]==='Wet-ter-bericht'?['Wet-ter-be-richt','📰']:x).filter(x=>x[0].split('-').length===3),
+ 2:[['Re-gen-bo-gen','🌈'],['Re-gen-trop-fen','💧'],['Ther-mo-me-ter','🌡️'],['Ge-wit-ter-wol-ke','⛈️'],['Wet-ter-be-richt','📰'],['Re-gen-ja-cke','🧥'],['Win-ter-stie-fel','🥾'],['Son-nen-bril-le','🕶️']].filter(x=>x[0].split('-').length===4)};
+const LUECKW=[['Heute scheint die ___.','Sonne',['Wolke','Jacke']],['Bei Regen nehme ich den ___ mit.','Regenschirm',['Sonnenhut','Schneemann']],['Im Winter baue ich einen ___.','Schneemann',['Regenbogen','Windrad']],['Das ___ zeigt, wie warm es ist.','Thermometer',['Windrad','Gewitter']],['Am Himmel ist ein bunter ___.','Regenbogen',['Donner','Schal']],['Bei Gewitter höre ich den ___.','Donner',['Nebel','Sonnenschein']],['Im ___ sehe ich, wie das Wetter morgen wird.','Wetterbericht',['Regenbogen','Schneemann']],['Der Wind dreht das ___.','Windrad',['Thermometer','Hagelkorn']]];
+
+/* ---------- Aufgaben ---------- */
+function artTask(lv,i){const f=i%3;
+  if(f===0){const w=uniq(()=>pick(WA));return {prompt:'Welches Wetter ist das?',pic:()=>sent(w[2],'🔎'),type:'choice',optCls:'word2',options:mix(w[1],WA.map(x=>x[1]),[3,4,4][lv]).map(v=>({html:WA.find(x=>x[1]===v)[0]+' '+v,val:v})),ans:w[1],hint:()=>'Lies genau: Was passiert am Himmel?'};}
+  if(f===1){const w=uniq(()=>pick(WA));return {prompt:'Welches Wettersymbol passt zu <b>'+w[1]+'</b>?',type:'choice',optCls:'let',options:mix(w[0],WA.map(x=>x[0]),[3,4,5][lv]).map(v=>({html:v,val:v})),ans:w[0],hint:()=>'Schau dir die Bilder genau an.'};}
+  if(lv<2){const s=uniq(()=>pick(WFACT[lv]));return {prompt:'Stimmt das?',pic:()=>sent(s[0],'🌦️'),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>'Denk an die Merkhilfe.'};}
+  const w=uniq(()=>pick(WA2));return {prompt:'Welches Wetterwort passt?',pic:()=>sent(w[1],'📖'),type:'choice',optCls:'word2',options:O(mix(w[0],WA2.map(x=>x[0]),4)),ans:w[0],hint:()=>'Das sind Fachwörter der Wetterforscher.'};}
+function wolkTask(lv,i){const f=i%3;
+  if(f===0){const s=uniq(()=>pick(WFACT[lv]));return {prompt:'Stimmt das?',pic:()=>sent(s[0],'☁️'),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>'Wolken bestehen aus winzigen Wassertröpfchen.'};}
+  if(f===1){const it=lv===0?WOLK.slice(1):WOLK;return {prompt:'Wie entsteht Regen? Ordne.',type:'order',ordCls:'sm',items:shuffle(it.map(x=>({html:x[1]+' '+x[0],k:x[0]}))),ans:it.map(x=>x[0]),legend:'Tippe der Reihe nach an. Zum Zurücknehmen unten auf ein Feld tippen.',hint:'Erst Wärme, dann Dampf, dann Wolke, dann Regen.'};}
+  const N=[['Regen','Wassertropfen fallen aus der Wolke.','🌧️'],['Schnee','Es ist so kalt, dass Eiskristalle fallen.','❄️'],['Hagel','Eiskörner fallen, oft bei Gewitter im Sommer.','🌨️'],['Tau','Morgens liegen Tropfen auf dem Gras.','🌱'],['Nebel','Eine Wolke liegt am Boden.','🌫️']];
+  const n=uniq(()=>pick(lv===0?N.slice(0,3):N));return {prompt:lv===2?'Welche Wettererscheinung ist das?':'Was ist das?',pic:()=>sent(n[1],n[2]),type:'choice',optCls:'word2',options:O(mix(n[0],N.map(x=>x[0]),lv===0?3:4)),ans:n[0],hint:()=>'Ist es flüssig, ist es Eis, oder schwebt es?'};}
+
+const HR=[['N','Norden',0],['NO','Nordosten',45],['O','Osten',90],['SO','Südosten',135],['S','Süden',180],['SW','Südwesten',225],['W','Westen',270],['NW','Nordwesten',315]];
+function kompassSVG(deg,mode,labels){/* mode 'zeig': Pfeil zeigt in Richtung deg; 'wind': Wind kommt aus deg und weht zur Mitte */
+  const r=110,cx=150,cy=150,rad=a=>(a-90)*Math.PI/180;let s='<svg class="kompass" viewBox="0 0 300 300" width="300" height="300" aria-hidden="true"><circle cx="150" cy="150" r="140" fill="#fffdf3" stroke="#1d4e89" stroke-width="4"/>';
+  HR.forEach(h=>{const big=h[0].length===1;const x=cx+(big?118:112)*Math.cos(rad(h[2])),y=cy+(big?118:112)*Math.sin(rad(h[2]));s+='<line x1="'+(cx+92*Math.cos(rad(h[2])))+'" y1="'+(cy+92*Math.sin(rad(h[2])))+'" x2="'+(cx+(big?102:98)*Math.cos(rad(h[2])))+'" y2="'+(cy+(big?102:98)*Math.sin(rad(h[2])))+'" stroke="#555" stroke-width="3"/>';
+    if(labels&&(big||labels===2))s+='<text x="'+x+'" y="'+(y+8)+'" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="'+(big?24:16)+'" fill="'+(h[0]==='N'?'#c0392b':'#1d4e89')+'">'+h[0]+'</text>';});
+  if(!labels)s+='<text x="150" y="40" text-anchor="middle" font-family="Arial" font-weight="bold" font-size="24" fill="#c0392b">N</text>';
+  s+='<path d="M150 70 L162 150 L150 230 L138 150Z" fill="#ddd" stroke="#999" stroke-width="1.5"/><path d="M70 150 L150 138 L230 150 L150 162Z" fill="#eee" stroke="#bbb" stroke-width="1.5"/>';
+  if(mode==='zeig'){const x=cx+84*Math.cos(rad(deg)),y=cy+84*Math.sin(rad(deg));s+='<line x1="150" y1="150" x2="'+x+'" y2="'+y+'" stroke="#c0392b" stroke-width="9" stroke-linecap="round"/><circle cx="'+x+'" cy="'+y+'" r="10" fill="#c0392b"/><circle cx="150" cy="150" r="9" fill="#333"/>';}
+  else{const x1=cx+88*Math.cos(rad(deg)),y1=cy+88*Math.sin(rad(deg)),x2=cx+18*Math.cos(rad(deg)),y2=cy+18*Math.sin(rad(deg));const a=rad(deg),hx=x2,hy=y2,px=Math.cos(a+Math.PI/2),py=Math.sin(a+Math.PI/2);
+    s+='<line x1="'+x1+'" y1="'+y1+'" x2="'+(x2+14*Math.cos(a))+'" y2="'+(y2+14*Math.sin(a))+'" stroke="#2a7fd4" stroke-width="10" stroke-linecap="round"/><path d="M'+hx+' '+hy+' L'+(hx+26*Math.cos(a)+13*px)+' '+(hy+26*Math.sin(a)+13*py)+' L'+(hx+26*Math.cos(a)-13*px)+' '+(hy+26*Math.sin(a)-13*py)+'Z" fill="#2a7fd4"/><text x="'+(cx+60*Math.cos(a)+20*px)+'" y="'+(cy+60*Math.sin(a)+20*py)+'" font-size="24" text-anchor="middle">💨</text>';}
+  return s+'</svg>';}
+function hrTask(lv){const main=HR.filter(h=>h[0].length===1);
+  if(lv===0){const h=uniq(()=>pick(main));return {prompt:'In welche Himmelsrichtung zeigt der rote Pfeil?',pic:()=>kompassSVG(h[2],'zeig',0),type:'choice',optCls:'word2',options:O(main.map(x=>x[1])),ans:h[1],hint:()=>'Oben ist Norden. Im Uhrzeigersinn: Norden, Osten, Süden, Westen – Nie Ohne Seife Waschen.'};}
+  if(lv===1){const h=uniq(()=>pick(main));return {prompt:'Woher kommt der Wind?',pic:()=>kompassSVG(h[2],'wind',1),type:'choice',optCls:'word2',options:main.map(x=>({html:'aus dem '+x[1],val:x[1]})),ans:h[1],hint:()=>'Schau, wo der blaue Pfeil anfängt. Der Wind heißt nach der Richtung, aus der er kommt: Westwind kommt aus dem Westen.',after:'Das ist ein '+(h[1]==='Süden'?'Südwind':h[1].replace('en','')+'wind')+'.'};}
+  const h=uniq(()=>pick(HR));return {prompt:'Woher kommt der Wind?',pic:()=>kompassSVG(h[2],'wind',2),type:'choice',optCls:'word2',options:O(mix(h[1],HR.map(x=>x[1]),4)),ans:h[1],hint:()=>'Zwischen Norden und Osten liegt Nordosten, zwischen Süden und Westen Südwesten.'};}
+function windTask(lv,i){const f=i%4;if(f===3)return hrTask(lv);const W=lv===0?[WIND[0],WIND[2],WIND[3]]:lv===1?WIND.slice(0,4):WIND;
+  if(f===0){const w=uniq(()=>pick(W));return {prompt:'Wie stark ist der Wind?',pic:()=>sent(w[1],w[2]),type:'choice',optCls:'word2',options:O(W.map(x=>x[0])),ans:w[0],hint:()=>'Je mehr sich bewegt, desto stärker ist der Wind.'};}
+  if(f===1){if(lv===0){const it=[WIND[0],WIND[2],WIND[3]];return {prompt:'Ordne von <b>schwach</b> nach <b>stark</b>.',type:'order',ordCls:'sm',items:shuffle(it.map(x=>({html:x[0],k:x[0]}))),ans:it.map(x=>x[0]),legend:'Tippe der Reihe nach an: zuerst der schwächste Wind.',hint:'Windstill ist am schwächsten, Sturm am stärksten.'};}
+    const n=lv===1?6:8,k=lv===1?3:4;const ok=shuffle(WINDZ.filter(x=>x[1])).slice(0,k),no=shuffle(WINDZ.filter(x=>!x[1])).slice(0,n-k);
+    return {prompt:'Tippe an: Woran erkennst du <b>Wind</b>?',type:'tap',unit:'sm',tokens:shuffle([...ok,...no].map(x=>({html:x[0],ok:x[1]}))),hint:()=>'Wind kann man nicht sehen. Aber man sieht, was er bewegt.'};}
+  const q=uniq(()=>pick(WINDQ[lv]));return {prompt:'Was ist richtig?',pic:()=>sent(q[0],'💨'),type:'choice',optCls:'word2',options:O(mix(q[1],q[2],3)),ans:q[1],hint:()=>'Schau in die Merkhilfe.'};}
+function thermoVal(lv){if(lv===0)return R(0,4)*10;if(lv===1)return R(1,39);let v;do{v=R(-15,25);}while(v===0);return v;}
+function thermoOpts(v,lv){const c=lv===0?[v+10,v-10,v+5,v-5]:lv===1?[v+1,v-1,v+2,v-2,v+10,v-10]:[-v,v+1,v-1,v+10,v-10,v+2];const L=TL[lv];return mix(G(v),c.filter(x=>x>=L.min&&x<=L.max).map(G),lv===0?3:4);}
+function leseTask(lv,i){const v=uniq(()=>thermoVal(lv));const L=TL[lv];
+  return {prompt:'Wie warm ist es?',pic:()=>thermoSVG(v,L.min,L.max,L.lab),type:'choice',optCls:'word2',options:O(thermoOpts(v,lv)),ans:G(v),hint:()=>lv===2&&v<0?'Unter der 0 sind Minusgrade. Zähle von der 0 nach unten.':'Schau, wo die rote Säule aufhört. Zähle die Striche von der nächsten Zahl.'};}
+function stellTask(lv,i){const v=uniq(()=>thermoVal(lv));const L=TL[lv];const st=lv===0?[10]:[1,10];
+  return {prompt:'Stelle das Thermometer auf <b>'+G(v)+'</b>.',type:'custom',solution:G(v),mount(box){let cur=lv===2?0:L.min;const pic=el('div','');const row=el('div','tools');const lab=el('div','thv');box.appendChild(pic);box.appendChild(lab);box.appendChild(row);
+    const draw=()=>{pic.innerHTML=thermoSVG(cur,L.min,L.max,L.lab);lab.textContent=G(cur);};
+    st.slice().reverse().forEach(s=>{const b=el('button','tool','−'+s);b.onclick=()=>{cur=Math.max(L.min,cur-s);draw();};row.appendChild(b);});
+    st.forEach(s=>{const b=el('button','tool','+'+s);b.onclick=()=>{cur=Math.min(L.max,cur+s);draw();};row.appendChild(b);});draw();
+    return {check:()=>cur===v?{ok:true}:{ok:false,hint:(cur<v?'Noch zu kalt: Die Säule muss höher.':'Zu warm: Die Säule muss tiefer.')+(lv===2&&v<0?' Minusgrade liegen unter der 0.':'')},solve:()=>{cur=v;draw();}};}};}
+function tempTask(lv,i){const f=i%3;
+  if(f===0){const t=uniq(()=>pick(TSIT.filter(x=>x[3]<=lv&&(lv<2||x[3]>=1))));const wr=lv===2?[0,100,37,-3,20,5,60]:[30,-2,15,35,10,5,21,37,-5];
+    return {prompt:'Welche Temperatur passt?',pic:()=>sent(t[0],t[1]),type:'choice',optCls:'word2',options:O(mix(G(t[2]),wr.filter(x=>Math.abs(x-t[2])>=5).map(G),3)),ans:G(t[2]),hint:()=>'Überlege: Ist es dort heiß, warm, kühl oder eiskalt?'};}
+  if(f===1){let a,b;do{a=lv===2?R(-12,30):R(0,35);b=lv===2?R(-12,30):R(0,35);}while(Math.abs(a-b)<(lv===0?5:1)||(lv===2&&a>=0&&b>=0));const w=pick(['wärmer','kälter']);const ans=w==='wärmer'?Math.max(a,b):Math.min(a,b);
+    return {prompt:'Was ist <b>'+w+'</b>?',type:'choice',optCls:'word2',options:O([G(a),G(b)]),ans:G(ans),hint:()=>lv===2?'Bei Minusgraden gilt: Je größer die Zahl hinter dem Minus, desto kälter.':'Die größere Zahl ist wärmer.'};}
+  const n=lv===0?3:4;let vs;do{vs=uniqArr(Array.from({length:n},()=>lv===2?R(-10,30):lv===1?R(0,35):R(0,7)*5));}while(vs.length<n||(lv===2&&!vs.some(x=>x<0)));const so=vs.slice().sort((a,b)=>a-b);
+  return {prompt:'Ordne von <b>kalt</b> nach <b>warm</b>.',type:'order',items:shuffle(vs.map(x=>({html:G(x),k:G(x)}))),ans:so.map(G),what:'Temperaturen',legend:'Tippe der Reihe nach an: zuerst die kälteste Temperatur.',hint:lv===2?'Minusgrade sind kälter als 0 °C.':'Die kleinste Zahl ist am kältesten.'};}
+function kleidTask(lv,i){const f=i%2;
+  if(f===0){const w=pick(['regen','schnee','sonne']);const n=[4,6,8][lv],k=[2,3,4][lv];const ok=shuffle(KL.filter(x=>x[2]===w)).slice(0,k),no=shuffle(KL.filter(x=>x[2]!==w)).slice(0,n-k);
+    return {prompt:'Tippe alles an, was du bei <b>'+KW[w][1]+'</b> brauchst.',pic:()=>emo(KW[w][0]),type:'tap',unit:'sm',tokens:shuffle([...ok.map(x=>({html:x[0]+' '+x[1],ok:1})),...no.map(x=>({html:x[0]+' '+x[1],ok:0}))]),hint:()=>'Was hält dich trocken, warm oder schützt vor der Sonne?'};}
+  const q=uniq(()=>pick(KQ[lv]));return {prompt:'Was passt?',pic:()=>sent(q[0],q[1]),type:'choice',optCls:'sentopt',options:O(mix(q[2],q[3],3)),ans:q[2],hint:()=>'Überlege, was dich schützt.'};}
+function jzTask(lv,i){const f=i%2;const opts=['Frühling','Sommer','Herbst','Winter'];
+  if(f===0){const s=uniq(()=>pick(JZW));return {prompt:'Welche Jahreszeit passt?',pic:()=>sent(s[0],'🗓️'),type:'choice',optCls:'word2',options:(lv===0?mix(s[1],opts,2):opts).map(v=>({html:JZE[v],val:v})),ans:s[1],hint:()=>'Denk an das typische Wetter in jeder Jahreszeit.'};}
+  if(lv===0){const s=uniq(()=>pick(JZW));return {prompt:'Welche Jahreszeit passt?',pic:()=>sent(s[0],'🗓️'),type:'choice',optCls:'word2',options:mix(s[1],opts,2).map(v=>({html:JZE[v],val:v})),ans:s[1],hint:()=>'Schnee im Winter, Hitze im Sommer.'};}
+  const m=uniq(()=>pick(MONJZ));return {prompt:'Zu welcher Jahreszeit gehört der <b>'+m[0]+'</b>?',type:'choice',optCls:'word2',options:opts.map(v=>({html:JZE[v],val:v})),ans:m[1],hint:()=>'Frühling: März bis Mai · Sommer: Juni bis August · Herbst: September bis November · Winter: Dezember bis Februar'};}
+function gewTask(lv,i){const f=i%2;
+  if(f===0||lv<2){const s=uniq(()=>pick(GEW[lv]));return {prompt:'Stimmt das?',pic:()=>sent(s[0],'⛈️'),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>'Bei Gewitter: schnell ins Haus oder ins Auto. Nicht unter Bäume!'};}
+  const sec=R(1,5)*3;const km=sec/3;return {prompt:'Wie weit ist das Gewitter weg?',pic:()=>sent('Zwischen Blitz und Donner zählst du <b>'+sec+' Sekunden</b>.','⚡'),type:'choice',optCls:'word2',options:O(mix(km+' km',[sec+' km',(km+1)+' km',(km>1?km-1:km+2)+' km'],3)),ans:km+' km',hint:()=>'3 Sekunden sind etwa 1 Kilometer. Teile durch 3.'};}
+function berichtTask(lv,i){const f=i%3;const n=lv===0?3:5;let days;
+  const SOM=[WB[0],WB[1],WB[2],WB[3],WB[4]],WIN=[WB[1],WB[2],WB[3],WB[5]];
+  for(let k=0;k<300;k++){const win=lv===2&&Math.random()<.4;const pool=lv===0?WB.slice(0,4):win?WIN:SOM;
+    days=TAGE.slice(0,n).map(d=>{const w=pick(pool);let t;if(win)t=w[1]==='Schnee'?R(-6,0):w[1]==='Regen'?R(2,7):R(-3,4);else if(lv===0)t=R(2,6)*5;else t=w[1]==='Regen'||w[1]==='Gewitter'?R(14,22):w[1]==='bewölkt'?R(16,24):R(20,31);return {d,w,t};});
+    const ts=days.map(x=>x.t);if(uniqArr(ts).length===n)break;}
+  const pic=()=>'<table class="wb"><tr>'+days.map(x=>'<th>'+x.d+'</th>').join('')+'</tr><tr>'+days.map(x=>'<td><span class="wbe">'+x.w[0]+'</span><br>'+x.w[1]+'</td>').join('')+'</tr><tr>'+days.map(x=>'<td class="wbt">'+G(x.t)+'</td>').join('')+'</tr></table>';
+  const ds=days.map(x=>x.d);
+  if(f===0){const d=pick(days);return {prompt:'Wie warm wird es am <b>'+d.d+'</b>?',pic,type:'choice',optCls:'word2',options:O(mix(G(d.t),days.map(x=>G(x.t)),3)),ans:G(d.t),hint:()=>'Suche die Spalte mit dem Tag. Ganz unten steht die Temperatur.'};}
+  if(f===1){const w=pick(['wärmsten','kältesten']);const d=days.slice().sort((a,b)=>w==='wärmsten'?b.t-a.t:a.t-b.t)[0];return {prompt:'An welchem Tag ist es am <b>'+w+'</b>?',pic,type:'choice',optCls:'word2',options:O(mix(d.d,ds,3)),ans:d.d,hint:()=>'Vergleiche die Temperaturen in der unteren Reihe.'};}
+  const cnt={};days.forEach(x=>cnt[x.w[1]]=(cnt[x.w[1]]||0)+1);const one=days.filter(x=>cnt[x.w[1]]===1);if(!one.length)return berichtTask(lv,i);const d=pick(one);
+  return {prompt:'An welchem Tag gibt es <b>'+d.w[1]+'</b>?',pic,type:'choice',optCls:'word2',options:O(mix(d.d,ds,3)),ans:d.d,hint:()=>'Suche das passende Wettersymbol.'};}
+function wortTask(lv,i){const f=i%3;
+  if(f===0){const z=uniq(()=>pick(ZWW));const w=NOM(z[4]);
+    if(lv===0)return {prompt:'Welches Wort entsteht?',pic:()=>'<div class="emo" style="font-size:4rem">'+z[0]+' + '+z[2]+'</div><div class="word"><span class="wN">'+z[1]+'</span> + <span class="wN">'+z[3]+'</span></div>',type:'choice',optCls:'word2 cN',options:O(mix(w,ZWW.map(y=>NOM(y[4])),3)),ans:w,hint:()=>'Setze die beiden Wörter zusammen.'};
+    if(lv===1)return {prompt:'Welcher Artikel passt zu <b>'+w+'</b>?',pic:()=>'<div class="emo" style="font-size:4rem">'+z[0]+' + '+z[2]+'</div>',type:'choice',optCls:'word2 cT',options:O(['der','die','das']),ans:ART(z[4]),hint:()=>'Das letzte Wort bestimmt den Artikel: '+ART(z[4])+' '+z[3]+'.',after:z[4]};
+    const a=uniq(()=>pick(ADJ));return {prompt:'Welches Adjektiv passt zu <b>'+a[0]+'</b>?',type:'choice',optCls:'word2 cA',options:O(mix(a[1],ADJ.map(x=>x[1]),3)),ans:a[1],hint:()=>'Adjektive sagen, wie etwas ist. Sie werden kleingeschrieben.',after:'Das Wetter ist '+a[1]+'.'};}
+  if(f===1){const s=uniq(()=>pick(SILW[lv]));const syl=s[0].split('-');return {prompt:'Lege die Silben in die richtige Reihenfolge.',pic:()=>emo(s[1]),type:'order',what:'Silben',items:shuffle(syl.map((x,k)=>({html:x,k:k+x}))),ans:syl.map((x,k)=>k+x),hint:'Sprich das Wort langsam und schwinge mit.',after:syl.join('')};}
+  const q=uniq(()=>pick(LUECKW));return {prompt:'Welches Wort passt in die Lücke?',pic:()=>'<div class="sent">'+q[0].replace('___','<span class="gap">___</span>')+'</div>',type:'choice',optCls:'word2 cN',options:O(shuffle([q[1],...q[2]])),ans:q[1],hint:()=>'Lies den Satz mit jedem Wort.'};}
+
+/* ---------- Merkhilfen ---------- */
+const MERK={
+art:SYM('sonne','sym')+' ☀️ sonnig · ☁️ bewölkt · 🌧️ Regen · ❄️ Schnee · 🌨️ Hagel · ⛈️ Gewitter · 🌫️ Nebel · 💨 Wind',
+art_2:SYM('sonne','sym')+' <b>heiter</b>: Sonne mit wenigen Wolken · <b>bedeckt</b>: ganz voller Wolken · <b>Niederschlag</b>: Regen, Schnee, Hagel · <b>Frost</b>: unter 0 °C<br>Die <b>Meteorologin</b> erforscht das Wetter und macht die <b>Wettervorhersage</b>.',
+wolk:SYM('sonne','sym')+' Wolken bestehen aus winzigen <b>Wassertröpfchen</b> oder Eiskristallen. Werden die Tropfen schwer, fällt <b>Niederschlag</b>: Regen, Schnee oder Hagel.<br>Sonne → Wasser verdunstet → Wolke → Regen',
+wolk_0:SYM('sonne','sym')+' Wolken sind aus ganz kleinen Wassertropfen. Werden die Tropfen schwer, <b>regnet</b> es. Ist es sehr kalt, <b>schneit</b> es.',
+wind:SYM('sonne','sym')+' Wind ist bewegte Luft. Man sieht, was er bewegt: die Blätter, die Fahnen, die Windräder.<br>windstill → leichter Wind → starker Wind → Sturm → Orkan<br><b>Himmelsrichtungen:</b> Norden (oben) · Osten · Süden · Westen – <b>N</b>ie <b>O</b>hne <b>S</b>eife <b>W</b>aschen. Der Westwind kommt aus dem Westen.',
+wind_2:SYM('sonne','sym')+' Wind ist bewegte Luft. <b>Windstärken:</b> windstill → leichter Wind → starker Wind → Sturm → <b>Orkan</b> · eine <b>Böe</b> ist ein plötzlicher Windstoß<br>Die <b>Windfahne</b> zeigt, woher der Wind kommt. Die Windräder machen Strom.<br>Himmelsrichtungen: N · NO · O · SO · S · SW · W · NW – der Wind heißt nach der Richtung, <b>aus der er kommt</b>.',
+thermo:SYM('thermo','sym')+' Das <b>Thermometer</b> misst die <b>Temperatur</b> in <b>Grad Celsius (°C)</b>.<br>Schau, wo die rote Säule aufhört. Lies die Zahl darunter und zähle die Striche weiter.',
+thermo_0:SYM('thermo','sym')+' Das <b>Thermometer</b> zeigt, wie warm es ist. Schau, wo der rote Strich aufhört. Die Zahl daneben sagt die Grad: <b>20 °C</b> sagt man „20 Grad“.',
+thermo_2:SYM('thermo','sym')+' Temperatur in <b>Grad Celsius (°C)</b>. Bei <b>0 °C</b> gefriert Wasser.<br>Unter 0 sind <b>Minusgrade</b>: −5 °C sagt man „minus 5 Grad“. Von der 0 aus nach <b>unten</b> zählen.',
+temp:SYM('thermo','sym')+' Je <b>größer</b> die Zahl, desto <b>wärmer</b>. Bei Minusgraden ist −10 °C kälter als −2 °C.<br>0 °C: Wasser gefriert · 21 °C: Klassenzimmer · 37 °C: Körper · 100 °C: Wasser kocht',
+temp_0:SYM('thermo','sym')+' Je <b>größer</b> die Zahl, desto <b>wärmer</b> ist es. 30 °C ist heiß, 0 °C ist eiskalt.',
+kleid:SYM('kleid','sym')+' <b>Regen:</b> Regenjacke, Gummistiefel, Schirm · <b>Schnee:</b> Mütze, Schal, Handschuhe, Winterstiefel · <b>Sonne:</b> Sonnenhut, Sonnencreme, viel trinken<br>Wechselhaft? Mehrere dünne Schichten (Zwiebellook).',
+jz:SYM('kleid','sym')+' 🌷 <b>Frühling</b>: März, April, Mai · ☀️ <b>Sommer</b>: Juni, Juli, August<br>🍂 <b>Herbst</b>: September, Oktober, November · ⛄ <b>Winter</b>: Dezember, Januar, Februar',
+gew:SYM('kleid','sym')+' <b>Bei Gewitter:</b> schnell in ein Haus oder ins Auto · raus aus dem Wasser · <b>nicht</b> unter Bäume · auf freiem Feld: in die Hocke, Füße zusammen<br>Den <b>Blitz</b> sehen wir zuerst, den <b>Donner</b> hören wir später.',
+gew_2:SYM('kleid','sym')+' Blitz und Donner entstehen <b>gleichzeitig</b>. Das Licht ist schneller als der Schall: Den <b>Blitz</b> sehen wir zuerst, den <b>Donner</b> hören wir später.<br><b>3 Sekunden ≈ 1 Kilometer.</b> Werden es weniger Sekunden, kommt das Gewitter näher. Ein <b>Blitzableiter</b> schützt das Haus.',
+bericht:SYM('sonne','sym')+' Im <b>Wetterbericht</b> steht für jeden Tag ein Wettersymbol und die Temperatur.<br>Suche zuerst den Tag (oben), dann lies nach unten.',
+wort:SYM('abc','sym')+' <span class="wN">Regen</span> + <span class="wN">Bogen</span> = <span class="wN">Regenbogen</span>: Das <b>letzte Wort</b> bestimmt den Artikel.<br>Adjektive zum Wetter (klein!): <span class="wA">sonnig, regnerisch, windig, neblig, stürmisch, frostig</span>'};
+
+const ST=[
+{t:'Wetterarten',g:'Wetter beobachten',d:'Sonne, Regen, Schnee, Gewitter …',m:'art',icon:'☀️ 🌧️ ❄️',gen:[i=>artTask(0,i),i=>artTask(1,i),i=>artTask(2,i)]},
+{t:'Wolken und Niederschlag',g:'Wetter beobachten',d:'Wie entsteht Regen?',m:'wolk',icon:'☁️ 🌧️',gen:[i=>wolkTask(0,i),i=>wolkTask(1,i),i=>wolkTask(2,i)]},
+{t:'Wind',g:'Wetter beobachten',d:'von windstill bis Orkan',m:'wind',icon:'💨 🪁',gen:[i=>windTask(0,i),i=>windTask(1,i),i=>windTask(2,i)]},
+{t:'Thermometer ablesen',g:'Temperatur',d:'Wie warm ist es?',m:'thermo',icon:'🌡️ 20 °C',gen:[i=>leseTask(0,i),i=>leseTask(1,i),i=>leseTask(2,i)]},
+{t:'Thermometer einstellen',g:'Temperatur',d:'Säule hoch und runter',m:'thermo',icon:'🌡️ + −',gen:[i=>stellTask(0,i),i=>stellTask(1,i),i=>stellTask(2,i)]},
+{t:'Warm oder kalt?',g:'Temperatur',d:'Temperaturen vergleichen',m:'temp',icon:'🥵 🥶',gen:[i=>tempTask(0,i),i=>tempTask(1,i),i=>tempTask(2,i)]},
+{t:'Kleidung zum Wetter',g:'Wetter und ich',d:'Was ziehe ich an?',m:'kleid',icon:'🧥 👢 👒',gen:[i=>kleidTask(0,i),i=>kleidTask(1,i),i=>kleidTask(2,i)]},
+{t:'Wetter und Jahreszeiten',g:'Wetter und ich',d:'Frühling, Sommer, Herbst, Winter',m:'jz',icon:'🌷 ☀️ 🍂 ⛄',gen:[i=>jzTask(0,i),i=>jzTask(1,i),i=>jzTask(2,i)]},
+{t:'Gewitter',g:'Wetter und ich',d:'Blitz, Donner, richtig verhalten',m:'gew',icon:'⛈️ ⚡',gen:[i=>gewTask(0,i),i=>gewTask(1,i),i=>gewTask(2,i)]},
+{t:'Wetterbericht lesen',g:'Wetter und ich',d:'Symbole und Temperaturen',m:'bericht',icon:'📰 🌤️',gen:[i=>berichtTask(0,i),i=>berichtTask(1,i),i=>berichtTask(2,i)]},
+{t:'Wetterwörter',g:'Wetterwörter',d:'Nomen, Adjektive, Silben, Lücken',m:'wort',icon:'Regen + Bogen',gen:[i=>wortTask(0,i),i=>wortTask(1,i),i=>wortTask(2,i)]}];
+const GROUPS=['Wetter beobachten','Temperatur','Wetter und ich','Wetterwörter'];
+const GSYM={'Wetter beobachten':'sonne','Temperatur':'thermo','Wetter und ich':'kleid','Wetterwörter':'abc'};
+const LV=['leicht','mittel','schwer'];
+function merkOf(k){const l=(typeof S!=='undefined'&&S&&S.lv!=null)?S.lv:0;return MERK[k+'_'+l]||MERK[k];}
+function colorize(t,m){}
+function doneColor(){}
+
+/* ---------- Sprache ---------- */
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;const v=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));if(v.length)u.voice=v[0];speechSynthesis.speak(u);}catch(e){}}
+function plain(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/[👧👦]/gu,'');}
+
+/* ---------- Anzeige ---------- */
+let cur=null;
+function renderTask(t,report0,merkKey,showMerk){S0.help=showMerk?1:0;cur={t:t};if(!t._col){colorize(t,merkKey);t._col=1;}
+  const report=(ok,h)=>{report0(ok,h);if(ok)doneColor();};
+  const fb=$('#fb');fb.className='';fb.textContent='';
+  const pr=$('#prompt');pr.innerHTML='';const sp=el('button','spk','&#128264;');sp.title='Vorlesen';sp.onclick=()=>say(t.say?plain(t.prompt)+' '+t.say:plain(t.prompt));pr.appendChild(sp);pr.appendChild(el('span','',t.prompt));
+  $('#help').innerHTML=showMerk&&merkOf(merkKey)?'<div class="merk">'+merkOf(merkKey)+'</div>':'';
+  $('#pic').innerHTML=t.pic?t.pic():'';
+  const A=$('#answer');A.innerHTML='';
+  if(t.type==='choice'){const o=el('div','opts');t.options.forEach(op=>{const b=el('button','opt '+(t.optCls||''),op.html);b.onclick=()=>{if(cur.locked()||b.classList.contains('bad'))return;if(op.val===t.ans){b.classList.add('good');report(true);}else{b.classList.add('bad');report(false,t.hint?t.hint(op.val):'Schau noch einmal genau.');}};o.appendChild(b);});A.appendChild(o);cur.check=null;}
+  else if(t.type==='tap'){const box=el('div','taps '+t.unit);cur.sel=t.tokens.map(()=>false);cur.btns=[];
+    t.tokens.forEach((tk,k)=>{const b=el('button','tapb',tk.html);b.onclick=()=>{if(cur.locked())return;cur.sel[k]=!cur.sel[k];b.classList.toggle('on',cur.sel[k]);b.classList.remove('bad');};box.appendChild(b);cur.btns.push(b);});
+    if(t.tail)box.appendChild(el('span','tail',t.tail));A.appendChild(box);
+    const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;if(!cur.sel.some(Boolean)){fb.className='warn';fb.textContent='Tippe zuerst an.';return;}
+      const wrong=t.tokens.map((tk,k)=>cur.sel[k]&&!tk.ok);const miss=t.tokens.filter((tk,k)=>tk.ok&&!cur.sel[k]).length;
+      if(!wrong.some(Boolean)&&!miss){cur.btns.forEach((b,k)=>{if(cur.sel[k])b.classList.add('good');});report(true);return;}
+      cur.btns.forEach((b,k)=>{if(wrong[k]){b.classList.add('bad');cur.sel[k]=false;b.classList.remove('on');}});
+      report(false,(wrong.some(Boolean)?'Ein Wort passt nicht. ':'')+(miss?'Es fehlt noch '+(miss===1?'eins':'etwas')+'. ':'')+(t.hint?t.hint():''));};
+    ck.onclick=cur.check;}
+  else if(t.type==='custom'){const box=el('div','custom');A.appendChild(box);const m=t.mount(box);cur.custom=m;const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;const r=m.check();if(r.ok)report(true);else report(false,r.hint);};ck.onclick=cur.check;}
+  else{const slots=el('div','slots '+(t.ordCls||''));const pool=el('div','opts '+(t.ordCls||''));cur.seq=[];
+    const draw=()=>{slots.innerHTML='';t.ans.forEach((x,k)=>{const s=el('button','slot'+(cur.seq[k]!=null?' full':''),(cur.seq[k]!=null?t.items[cur.seq[k]].html:''));s.onclick=()=>{if(cur.locked()||cur.seq[k]==null)return;cur.seq.splice(k,1);draw();};slots.appendChild(s);});
+      pool.innerHTML='';t.items.forEach((it,k)=>{const b=el('button','opt ord'+(cur.seq.includes(k)?' usedx':''),it.html);b.onclick=()=>{if(cur.locked()||cur.seq.includes(k))return;cur.seq.push(k);draw();};pool.appendChild(b);});};
+    A.appendChild(pool);A.appendChild(slots);A.appendChild(el('div','legend',t.legend||'Tippe der Reihe nach an. Zum Zurücknehmen unten auf ein Feld tippen.'));
+    const ck=el('button','check','Prüfen');A.appendChild(ck);draw();cur.draw=draw;
+    cur.check=()=>{if(cur.locked())return;if(cur.seq.length<t.ans.length){fb.className='warn';fb.textContent='Lege zuerst alle '+(t.what||'Kärtchen')+'.';return;}
+      const got=cur.seq.map(k=>t.items[k].k);if(got.every((x,k)=>x===t.ans[k]))report(true);else{const k=got.findIndex((x,j)=>x!==t.ans[j]);cur.seq=cur.seq.slice(0,k);draw();report(false,'Platz '+(k+1)+' stimmt noch nicht. '+t.hint);}};
+    ck.onclick=cur.check;}
+}
+function solution(){const t=cur.t;if(t.type==='custom')return '<b>'+t.solution+'</b>';if(t.type==='choice')return '<b>'+t.ans+'</b>'+(t.after?' ('+t.after+')':'');if(t.type==='tap')return '<b>'+t.tokens.filter(x=>x.ok).map(x=>x.html).join(', ')+'</b>';return '<b>'+t.ans.join(' – ')+'</b>';}
+function showSolution(){setTimeout(doneColor,0);const t=cur.t;if(t.type==='choice')document.querySelectorAll('#answer .opt').forEach((b,k)=>{if(t.options[k].val===t.ans)b.classList.add('good');});
+  else if(t.type==='tap')cur.btns.forEach((b,k)=>{b.classList.remove('bad','on');if(t.tokens[k].ok)b.classList.add('good');});
+  else if(t.type==='custom')cur.custom.solve();
+  else{cur.seq=t.ans.map(a=>t.items.findIndex(x=>x.k===a));cur.draw();}}
+function solveAuto(){const t=cur.t;if(t.type==='choice'){document.querySelectorAll('#answer .opt')[t.options.findIndex(o=>o.val===t.ans)].click();}
+  else if(t.type==='tap'){t.tokens.forEach((tk,k)=>{if(tk.ok)cur.btns[k].click();});cur.check();}
+  else if(t.type==='custom'){cur.custom.solve();cur.check();}
+  else{t.ans.forEach(a=>{const k=t.items.findIndex(x=>x.k===a);document.querySelectorAll('#answer .opt.ord')[k].click();});cur.check();}}
+function validate(t,tag,errs){
+  if(t.type==='choice'){const vs=t.options.map(o=>o.val);if(!vs.includes(t.ans))errs.push(tag+' Lösung fehlt '+t.ans+' in '+vs);if(new Set(vs).size!==vs.length)errs.push(tag+' doppelt '+vs);if(vs.length<2)errs.push(tag+' zu wenig');
+    vs.forEach(v=>{if(v==null||v===''||/undefined|null|NaN/.test(String(v)))errs.push(tag+' leer '+vs);});}
+  if(t.type==='tap'){if(!t.tokens.some(x=>x.ok))errs.push(tag+' nichts zu tippen');}
+  if(t.type==='order'){if(new Set(t.ans).size!==t.ans.length)errs.push(tag+' Silben doppelt');}
+  if(/undefined|NaN|null/.test(t.prompt+(t.pic?t.pic():'')))errs.push(tag+' Text kaputt: '+t.prompt);}
+
+/* ---------- Werkstatt ---------- */
+const S={lv:0,help:false,st:0,tasks:[],i:0,tries:0,locked:false,res:[],best:{}};
+try{const b=JSON.parse(localStorage.getItem('we_best')||'{}');if(b&&typeof b==='object')S.best=b;}catch(e){}
+S.hidden=new Set(typeof DEFAULT_HIDDEN!=='undefined'?DEFAULT_HIDDEN:[]);S.edit=false;try{const raw=localStorage.getItem('we_hidden');if(raw!=null){const h=JSON.parse(raw);if(Array.isArray(h))S.hidden=new Set(h);}}catch(e){}
+function saveHidden(){try{localStorage.setItem('we_hidden',JSON.stringify([...S.hidden]));}catch(e){}}
+function saveBest(){try{localStorage.setItem('we_best',JSON.stringify(S.best));}catch(e){}}
+function seg(id,key,cb){document.querySelectorAll(id+' button').forEach(b=>{b.onclick=()=>{S[key]=+b.dataset.v;mark(id,S[key]);cb&&cb();};});mark(id,S[key]);}
+function mark(id,v){document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+v));}
+function buildHome(){const box=$('#stations');box.innerHTML='';$('#editBtn').classList.toggle('on',S.edit);$('#editBtn').textContent=S.edit?'Fertig ✓':'Stationen ein-/ausblenden';$('#editHint').classList.toggle('hidden',!S.edit);
+  GROUPS.forEach(g=>{const ids=ST.map((s,i)=>s.g===g?i:-1).filter(i=>i>=0);if(!S.edit&&ids.every(i=>S.hidden.has(i)))return;
+    const hd=el('div','group',SYM(GSYM[g],'sym')+' '+g);if(S.edit){const allOff=ids.every(i=>S.hidden.has(i));const gb=el('button','plain small',allOff?'Gruppe einblenden':'Gruppe ausblenden');gb.onclick=()=>{ids.forEach(i=>allOff?S.hidden.delete(i):S.hidden.add(i));saveHidden();buildHome();};hd.appendChild(gb);}
+    box.appendChild(hd);const grid=el('div','grid');
+    ST.forEach((s,id)=>{if(s.g!==g)return;const off=S.hidden.has(id);if(off&&!S.edit)return;const b=el('button','st'+(off?' off':''));const best=S.best[id]||{};
+      b.innerHTML='<div class="ic"><span>'+s.icon+'</span></div><b><span class="nr">'+(id+1)+'</span>'+s.t+'</b><small>'+s.d+'</small><div class="stars">'+(S.edit?(off?'🚫 ausgeblendet':'👁 sichtbar'):LV.map((l,k)=>best[k]!=null?l[0].toUpperCase()+': '+'★'.repeat(best[k]):'').filter(Boolean).join('  '))+'</div>';
+      b.onclick=()=>{if(S.edit){off?S.hidden.delete(id):S.hidden.add(id);saveHidden();buildHome();}else start(id,S.lv);};grid.appendChild(b);});box.appendChild(grid);});}
+$('#editBtn').onclick=()=>{S.edit=!S.edit;buildHome();};
+function start(id,lv){S.st=id;S.lv=lv;used=new Set();S.tasks=[];
+  for(let i=0;i<6;i++)S.tasks.push(ST[id].gen[lv](i));
+  S.i=0;S.res=[];$('#home').classList.add('hidden');$('#end').classList.add('hidden');$('#game').classList.remove('hidden');
+  $('#title').innerHTML='<span class="nr" style="display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:2rem;height:2rem;text-align:center;line-height:2rem;font-size:1.1rem;margin-right:.4rem">'+(id+1)+'</span>'+ST[id].t;
+  mark('#gLv',lv);render();}
+function dots(){const d=$('#dots');d.innerHTML='';for(let i=0;i<6;i++){const x=el('i');if(i<S.res.length)x.className=S.res[i];else if(i===S.i)x.className='cur';d.appendChild(x);}}
+function render(){const t=S.tasks[S.i];S.tries=0;S.locked=false;$('#next').disabled=true;renderTask(t,report,ST[S.st].m,S.help);cur.locked=()=>S.locked;dots();}
+const PRAISE=['Super!','Richtig!','Klasse!','Prima!','Toll gemacht!','Stark!'];
+function report(ok,hint){if(S.locked)return;const fb=$('#fb');const t=cur.t;
+  if(ok){S.locked=true;S.res[S.i]=S.tries===0?'star':'ok';fb.className='ok';fb.innerHTML=pick(PRAISE)+(S.tries===0?' ★':'')+(t.after?' <span style="font-weight:normal">'+t.after+'</span>':'');finish();return;}
+  S.tries++;
+  if(S.tries>=3){S.locked=true;S.res[S.i]='miss';fb.className='warn';fb.innerHTML='Schau dir die Lösung an: '+solution();showSolution();finish();return;}
+  fb.className='warn';fb.textContent=hint||'Versuche es noch einmal.';}
+function finish(){dots();const n=$('#next');n.disabled=false;n.textContent=S.i<5?'Weiter →':'Fertig ✓';}
+$('#next').onclick=()=>{if(S.i<5){S.i++;render();}else endRound();};
+function endRound(){const st=S.res.filter(r=>r==='star').length;S.best[S.st]=S.best[S.st]||{};S.best[S.st][S.lv]=Math.max(S.best[S.st][S.lv]||0,st);saveBest();
+  $('#endS').textContent='★'.repeat(st)+'☆'.repeat(6-st);$('#endT').textContent=st>=5?'Super gemacht!':st>=3?'Gut gemacht!':'Geschafft!';
+  $('#endP').textContent=ST[S.st].t+' – '+LV[S.lv]+': '+st+' von 6 Sternen.'+(st>=5&&S.lv<2?' Probier doch die nächste Stufe!':st<3&&S.lv>0?' Tipp: Üb noch einmal oder nimm eine leichtere Stufe.':'');
+  $('#harder').classList.toggle('hidden',S.lv>=2);$('#end').classList.remove('hidden');}
+$('#again').onclick=()=>start(S.st,S.lv);
+$('#harder').onclick=()=>start(S.st,Math.min(2,S.lv+1));
+$('#other').onclick=goHome;$('#homeBtn').onclick=goHome;
+function goHome(){$('#end').classList.add('hidden');$('#game').classList.add('hidden');$('#home').classList.remove('hidden');buildHome();try{speechSynthesis.cancel();}catch(e){}}
+$('#helpBtn').onclick=()=>{S.help=!S.help;S0.help=S.help?1:0;$('#helpBtn').classList.toggle('on',S.help);const t=S.tasks[S.i];const m=merkOf(ST[S.st].m);$('#help').innerHTML=S.help&&m?'<div class="merk">'+m+'</div>':'';$('#pic').innerHTML=t.pic?t.pic():'';};
+$('#fsBtn').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+seg('#sLv','lv');seg('#gLv','lv',()=>start(S.st,S.lv));
+document.addEventListener('keydown',e=>{if($('#game').classList.contains('hidden'))return;if(e.key==='Enter'){if(!$('#next').disabled)$('#next').click();else if(cur&&cur.check)cur.check();}});
+buildHome();
+window.__selftest=function(rounds){rounds=rounds||20;const errs=[];let count=0;const keep=S.best;
+  [false,true].forEach(h=>{S.help=h;ST.forEach((s,id)=>{for(let lv=0;lv<3;lv++)for(let r=0;r<rounds;r++){
+    try{start(id,lv);for(let i=0;i<6;i++){const t=S.tasks[i];count++;const tag=s.t+'/'+LV[lv]+'#'+i;validate(t,tag,errs);
+      if(r%4===3&&t.type==='choice'&&t.options.length>2){const bad=t.options.findIndex(o=>o.val!==t.ans);document.querySelectorAll('#answer .opt')[bad].click();if(S.locked)errs.push(tag+' falsch gesperrt');solveAuto();if(S.res[i]!=='ok')errs.push(tag+' 2. Versuch');}
+      else{solveAuto();if(!S.locked||S.res[i]!=='star')errs.push(tag+' nicht gelöst: '+$('#fb').textContent);}
+      if(i<5){S.i++;render();}}}catch(e){errs.push(s.t+'/'+lv+' '+e.message+' '+e.stack.split('\n')[1]);}
+  }});});S.best={};saveBest();S.hidden=new Set();saveHidden();goHome();return {count:count,errs:errs.slice(0,40),nerr:errs.length};};
+</script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+return {title:"Das weiß ich über das Wetter",topics:[
+{icon:"🌦️",t:"Wetterarten",r:"Das Wetter kann <b>sonnig, bewölkt, regnerisch, windig, neblig</b> oder <b>gewittrig</b> sein.",
+ ex:()=>["☀️ sonnig · 🌤️ heiter · ☁️ bewölkt","🌧️ Regen · ❄️ Schnee · 🌨️ Hagel","⛈️ Gewitter · 🌫️ Nebel · 💨 Wind","Regen, Schnee und Hagel heißen Niederschlag.","Die Meteorologin erforscht das Wetter und macht die Wettervorhersage."]},
+{icon:"☁️",t:"Wolken und Niederschlag",r:"Wolken bestehen aus winzigen <b>Wassertröpfchen</b> oder Eiskristallen. Werden die Tropfen schwer, fällt <b>Niederschlag</b>.",
+ ex:()=>["1. Die Sonne erwärmt das Wasser.","2. Das Wasser verdunstet und steigt auf.","3. Oben kühlt der Dampf ab. Es bilden sich Wolken.","4. Die Tropfen werden schwer. Es regnet.","Ist es sehr kalt, fällt Schnee. Hagel sind Eiskörner."]},
+{icon:"💨",t:"Wind",r:"Wind ist <b>bewegte Luft</b>. Man sieht ihn nicht, aber man sieht, was er bewegt.",
+ ex:()=>["windstill → leichter Wind → starker Wind → Sturm → Orkan","Daran erkenne ich den Wind: Die Fahnen wehen, die Blätter fliegen, die Windräder drehen sich.","Die Windfahne zeigt, woher der Wind kommt.","Himmelsrichtungen: Norden (oben auf der Karte), Osten, Süden, Westen. Merksatz: Nie Ohne Seife Waschen.","Dazwischen liegen Nordosten, Südosten, Südwesten und Nordwesten.","Der Wind heißt nach der Richtung, aus der er kommt: Der Westwind kommt aus dem Westen.","Die Windräder machen aus dem Wind Strom."]},
+{icon:"🌡️",t:"Thermometer",r:"Das <b>Thermometer</b> misst die <b>Temperatur</b> in <b>Grad Celsius (°C)</b>.",
+ ex:()=>["Ich schaue, wo die rote Säule aufhört.","Ich lese die Zahl darunter und zähle die Striche weiter.","Für 20 °C sagt man: 20 Grad.","Unter der 0 sind Minusgrade. Für −5 °C sagt man: minus 5 Grad."]},
+{icon:"🥶",t:"Warm oder kalt?",r:"Je <b>größer</b> die Zahl, desto <b>wärmer</b> ist es. Bei Minusgraden ist −10 °C kälter als −2 °C.",
+ ex:()=>["0 °C: Wasser gefriert.","5 °C: im Kühlschrank","21 °C: im Klassenzimmer","30 °C: heißer Sommertag","37 °C: unser Körper","100 °C: Wasser kocht."]},
+{icon:"🧥",t:"Kleidung zum Wetter",r:"Ich ziehe mich so an, dass ich <b>trocken</b> und <b>warm</b> bleibe und vor der <b>Sonne</b> geschützt bin.",
+ ex:()=>["Regen: Regenjacke, Gummistiefel, Schirm","Schnee: Mütze, Schal, Handschuhe, Winterstiefel","Sonne: Sonnenhut, Sonnencreme, viel trinken","Wechselhaft: mehrere dünne Schichten (Zwiebellook)","Nebel und Dunkelheit: Kleidung mit Reflektoren"]},
+{icon:"🍂",t:"Wetter und Jahreszeiten",r:"Jede Jahreszeit hat ihr typisches Wetter.",
+ ex:()=>["🌷 Frühling (März, April, Mai): Aprilwetter, es wird wärmer","☀️ Sommer (Juni, Juli, August): heiß, Gewitter","🍂 Herbst (September, Oktober, November): Nebel, Sturm","⛄ Winter (Dezember, Januar, Februar): Frost, Schnee"]},
+{icon:"⛈️",t:"Gewitter",r:"Bei Gewitter gehe ich <b>schnell in ein Haus</b> oder ins Auto.",
+ ex:()=>["So schütze ich mich: nicht unter einen Baum stellen, raus aus dem Wasser, weg vom Sportplatz.","Ist kein Haus in der Nähe: in die Hocke gehen, Füße zusammen.","Blitz und Donner entstehen gleichzeitig. Den Blitz sehen wir zuerst, weil das Licht schneller ist als der Schall. Den Donner hören wir später.","Ich zähle die Sekunden zwischen Blitz und Donner: 3 Sekunden sind etwa 1 Kilometer."]},
+{icon:"📰",t:"Wetterbericht",r:"Im <b>Wetterbericht</b> stehen für jeden Tag ein Wettersymbol und die Temperatur.",
+ ex:()=>["Ich suche zuerst den Tag.","Dann lese ich das Symbol: Wie wird das Wetter?","Unten steht die Temperatur: Wie warm wird es?"]},
+{icon:"🔤",t:"Wetterwörter",r:"Aus zwei Nomen wird ein neues Nomen. Adjektive sagen, <b>wie</b> das Wetter ist, und werden <b>kleingeschrieben</b>.",
+ ex:()=>["<span class='uv-n'>Regen</span> + <span class='uv-n'>Bogen</span> = <span class='uv-art'>der</span> <span class='uv-n'>Regenbogen</span>","<span class='uv-n'>Wind</span> + <span class='uv-n'>Rad</span> = <span class='uv-art'>das</span> <span class='uv-n'>Windrad</span>","<span class='uv-n'>Sonne</span> → <span class='uv-a'>sonnig</span> · <span class='uv-n'>Wind</span> → <span class='uv-a'>windig</span> · <span class='uv-n'>Nebel</span> → <span class='uv-a'>neblig</span>","<span class='uv-n'>Sturm</span> → <span class='uv-a'>stürmisch</span> · <span class='uv-n'>Regen</span> → <span class='uv-a'>regnerisch</span>"]}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
+</body>
+</html>

@@ -747,5 +747,135 @@ window.__selftest=function(){const errs=[];let count=0;
       D.teams.forEach(t=>{if(t.p!==exp[t.n])errs.push('Punkte '+t.n+' '+t.p+'≠'+exp[t.n]);});}
   });return {count:count,errs:errs.slice(0,30),nerr:errs.length};};
 </script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+const N=(a,w)=>`<span class="uv-art">${a}</span> <span class="uv-n">${w}</span>`;
+const V=w=>`<span class="uv-v">${w}</span>`,A=w=>`<span class="uv-a">${w}</span>`;
+return {title:"Das weiß ich über Wortarten",topics:[
+{icon:"🔴",t:"Nomen",r:"<span class='uv-n'>Nomen</span> sind Namen für Menschen, Tiere, Pflanzen und Dinge. Nomen schreibt man <b>groß</b>. Vor Nomen kann ich einen Artikel setzen.",
+ ex:["👧 Menschen: "+N("die","Mama")+", "+N("der","Opa")+", "+N("das","Kind"),"🐶 Tiere: "+N("der","Hund")+", "+N("die","Katze")+", "+N("das","Pferd"),
+ "🌷 Pflanzen: "+N("die","Blume")+", "+N("der","Baum")+", "+N("das","Gras"),"⚽ Dinge: "+N("der","Ball")+", "+N("die","Tasche")+", "+N("das","Buch"),
+ "🐟 Tiere: "+N("der","Fisch")+", "+N("die","Maus")+", "+N("das","Schaf"),"🍎 Dinge: "+N("der","Apfel")+", "+N("die","Schule")+", "+N("das","Haus")],n:4},
+{icon:"🟠",t:"Bestimmter Artikel",r:"<span class='uv-art'>der, die, das</span> sind <b>bestimmte Artikel</b>. Sie stehen vor Nomen.",
+ ex:[N("der","Hund")+", "+N("der","Tisch")+", "+N("der","Mond"),N("die","Sonne")+", "+N("die","Katze")+", "+N("die","Uhr"),N("das","Auto")+", "+N("das","Bett")+", "+N("das","Ei"),
+ N("der","Vogel")+", "+N("die","Hose")+", "+N("das","Fenster"),"Mehrzahl immer "+N("die","Hunde")+", "+N("die","Autos")]},
+{icon:"🟠",t:"Unbestimmter Artikel",r:"<span class='uv-art'>ein, eine</span> sind <b>unbestimmte Artikel</b>. Aus der und das wird <span class='uv-art'>ein</span>, aus die wird <span class='uv-art'>eine</span>.",
+ ex:[N("der","Hund")+" → "+N("ein","Hund"),N("die","Katze")+" → "+N("eine","Katze"),N("das","Haus")+" → "+N("ein","Haus"),N("der","Ball")+" → "+N("ein","Ball"),
+ N("die","Blume")+" → "+N("eine","Blume"),N("das","Buch")+" → "+N("ein","Buch")]},
+{icon:"🔢",t:"Einzahl und Mehrzahl",r:"<b>Einzahl</b>: eins. <b>Mehrzahl</b>: viele. In der Mehrzahl heißt der Artikel immer <span class='uv-art'>die</span>.",
+ ex:[N("der","Hund")+" → "+N("die","Hunde"),N("die","Katze")+" → "+N("die","Katzen"),N("das","Kind")+" → "+N("die","Kinder"),N("der","Apfel")+" → "+N("die","Äpfel"),
+ N("das","Auto")+" → "+N("die","Autos"),N("die","Maus")+" → "+N("die","Mäuse"),N("der","Baum")+" → "+N("die","Bäume"),N("das","Buch")+" → "+N("die","Bücher")]},
+{icon:"🔵",t:"Verben",r:"<span class='uv-v'>Verben</span> sagen, was Menschen, Pflanzen, Tiere und Dinge <b>tun</b>. Verben schreibt man <b>klein</b>.",
+ ex:["Ich "+V("lache")+".","Du "+V("liest")+".","Der Frosch "+V("quakt")+".","Die Blume "+V("blüht")+".","Wir "+V("spielen")+".","Ihr "+V("singt")+".","Der Ball "+V("rollt")+".","Die Kinder "+V("turnen")+"."],n:4},
+{icon:"👥",t:"Personalformen",r:"Verben haben verschiedene <b>Personalformen</b>. Die Endung passt zum Personalpronomen.",
+ ex:()=>{const v=["spiel","mal","koch","sing","lach","bau"][Math.floor(Math.random()*6)];const E=["e","st","t","en","t","en"],P=["ich","du","er/sie/es","wir","ihr","sie"];
+  return [`<table class="uv-tab">${P.map((p,i)=>`<tr><td class="l"><b>${p}</b></td><td class="l"><span class="uv-v">${v}</span><span class="uv-hl">${E[i]}</span></td></tr>`).join("")}</table>`];}},
+{icon:"🌱",t:"Grundform",r:"Die <b>Grundform</b> eines Verbs endet meistens auf <b>-en</b>. Ich finde sie mit: <b>Ich kann …</b>",
+ ex:["er "+V("spielt")+" → "+V("spielen"),"du "+V("malst")+" → "+V("malen"),"sie "+V("läuft")+" → "+V("laufen"),"ich "+V("singe")+" → "+V("singen"),"ihr "+V("baut")+" → "+V("bauen"),"es "+V("schläft")+" → "+V("schlafen")]},
+{icon:"🟢",t:"Adjektive",r:"<span class='uv-a'>Adjektive</span> sagen, <b>wie</b> jemand oder etwas ist. Adjektive schreibt man <b>klein</b>.",
+ ex:["der "+A("große")+" Hund","die "+A("kleine")+" Maus","das "+A("rote")+" Auto","Die Suppe ist "+A("heiß")+".","Der Ball ist "+A("rund")+".","Die Katze ist "+A("weich")+"."]},
+{icon:"↔️",t:"Gegenteile",r:"Viele <span class='uv-a'>Adjektive</span> haben ein <b>Gegenteil</b>.",
+ ex:[A("groß")+" – "+A("klein"),A("laut")+" – "+A("leise"),A("heiß")+" – "+A("kalt"),A("schnell")+" – "+A("langsam"),A("hell")+" – "+A("dunkel"),A("alt")+" – "+A("neu"),A("voll")+" – "+A("leer"),A("nass")+" – "+A("trocken")],n:4},
+{icon:"📈",t:"Adjektive steigern",r:"<span class='uv-a'>Adjektive</span> kann man <b>steigern</b>: groß – größer – am größten.",
+ ex:[A("groß")+" – "+A("größer")+" – "+A("am größten"),A("klein")+" – "+A("kleiner")+" – "+A("am kleinsten"),A("schnell")+" – "+A("schneller")+" – "+A("am schnellsten"),
+ A("alt")+" – "+A("älter")+" – "+A("am ältesten"),A("lang")+" – "+A("länger")+" – "+A("am längsten"),A("gut")+" – "+A("besser")+" – "+A("am besten")]},
+{icon:"🅰️",t:"Selbstlaute/Vokale",r:"<b>Selbstlaute/Vokale</b> sind <span class='uv-hl'>a, e, i, o, u</span>. In jeder Silbe steckt ein Selbstlaut/Vokal.",
+ ex:["H<span class='uv-hl'>a</span>s<span class='uv-hl'>e</span>","B<span class='uv-hl'>a</span>ll","T<span class='uv-hl'>i</span>sch","R<span class='uv-hl'>o</span>s<span class='uv-hl'>e</span>","H<span class='uv-hl'>u</span>t","N<span class='uv-hl'>e</span>st"],n:4},
+{icon:"🅱️",t:"Mitlaute/Konsonanten",r:"Alle anderen Buchstaben sind <b>Mitlaute/Konsonanten</b>: b, c, d, f, g, h, k, l, m, n, p, r, s, t, w …",
+ ex:["<b>M</b>a<b>m</b>a: M, m","<b>H</b>u<b>nd</b>: H, n, d","<b>T</b>i<b>sch</b>: T, s, c, h","<b>B</b>a<b>ll</b>: B, l, l","<b>W</b>o<b>lf</b>: W, l, f"]},
+{icon:"🔤",t:"Umlaute",r:"<b>Umlaute</b> sind <span class='uv-hl'>ä, ö, ü</span>.",
+ ex:["B<span class='uv-hl'>ä</span>r","K<span class='uv-hl'>ö</span>nig","T<span class='uv-hl'>ü</span>r","M<span class='uv-hl'>ä</span>dchen","V<span class='uv-hl'>ö</span>gel","H<span class='uv-hl'>ü</span>te"],n:4},
+{icon:"🔤",t:"Zwielaute",r:"<b>Zwielaute</b> sind <span class='uv-hl'>au, ei, eu, äu</span>. Zwei Buchstaben, ein Laut.",
+ ex:["H<span class='uv-hl'>au</span>s","<span class='uv-hl'>Ei</span>s","F<span class='uv-hl'>eu</span>er","B<span class='uv-hl'>äu</span>me","M<span class='uv-hl'>au</span>s","Br<span class='uv-hl'>ei</span>"],n:4},
+{icon:"👏",t:"Silben",r:"Ich spreche das Wort langsam, schwinge und klatsche. Jede <b>Silbe</b> hat einen Selbstlaut/Vokal.",
+ ex:["Ho – se","Ba – na – ne","Scho – ko – la – de","Ap – fel","Te – le – fon","Mo – tor – rad","Kat – ze","Schmet – ter – ling"],n:4}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
 </body>
 </html>

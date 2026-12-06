@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernwerkstatt Wald</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--z:#1d4e89;--e:#2f8f3a;--el:#a6dc8f;--f:#8ec5ef;--bg:#faf6ee;--card:#fff;--line:#d9cfbd;--ink:#2b2b2b;--ok:#2e8b57;--warn:#d97a12;--hl:#ffe27a;--beige:#efdcb5;--beigel:#a8844f;--muted:#6b6250}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.cz{color:var(--z)}.ce{color:var(--e)}.ck{color:var(--ink)}
+body.nocol .cz,body.nocol .ce,body.nocol .wz,body.nocol .we{color:inherit}
+.wz{color:var(--z)}.we{color:var(--e)}.wk{color:var(--ink)}
+.hidden{display:none!important}
+/* Start */
+#home{max-width:1150px;margin:0 auto;padding:1.2rem 1.2rem 2rem}
+#home h1{font-size:2.3rem;margin:.2rem 0 .2rem;display:flex;align-items:center;gap:.6rem}
+#home .sub{color:var(--muted);margin:0 0 1rem;font-size:1.1rem}
+.settings{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem 1rem;margin-bottom:1rem}
+.settings span{font-weight:bold}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:.8rem;overflow:hidden}
+.seg button{border:0;background:#fff;padding:.45rem .9rem;font-size:1.05rem}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button.on{background:var(--z);color:#fff}
+.group{margin:1.1rem 0 .5rem;font-size:1.25rem;color:var(--muted);font-weight:bold;border-bottom:2px solid var(--line);padding-bottom:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.8rem}
+.st{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem .7rem .6rem;text-align:left;display:flex;flex-direction:column;gap:.35rem;min-height:170px;transition:transform .1s}
+.st:active{transform:scale(.97)}
+.st .ic{height:74px;display:flex;align-items:center;justify-content:center}
+.st .ic svg{max-height:74px;max-width:100%}
+.st b{font-size:1.15rem}
+.st .nr{display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;text-align:center;line-height:1.6rem;font-size:.95rem;margin-right:.3rem}
+.st small{color:var(--muted);font-size:.9rem}
+.st .stars{font-size:.95rem;color:#c8961a;min-height:1.1rem}
+.foot{margin-top:1.4rem;color:var(--muted);text-align:right;font-size:.95rem}
+/* Game */
+#game{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;background:var(--card);border-bottom:2px solid var(--line);flex-wrap:wrap}
+header h2{margin:0;font-size:1.35rem;flex:1;min-width:150px}
+.plain{border:2px solid var(--line);background:#fff;border-radius:.7rem;padding:.4rem .8rem;font-size:1.05rem}
+.plain.on{background:var(--hl);border-color:#e0b800}
+#homeBtn{font-size:1.5rem;padding:.2rem .9rem}
+#dots{display:flex;gap:.4rem;justify-content:center;padding:.6rem 0 .1rem}
+#dots i{width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid var(--line);background:#fff}
+#dots i.cur{border-color:var(--z)}
+#dots i.star{background:#f2c230;border-color:#d9a400}
+#dots i.ok{background:var(--el);border-color:var(--e)}
+#dots i.miss{background:#f5c58f;border-color:var(--warn)}
+main{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:.4rem 1rem 1rem;gap:.8rem}
+#prompt{font-size:1.75rem;font-weight:bold;text-align:center;display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:wrap}
+#prompt .big{font-size:2.3rem}
+.spk{border:2px solid var(--line);background:#fff;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.3rem;padding:0;flex:none}
+.legend{font-size:1.1rem;color:var(--muted);display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.legend b{font-size:1.5rem;color:var(--ink)}
+#pic{display:flex;justify-content:center;align-items:center;max-width:100%}
+.pic{display:block;max-width:100%}
+svg.dienes{height:230px}
+svg.field{height:300px}
+svg.strahl{width:min(980px,94vw)}
+svg.kette{width:min(900px,94vw)}
+svg.money{max-height:260px;width:auto;max-width:min(700px,92vw)}
+#answer{display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%}
+.opts{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.opt{min-width:7rem;padding:.6rem 1.2rem;font-size:2.4rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem}
+.opt.word{font-size:1.9rem;min-width:13rem}
+.opt.pic{padding:.5rem;min-width:0;display:flex;align-items:center;justify-content:center;width:min(300px,29vw);height:230px}
+.opt.pic.four{width:min(250px,22vw);height:210px}
+.opt.pic svg{max-width:100%;max-height:100%}
+.opt.pic .wordbox{font-size:1.7rem}
+.opt.arrow{font-size:3rem;min-width:5.5rem}
+.opt.bad{border-color:var(--warn);background:#fde9d2;opacity:.6}
+.opt.good{border-color:var(--ok);background:#dff3e4}
+.eq{font-size:2.4rem;font-weight:bold;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.eq .op{color:var(--muted)}
+.eq .lab{font-size:1.6rem}
+.fld{min-width:4.6rem;height:4rem;border:3px dashed #b8ab92;border-radius:.8rem;background:#fff;font-size:2.3rem;font-weight:bold;padding:0 .4rem}
+.fld.act{border-style:solid;border-color:#e0b800;background:#fff8d6}
+.fld.bad{border-style:solid;border-color:var(--warn);background:#fde9d2}
+.fld.good{border-style:solid;border-color:var(--ok);background:#dff3e4}
+.keys{display:grid;grid-template-columns:repeat(6,4.4rem);gap:.45rem}
+.key{height:4rem;font-size:2.1rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.8rem}
+.key.wide{grid-column:span 2;font-size:1.4rem}
+.key:active,.opt:active,.tool:active{transform:scale(.95)}
+.check{background:var(--z);color:#fff;border:0;border-radius:.9rem;font-size:1.5rem;padding:.6rem 1.8rem;font-weight:bold}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.tool{background:#fff;border:2px solid var(--line);border-radius:.8rem;font-size:1.4rem;padding:.5rem 1rem;font-weight:bold;min-width:5rem}
+.tool.z{border-color:var(--z);color:var(--z)}
+.tool.e{border-color:var(--e);color:var(--e)}
+#fb{min-height:3.2rem;font-size:1.4rem;font-weight:bold;text-align:center;padding:.4rem 1rem;border-radius:.8rem;max-width:900px}
+#fb.ok{background:#dff3e4;color:#1d6b3e}
+#fb.warn{background:#fdebd3;color:#8a4a00}
+footer{display:flex;justify-content:flex-end;padding:.5rem 1rem;border-top:2px solid var(--line);background:var(--card)}
+#next{font-size:1.5rem;padding:.6rem 2rem;border-radius:.9rem;border:0;background:var(--ok);color:#fff;font-weight:bold}
+#next:disabled{background:#c9c2b4}
+/* Tafel */
+table.tafel{border-collapse:collapse;font-weight:bold;font-size:1.35rem;background:#fff}
+table.tafel td{border:1.5px solid #bdb19a;width:2.9rem;height:2.45rem;text-align:center;padding:0}
+table.tafel tr:nth-child(5) td{border-bottom:3px solid #8e8270}
+table.tafel td:nth-child(5){border-right:3px solid #8e8270}
+table.tafel.click td{cursor:pointer}
+table.tafel td.hl{background:var(--hl)}
+table.tafel td.start{background:var(--hl);outline:3px solid #e0b800;outline-offset:-3px}
+table.tafel td.bad{background:#f8cf9c}
+table.tafel td.good{background:#bfe8c5}
+.cross{display:grid;grid-template-columns:repeat(3,6rem);grid-template-rows:repeat(3,5rem);gap:0}
+.cross>div{border:2px solid #bdb19a;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:bold}
+.cross>div.no{border:0;background:transparent}
+.cross>div.mid{background:var(--hl)}
+.cross .fld{min-width:5.2rem;height:4.2rem;border-radius:.5rem}
+/* Stellenwerttafel */
+table.swt{border-collapse:collapse;background:#fff;font-weight:bold}
+table.swt th{font-size:2rem;padding:.2rem 1.5rem;border:2px solid #8e8270;color:#fff}
+table.swt th.hz{background:var(--z)}table.swt th.he{background:var(--e)}
+table.swt td{border:2px solid #8e8270;vertical-align:middle;text-align:center;padding:.5rem;min-width:9.5rem;height:8rem}
+table.swt td.num{height:auto;font-size:2.4rem;padding:.3rem}
+.pl{display:inline-grid;grid-template-columns:repeat(5,1.5rem);gap:.3rem}
+.pl i{width:1.5rem;height:1.5rem;border-radius:50%;display:block}
+.pl i.pz{background:var(--z)}.pl i.pe{background:var(--el);border:2px solid var(--e)}
+.pl i.mv{outline:3px dashed var(--warn);outline-offset:2px}
+table.swt th.hh{background:#8a6d3b}table.swt td.tdh{min-width:5rem}
+.pl i.ph{background:#c9a86a;border:2px solid #8a6d3b;border-radius:.2rem}
+.gh{fill:none;stroke:#333;stroke-width:3}.gz{stroke:var(--z);stroke-width:5;stroke-linecap:round}.ge{fill:var(--e)}
+svg.geheim{height:90px;max-width:92vw}
+.tiles{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.tile{font-size:1.8rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .9rem}
+.tile.used{opacity:.3}
+.wline{min-height:4.2rem;min-width:22rem;border-bottom:4px solid #b8ab92;font-size:2.4rem;font-weight:bold;display:flex;align-items:flex-end;justify-content:center;padding:0 .5rem}
+.zdt{font-size:1.2rem;color:var(--muted);font-weight:bold}
+.settings input{font:inherit;font-size:1.1rem;width:7rem;padding:.35rem .5rem;border:2px solid var(--line);border-radius:.6rem}
+.mvnote{font-size:1.4rem;font-weight:bold;color:var(--muted)}
+.wordbig{font-size:3rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem 1.6rem}
+.seq{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;justify-content:center;font-size:2.3rem;font-weight:bold}
+.seq .box{min-width:4.8rem;height:4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;display:flex;align-items:center;justify-content:center}
+.seq .ar{color:var(--muted);font-size:1.6rem}
+.nb{border-collapse:collapse;background:#fff}
+.nb th{font-size:1.05rem;padding:.3rem .5rem;border:2px solid #bdb19a;background:#f3ecdf}
+.nb td{border:2px solid #bdb19a;padding:.4rem;text-align:center;font-size:2.3rem;font-weight:bold;min-width:6rem}
+.nb td.mid{background:var(--hl)}
+.arrows{display:inline-flex;gap:.3rem;align-items:center}
+.arr{display:inline-flex;width:3rem;height:3rem;border:2px solid var(--line);border-radius:.6rem;background:#fff;align-items:center;justify-content:center;font-size:2rem}
+/* SVG classes */
+.db{fill:var(--beige);stroke:var(--beigel);stroke-width:1}
+.dbo{fill:none;stroke:#7d6136;stroke-width:1.6}
+.du{fill:var(--beige);stroke:#7d6136;stroke-width:1.4}
+.lbl{font:bold 15px sans-serif;fill:var(--muted);text-anchor:middle}
+.fd{fill:var(--z)}.fe{fill:#fff;stroke:#b9b0a0;stroke-width:1.6}
+.fclick circle{cursor:pointer}
+.ax{stroke:#333;stroke-width:3}
+.tk{stroke:#333;stroke-width:2}
+.sl{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.mk{fill:var(--warn)}
+.kb{fill:var(--z);stroke:#0f2f57;stroke-width:1}.kw{fill:#fff;stroke:#777;stroke-width:1.2}
+.ks{stroke:#777;stroke-width:1.5}
+.clip{fill:#555}
+.kclick circle{cursor:pointer}
+.n10{fill:#f3c9c2;stroke:#a85a4e;stroke-width:2}.n5{fill:#dcdcd5;stroke:#7d7d73;stroke-width:2}
+.mt{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.gold{fill:#e2c25a;stroke:#9f8020;stroke-width:1.5}.silv{fill:#d5d9dd;stroke:#8a9097;stroke-width:1.5}
+.ct{font:bold 15px sans-serif;fill:#222;text-anchor:middle}
+.mclick g{cursor:pointer}
+/* End */
+#end{position:fixed;inset:0;background:rgba(40,35,25,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+#end .box{background:#fff;border-radius:1.4rem;padding:1.6rem 2rem;text-align:center;max-width:620px}
+#end h3{font-size:2.2rem;margin:.2rem 0}
+#end .stars{font-size:3rem;color:#e0a800;letter-spacing:.2rem;margin:.4rem 0 1rem}
+#end .row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+#end button{font-size:1.3rem;padding:.6rem 1.2rem;border-radius:.8rem;border:2px solid var(--line);background:#fff;font-weight:bold}
+#end button.main{background:var(--ok);color:#fff;border-color:var(--ok)}
+@media (max-width:700px){.keys{grid-template-columns:repeat(4,4rem)}#prompt{font-size:1.4rem}svg.field{height:240px}svg.dienes{height:180px}}
+
+/* Signatur */
+.sig{position:fixed;right:.7rem;bottom:.4rem;width:min(6.2rem,11vh);opacity:.85;pointer-events:none;z-index:3}
+.sig svg{display:block;width:100%;height:auto}
+#game:not(.hidden) ~ .sig{right:auto;left:.5rem;bottom:.25rem;width:min(4.6rem,8vh)}
+#game footer{padding-left:5.6rem}
+.emo{font-size:6rem;line-height:1.1;text-align:center}
+.word{font-size:2.4rem;font-weight:bold;text-align:center;letter-spacing:.03em}
+.wbig{font-size:3rem}
+.sent{font-size:2.3rem;font-weight:bold;text-align:center;line-height:1.5;max-width:min(1000px,94vw)}
+.big2{font-size:2.8rem}
+.mk2{background:var(--hl);border-radius:.35rem;padding:0 .25rem;box-shadow:0 0 0 2px #e0b800 inset}
+.gap{color:var(--warn);padding:0 .15rem}
+.hint2{color:var(--muted);font-size:1.3rem;font-weight:normal}
+.opt.word2{font-size:2.1rem;min-width:9rem}
+.opt.let{font-size:2.8rem;min-width:5.5rem}
+.opt.ord{font-size:2.3rem}
+.opt.usedx{opacity:.25}
+.taps{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:flex-end;max-width:min(1000px,96vw)}
+.tapb{background:#fff;border:3px solid var(--line);border-radius:.8rem;font-weight:bold;font-size:2.2rem;padding:.25rem .7rem}
+.taps.letter .tapb{min-width:4.2rem;height:4.6rem;font-size:2.8rem;padding:0}
+.taps.letter{gap:.35rem}
+.tapb.on{background:var(--hl);border-color:#e0b800}
+.tapb.good{background:#dff3e4;border-color:var(--ok)}
+.tapb.bad{background:#fde9d2;border-color:var(--warn)}
+.tail{font-size:2.2rem;font-weight:bold;margin-left:-.3rem}
+#help{display:flex;justify-content:center;width:100%}
+.merk{background:#fffbe8;border:2px dashed #e0b800;border-radius:1rem;padding:.5rem 1.1rem;font-size:1.2rem;line-height:1.55;max-width:min(880px,94vw);text-align:center}
+.ptab{border-collapse:collapse;margin:.2rem auto .3rem;font-size:1.2rem}
+.ptab td{border:1.5px solid #d9c27a;padding:.15rem .6rem;background:#fff}
+.vh{background:#ffe9a8;border-radius:.3rem;padding:0 .2rem}
+.steig{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.sbox,.fld.fake{display:inline-flex;align-items:center;justify-content:center;min-width:10rem;height:4.4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;font-size:2.1rem;font-weight:bold;padding:0 .6rem}
+.fld.fake{border-style:dashed;color:var(--muted)}
+.steig .ar{color:var(--muted);font-size:1.8rem}
+.slab{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:1rem}
+.slab span{min-width:10.9rem;text-align:center}
+.sb{color:var(--warn);padding:0 .25rem}
+.slots{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.slot{min-width:7rem;height:4.2rem;border:3px dashed #b8ab92;border-radius:.9rem;background:#fff;font-size:2.2rem;font-weight:bold;display:flex;align-items:center;justify-content:center;padding:0 .8rem}
+.slot.full{border-style:solid;border-color:var(--z)}
+.st .ic{font-size:1.45rem;font-weight:bold;color:var(--ink);text-align:center;line-height:1.2}
+@media (max-width:700px){.emo{font-size:4.2rem}.sent{font-size:1.6rem}.word{font-size:1.8rem}.wbig{font-size:2.2rem}.big2{font-size:2rem}.opt.word2{font-size:1.6rem;min-width:7rem}.tapb{font-size:1.6rem}.taps.letter .tapb{min-width:3rem;height:3.6rem;font-size:2rem}.sbox,.fld.fake{min-width:7rem;font-size:1.5rem;height:3.4rem}.slab span{min-width:7.5rem}.merk{font-size:1rem}}
+@media (max-height:560px) and (orientation:landscape){.emo{font-size:3.4rem}main{gap:.4rem}.sent{font-size:1.6rem}.wbig{font-size:2.2rem}}
+#pic{flex-direction:column;gap:.3rem}
+.wN{color:#cf2e2e}.wV{color:#1f5fbf}.wA{color:#2a8a3a}.wT{color:#e07a10}
+.tapb.cN,.opt.cN{color:#cf2e2e}.tapb.cV,.opt.cV{color:#1f5fbf}.tapb.cA,.opt.cA{color:#2a8a3a}.tapb.cT,.opt.cT{color:#e07a10}
+.tapb.good.cN,.tapb.good.cV,.tapb.good.cA,.tapb.good.cT{font-weight:bold}
+.merk .wN,.merk .wV,.merk .wA,.merk .wT{font-weight:bold}
+.sym{width:1.7em;height:1.7em;vertical-align:-.5em;display:inline-block}
+.symbig{width:4.4rem;height:4.4rem;display:block;margin:0 auto .2rem}
+.opt.symopt{display:flex;flex-direction:column;align-items:center;min-width:9.5rem;padding:.5rem .8rem}
+.opt.symopt small{font-size:1.15rem;font-weight:bold}
+.opt.sentopt{font-size:1.7rem;min-width:0}
+.vhint{font-size:1.6rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;justify-content:center;font-weight:bold}
+.group{display:flex;align-items:center;gap:.5rem}
+.group .plain.small{margin-left:auto;font-size:.9rem;padding:.2rem .7rem}
+.st.off{opacity:.4;border-style:dashed}
+.st .ic .sym{width:2.6rem;height:2.6rem;margin:0 .1rem}
+.merk .sym{width:1.9em;height:1.9em}
+#editHint{color:var(--muted);font-size:1rem}
+.grow .gname{display:inline-flex;align-items:center;gap:.3rem}
+@media (max-width:700px){.symbig{width:3.2rem;height:3.2rem}.opt.symopt{min-width:6.5rem}.opt.symopt small{font-size:.9rem}.opt.sentopt{font-size:1.2rem}}
+.clk{width:min(290px,62vw);height:auto;display:block}
+.clk.sm{width:110px}
+.st .ic .clk.sm{width:74px}
+.opt.clkopt{padding:.35rem;min-width:0}
+.opt.clkopt svg{width:min(165px,26vw)}
+.money{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;max-width:min(900px,94vw)}
+.note{width:128px;height:auto;display:block}
+.coin{height:auto;display:block}
+.st .ic .note{width:90px}.st .ic .coin{width:56px!important}
+.opt.monopt{padding:.4rem;min-width:0}
+.pursebox{min-height:96px;border:3px dashed #b8ab92;border-radius:1rem;padding:.5rem;display:flex;flex-wrap:wrap;gap:.35rem;width:min(760px,92vw);justify-content:center;align-items:center;background:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;max-width:min(900px,94vw)}
+.mbtn{border:0;background:transparent;padding:0}
+.mbtn:active{transform:scale(.94)}
+.empty{color:var(--muted);font-size:1.2rem}
+.clkctr{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.clab{font-weight:bold;margin-left:.8rem;font-size:1.2rem}
+.clkctr .tool{font-size:1.8rem;min-width:4rem}
+.ruler{width:min(900px,95vw);height:auto;display:block}
+.custom{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.group .sym{width:1.9em;height:1.9em}
+@media (max-width:700px){.note{width:96px}.clk{width:min(230px,70vw)}}
+.opt.repopt{display:flex;flex-direction:column;align-items:center;min-width:10rem;max-width:15rem;padding:.4rem .7rem}.opt.repopt .em{font-size:3.4rem;line-height:1.2}.opt.repopt small{font-size:1.05rem;line-height:1.25}
+
+.sentopt{font-size:1.6rem}
+.opts.sm .opt.ord{font-size:1.35rem;padding:.4rem .8rem}
+.slots.sm{flex-direction:column;align-items:center}
+.slots.sm .slot{font-size:1.3rem;height:auto;min-height:3.2rem;min-width:min(34rem,90vw);justify-content:flex-start;padding:.3rem .8rem}
+.slots.sm .slot::before{content:counter(sl)". ";counter-increment:sl;color:var(--muted);margin-right:.4rem}
+.slots.sm{counter-reset:sl}
+.taps.sm .tapb{font-size:1.55rem;padding:.35rem .8rem}
+svg.kreis{width:min(560px,92vw);height:auto;display:block}
+.expc{background:#fff;border:3px solid #5aa9e6;border-radius:1rem;padding:.6rem 1.1rem;font-size:1.3rem;max-width:min(760px,94vw);text-align:left;line-height:1.45}
+.expt{font-size:1.6rem;font-weight:bold;color:#1d4e89;margin-bottom:.2rem}
+.expc ol{margin:.3rem 0 .3rem 1.2rem;padding:0}
+.expq{font-weight:bold;background:#fffbe8;border-radius:.5rem;padding:.2rem .5rem;margin-top:.3rem}
+@media (max-width:700px){.sentopt{font-size:1.2rem}.expc{font-size:1.05rem}.expt{font-size:1.25rem}.taps.sm .tapb{font-size:1.15rem}.slots.sm .slot{font-size:1.05rem}}
+svg.wsvg{width:min(560px,92vw);height:auto;display:block}
+svg.leaf,svg.ring{display:block}
+@media (max-width:700px){svg.leaf{width:130px;height:auto}svg.ring{width:170px;height:170px}}
+</style>
+</head>
+<body>
+<div id="home">
+  <h1>Lernwerkstatt: Der Wald</h1>
+  <p class="sub">Bäume, Lebensraum Wald, Wald und Mensch, Waldwörter. Jede Station hat 6 Aufgaben und drei Stufen: leicht mit einfacher Sprache, schwer mit Fachwörtern.</p>
+  <div class="settings">
+    <span>Stufe:</span>
+    <div class="seg" id="sLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="editBtn">Stationen ein-/ausblenden</button>
+    <span id="editHint" class="hidden">Tippe auf eine Station, um sie ein- oder auszublenden. Das Gerät merkt sich die Auswahl.</span>
+  </div>
+  <div id="stations"></div>
+</div>
+<div id="game" class="hidden">
+  <header>
+    <button class="plain" id="homeBtn" title="Zurück zu den Stationen" aria-label="Zurück zu den Stationen">&#8592;</button>
+    <h2 id="title"></h2>
+    <div class="seg" id="gLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="helpBtn">Merkhilfe</button>
+    <button class="plain" id="fsBtn">Vollbild</button>
+  </header>
+  <div id="dots"></div>
+  <main><div id="help"></div><div id="prompt"></div><div id="pic"></div><div id="answer"></div><div id="fb"></div></main>
+  <footer><button id="next" disabled>Weiter &#8594;</button></footer>
+</div>
+<div id="end" class="hidden"><div class="box">
+  <h3 id="endT">Geschafft!</h3>
+  <div class="stars" id="endS"></div>
+  <p id="endP" style="font-size:1.2rem"></p>
+  <div class="row"><button id="again">Nochmal spielen</button><button id="harder" class="main">Schwerer</button><button id="other">Andere Station</button></div>
+</div></div>
+<div class="sig" title="by J.Otto"><svg viewBox="478 66 164 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maus mit Schild: by J.Otto"><circle cx="526" cy="92" r="20" fill="#c3beb7"/><circle cx="526" cy="92" r="13" fill="#f4b6c2"/><circle cx="594" cy="92" r="20" fill="#c3beb7"/><circle cx="594" cy="92" r="13" fill="#f4b6c2"/><path d="M522 170 A38 38 0 0 1 598 170 Z" fill="#c3beb7"/><circle cx="560" cy="136" r="38" fill="#c3beb7"/><ellipse cx="545" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="547" cy="129" r="1.8" fill="#fff"/><ellipse cx="575" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="577" cy="129" r="1.8" fill="#fff"/><ellipse cx="536" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><ellipse cx="584" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><circle cx="560" cy="145" r="5" fill="#ef7f97"/><path d="M555 152 Q560 157 565 152" fill="none" stroke="#5a4a44" stroke-width="2" stroke-linecap="round"/><path d="M549 147 L526 143 M549 151 L526 155 M571 147 L594 143 M571 151 L594 155" stroke="#8d867e" stroke-width="1.4" stroke-linecap="round"/><rect x="485" y="168" width="150" height="44" rx="8" fill="#f6ecd8" stroke="#a8854a" stroke-width="2"/><text x="560" y="197" text-anchor="middle" font-family="Verdana,DejaVu Sans,FreeSans,Arial,sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6b4f2a">by J.Otto</text><ellipse cx="530" cy="170" rx="11" ry="8" fill="#c3beb7"/><ellipse cx="590" cy="170" rx="11" ry="8" fill="#c3beb7"/><path d="M524 166 L524 172 M530 165 L530 172 M536 166 L536 172 M584 166 L584 172 M590 165 L590 172 M596 166 L596 172" stroke="#9c958d" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+<script>
+"use strict";
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const uniqArr=a=>a.filter((x,k)=>a.indexOf(x)===k);
+let used=new Set();
+function uniq(fn){for(let k=0;k<80;k++){const v=fn();const s=JSON.stringify(v);if(!used.has(s)){used.add(s);return v;}}return fn();}
+const S0={help:0};
+const big=w=>'<span class="wbig">'+w+'</span>';
+
+/* ================= Wald ================= */
+const O=a=>a.map(v=>({html:v,val:v}));
+function mix(correct,wrongs,n){return shuffle([correct,...shuffle(uniqArr(wrongs.filter(w=>w!==correct))).slice(0,n-1)]);}
+const emo=e=>'<div class="emo">'+e+'</div>';
+const sent=(s,e)=>'<div class="sent">'+(e?'<span style="font-size:1.3em">'+e+'</span><br>':'')+s+'</div>';
+const YN=['stimmt','stimmt nicht'];
+const NOM=w=>w.split(' ').slice(1).join(' '), ART=w=>w.split(' ')[0];
+const yn=(pool,e,hint)=>{const s=uniq(()=>pick(pool));return {prompt:'Stimmt das?',pic:()=>sent(s[0],e),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>hint||'Denk an die Merkhilfe.'};};
+const qa=(pool,e,n,cls)=>{const q=uniq(()=>pick(pool));return {prompt:'Was ist richtig?',pic:()=>sent(q[0],e),type:'choice',optCls:cls||'sentopt',options:O(mix(q[1],q[2],n||3)),ans:q[1],hint:()=>'Schau in die Merkhilfe.'};};
+function tapT(prompt,okL,noL,n,k,hint,pic){const ok=shuffle(okL).slice(0,k),no=shuffle(noL).slice(0,n-k);return {prompt,pic,type:'tap',unit:'sm',tokens:shuffle([...ok.map(x=>({html:x,ok:1})),...no.map(x=>({html:x,ok:0}))]),hint:()=>hint};}
+const ordT=(prompt,it,legend,hint,cls)=>({prompt,type:'order',ordCls:cls===undefined?'sm':cls,items:shuffle(it.map(x=>({html:x,k:x}))),ans:it,legend,hint});
+
+/* ---------- Symbole ---------- */
+function SYM(k,cls){const c='<circle cx="24" cy="24" r="21.5" fill="#fff" stroke="#111" stroke-width="2.4"/>';let p='';
+  if(k==='baum')p='<rect x="21.5" y="26" width="5" height="12" fill="#7a5230"/><circle cx="24" cy="20" r="11" fill="#5fae4a" stroke="#2f6f22" stroke-width="1.6"/>';
+  else if(k==='tier')p='<path d="M14 30 q2 -12 12 -12 q8 0 10 6 l4 2 l-4 2 q-2 6 -10 6 q-8 0 -12 -4Z" fill="#b5651d" stroke="#6b3a10" stroke-width="1.6"/><circle cx="30" cy="25" r="1.5" fill="#111"/>';
+  else if(k==='mensch')p='<path d="M12 36 l8 -14 l6 8 l4 -5 l7 11Z" fill="#5fae4a" stroke="#2f6f22" stroke-width="1.6"/><rect x="18" y="12" width="12" height="7" rx="1.5" fill="#c08040" stroke="#6b3a10" stroke-width="1.4"/>';
+  else if(k==='abc')p='<text x="24" y="30" text-anchor="middle" font-family="Arial,sans-serif" font-size="15" font-weight="bold" fill="#cf2e2e">Abc</text>';
+  return '<svg class="'+(cls||'sym')+'" viewBox="0 0 48 48" aria-hidden="true">'+c+p+'</svg>';}
+
+/* ---------- Bilder ---------- */
+const LG='#5fae4a',LS='#2f6f22';
+const LEAF={
+ 'die Buche':'<path d="M50 10 C80 30 84 72 50 100 C16 72 20 30 50 10Z" fill="'+LG+'" stroke="'+LS+'" stroke-width="3"/><path d="M50 14 V100 M50 35 L68 28 M50 50 L72 44 M50 65 L70 60 M50 35 L32 28 M50 50 L28 44 M50 65 L30 60" stroke="'+LS+'" stroke-width="2" fill="none"/>',
+ 'die Linde':'<path d="M50 12 C68 30 92 52 82 78 C74 96 56 94 50 84 C44 94 26 96 18 78 C8 52 32 30 50 12Z" fill="'+LG+'" stroke="'+LS+'" stroke-width="3"/><path d="M50 16 V84 M50 45 L70 40 M50 60 L74 60 M50 45 L30 40 M50 60 L26 60" stroke="'+LS+'" stroke-width="2" fill="none"/>',
+ 'die Eiche':'<path d="M50 8 C60 10 62 20 58 24 C68 22 72 32 64 38 C76 38 78 50 66 54 C78 58 76 70 64 70 C72 78 64 90 54 86 L52 100 L48 100 L46 86 C36 90 28 78 36 70 C24 70 22 58 34 54 C22 50 24 38 36 38 C28 32 32 22 42 24 C38 20 40 10 50 8Z" fill="'+LG+'" stroke="'+LS+'" stroke-width="3"/><path d="M50 12 V100" stroke="'+LS+'" stroke-width="2"/>',
+ 'der Ahorn':'<path d="M50 6 L57 30 L72 18 L70 38 L90 34 L78 52 L84 70 L62 64 L52 82 L48 82 L38 64 L16 70 L22 52 L10 34 L30 38 L28 18 L43 30 Z" fill="'+LG+'" stroke="'+LS+'" stroke-width="3" stroke-linejoin="round"/><path d="M50 82 V10 M50 74 L80 38 M50 74 L20 38 M50 76 L74 64 M50 76 L26 64" stroke="'+LS+'" stroke-width="2" fill="none"/>',
+ 'die Kastanie':[-64,-32,0,32,64].map(a=>'<ellipse cx="50" cy="'+(82-36)+'" rx="10" ry="30" transform="rotate('+a+' 50 82)" fill="'+LG+'" stroke="'+LS+'" stroke-width="2.5"/>').join('')+'<circle cx="50" cy="82" r="4" fill="'+LS+'"/>',
+ 'die Birke':'<path d="M50 12 L60 26 L58 30 L66 40 L64 44 L72 54 L68 58 L74 66 C70 80 58 86 50 88 C42 86 30 80 26 66 L32 58 L28 54 L36 44 L34 40 L42 30 L40 26 Z" fill="'+LG+'" stroke="'+LS+'" stroke-width="3" stroke-linejoin="round"/><path d="M50 16 V88" stroke="'+LS+'" stroke-width="2"/>'};
+function leafSVG(n){return '<svg class="leaf" viewBox="0 0 100 120" width="170" height="200" aria-hidden="true"><rect width="100" height="120" rx="10" fill="#fffdf3"/>'+LEAF[n]+'<path d="M50 '+(n==='die Kastanie'?86:n==='der Ahorn'?82:100)+' V116" stroke="'+LS+'" stroke-width="3"/></svg>';}
+function twigSVG(kind){/* fichte: rundum spitz, tanne: flach zweizeilig */let s='<rect width="160" height="110" rx="10" fill="#fffdf3"/><path d="M10 55 H150" stroke="#7a5230" stroke-width="5"/>';
+  for(let x=18;x<146;x+=8){if(kind==='fichte'){s+='<path d="M'+x+' 55 l6 -22 M'+x+' 55 l6 22 M'+x+' 55 l-2 -18 M'+x+' 55 l-2 18" stroke="#2f6f22" stroke-width="2.4" stroke-linecap="round"/>';}
+   else s+='<path d="M'+x+' 55 q3 -12 8 -24 M'+x+' 55 q3 12 8 24" stroke="#3f8f32" stroke-width="4" stroke-linecap="round" fill="none"/>';}
+  return '<svg class="leaf" viewBox="0 0 160 110" width="260" height="180" aria-hidden="true">'+s+'</svg>';}
+function treeSVG(hl){const n=(x,y,k)=>'<g><circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(hl===k?'#ffe27a':'#fff')+'" stroke="'+(hl===k?'#d97a12':'#1d4e89')+'" stroke-width="'+(hl===k?4:3)+'"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#1d4e89">'+k+'</text></g>';
+  return '<svg class="wsvg" viewBox="0 0 460 330" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="460" height="330" rx="14" fill="#eaf5fd"/><rect y="230" width="460" height="100" fill="#8a6a45"/><rect y="226" width="460" height="8" fill="#6fae4a"/>'+
+  '<path d="M222 236 q-30 30 -70 50 M230 236 q-4 40 -10 76 M238 236 q30 30 72 44 M226 250 q-40 10 -80 8 M236 250 q40 14 84 12" stroke="#5a3a1a" stroke-width="7" fill="none" stroke-linecap="round"/>'+
+  '<path d="M214 236 L220 120 L240 120 L246 236Z" fill="#7a5230" stroke="#4a3018" stroke-width="2"/>'+[140,165,190,215].map(y=>'<path d="M222 '+y+' q8 6 4 14 M236 '+(y+8)+' q-6 6 -2 12" stroke="#4a3018" stroke-width="2" fill="none"/>').join('')+
+  '<path d="M224 140 L170 90 M236 132 L296 84 M230 124 L228 70" stroke="#7a5230" stroke-width="9" stroke-linecap="round"/>'+
+  '<ellipse cx="232" cy="78" rx="130" ry="62" fill="#5fae4a" opacity=".92"/><ellipse cx="170" cy="92" rx="40" ry="26" fill="#6fbe5a"/><ellipse cx="300" cy="86" rx="42" ry="26" fill="#6fbe5a"/>'+
+  '<path d="M175 96 L150 116" stroke="#7a5230" stroke-width="7" stroke-linecap="round"/><path d="M140 118 c6 -10 18 -10 22 0 c-4 8 -16 8 -22 0Z" fill="#3f8f32" stroke="#2f6f22" stroke-width="1.5"/>'+
+  n(232,30,1)+n(132,140,2)+n(195,180,3)+n(268,170,4)+n(320,296,5)+n(118,104,6)+'<path d="M253 170 h-8" stroke="#1d4e89" stroke-width="3"/></svg>';}
+const TP=[[1,'die Krone','die Baumkrone','Hier wachsen die Blätter oder Nadeln.'],[2,'der Ast','der Ast','Er wächst aus dem Stamm und trägt die Zweige.'],[3,'der Stamm','der Stamm','Er trägt die Krone und leitet das Wasser nach oben.'],[4,'die Rinde','die Rinde','Sie schützt den Stamm wie eine Haut.'],[5,'die Wurzel','die Wurzeln','Sie halten den Baum fest und holen Wasser aus dem Boden.'],[6,'das Blatt','das Blatt','Hier macht der Baum mit Sonnenlicht seine Nahrung.']];
+function ringSVG(n){let s='<svg class="ring" viewBox="0 0 220 220" width="230" height="230" aria-hidden="true"><rect width="220" height="220" rx="12" fill="#fffdf3"/><circle cx="110" cy="110" r="100" fill="#7a5230"/>';
+  for(let k=n;k>=1;k--){const r=8+k*(88/n);s+='<circle cx="110" cy="110" r="'+r+'" fill="'+(k%2?'#e8c48a':'#d9ae6c')+'" stroke="#a07040" stroke-width="2"/>';}
+  return s+'<circle cx="110" cy="110" r="5" fill="#a07040"/></svg>';}
+function stockSVG(hl){const n=(x,y,k)=>'<g><circle cx="'+x+'" cy="'+y+'" r="15" fill="'+(hl===k?'#ffe27a':'#fff')+'" stroke="'+(hl===k?'#d97a12':'#1d4e89')+'" stroke-width="'+(hl===k?4:3)+'"/><text x="'+x+'" y="'+(y+7)+'" text-anchor="middle" font-family="Arial" font-size="19" font-weight="bold" fill="#1d4e89">'+k+'</text></g>';
+  let s='<svg class="wsvg" viewBox="0 0 520 340" xmlns="http://www.w3.org/2000/svg" role="img"><rect width="520" height="340" rx="14" fill="#eaf5fd"/>';
+  s+='<rect y="282" width="520" height="58" fill="#8a6a45"/>'+[60,170,300,420].map(x=>'<path d="M'+x+' 282 q-10 20 -30 30 M'+x+' 282 q6 24 4 40 M'+x+' 282 q14 18 34 26" stroke="#5a3a1a" stroke-width="4" fill="none"/>').join('');
+  s+='<rect y="268" width="520" height="16" fill="#7fbf5a"/>'+[120,240,380].map(x=>'<path d="M'+x+' 276 v-10" stroke="#eee" stroke-width="5"/><ellipse cx="'+x+'" cy="264" rx="11" ry="6" fill="#c0392b"/>').join('');
+  s+=[90,200,330,450].map(x=>'<path d="M'+x+' 268 q-14 -30 -26 -36 M'+x+' 268 q2 -34 4 -40 M'+x+' 268 q14 -28 28 -32" stroke="#3f8f32" stroke-width="5" fill="none" stroke-linecap="round"/>').join('');
+  s+=[150,290,420].map(x=>'<ellipse cx="'+x+'" cy="214" rx="44" ry="30" fill="#4f9e3e" stroke="#2f6f22" stroke-width="2"/>').join('');
+  s+=[60,230,370,480].map(x=>'<rect x="'+(x-9)+'" y="80" width="18" height="190" fill="#7a5230"/><ellipse cx="'+x+'" cy="70" rx="62" ry="46" fill="#3f8f32" stroke="#2f6f22" stroke-width="2"/>').join('');
+  return s+n(24,316,1)+n(24,276,2)+n(24,238,3)+n(150,212,4)+n(300,60,5)+'</svg>';}
+const SW=[[1,'unter der Erde','die Wurzelschicht'],[2,'das Moos','die Moosschicht'],[3,'Kräuter und Farne','die Krautschicht'],[4,'die Sträucher','die Strauchschicht'],[5,'die Baumkronen','die Baumschicht']];
+
+/* ---------- Daten ---------- */
+const FR=[['Eicheln mit einem Hütchen','die Eiche'],['braune Kastanien in einer stacheligen Schale','die Kastanie'],['kleine dreieckige Bucheckern','die Buche'],['Früchte mit Flügeln wie ein Propeller','der Ahorn'],['lange Zapfen, die nach unten hängen','die Fichte'],['Zapfen, die aufrecht auf dem Zweig stehen','die Tanne'],['Nüsschen an einem hellen Flügelblatt','die Linde']];
+const BFACT={0:[['Bäume haben Wurzeln.',0],['Die Eiche hat Eicheln.',0],['Die Kastanie hat Zapfen.',1],['Ein Baum wächst ganz schnell in einer Woche.',1]],
+ 1:[['Der Ahorn hat Früchte mit Flügeln.',0],['Am Blatt kann man einen Baum erkennen.',0],['Die Buche hat Kastanien.',1],['Bäume können sehr alt werden.',0]],
+ 2:[['Eine Eiche kann mehrere hundert Jahre alt werden.',0],['Die Früchte der Buche heißen Bucheckern.',0],['Alle Bäume haben die gleichen Blätter.',1],['Der Wind trägt die Ahornfrüchte weit weg.',0]]};
+const LN=[['die Eiche','laub'],['die Buche','laub'],['der Ahorn','laub'],['die Kastanie','laub'],['die Birke','laub'],['die Linde','laub'],['die Fichte','nadel'],['die Tanne','nadel'],['die Kiefer','nadel'],['die Lärche','nadel']];
+const LNQ={0:[['Was hat ein Nadelbaum?','Nadeln',['Blätter','Federn']],['Was verliert ein Laubbaum im Herbst?','die Blätter',['die Rinde','die Wurzeln']]],
+ 1:[['Welcher Baum sticht?','die Fichte',['die Tanne','die Buche']],['Wie wachsen die Tannenzapfen?','Sie stehen aufrecht.',['Sie hängen nach unten.','Sie liegen am Boden.']],['Was behalten die meisten Nadelbäume im Winter?','ihre Nadeln',['ihre Blätter','ihre Früchte']]],
+ 2:[['Welcher Nadelbaum verliert im Herbst seine Nadeln?','die Lärche',['die Fichte','die Tanne']],['Wie nennt man Bäume, die immer grün sind?','immergrün',['laubgrün','wintergrün']],['Woran erkennt man die Tanne?','weiche Nadeln mit zwei weißen Streifen unten',['spitze Nadeln rundherum','große Blätter']]]};
+const JL=[['im Frühling','Die Knospen gehen auf. Der Baum blüht.','🌸'],['im Sommer','Die Blätter sind grün. Die Früchte wachsen.','🌳'],['im Herbst','Die Blätter werden bunt und fallen ab. Die Früchte sind reif.','🍂'],['im Winter','Der Laubbaum ist kahl. Er ruht sich aus.','❄️']];
+const JLF={0:[['Im Herbst werden die Blätter bunt.',0],['Im Winter hat der Laubbaum viele grüne Blätter.',1],['Im Frühling blühen viele Bäume.',0]],
+ 1:[['Im Herbst sind die Früchte reif.',0],['Laubbäume sind im Winter kahl.',0],['Im Sommer fallen alle Blätter ab.',1],['Die Knospen bilden sich schon im Herbst.',0]],
+ 2:[['Im Herbst holt der Baum die Nährstoffe aus den Blättern zurück, deshalb werden sie bunt.',0],['Der Laubbaum wirft im Herbst die Blätter ab, damit er im Winter nicht vertrocknet.',0],['Jedes Jahr wächst ein neuer Jahresring.',0],['Im Winter wächst der Baum am schnellsten.',1]]};
+const TIER=[['🦉','die Eule','nacht','baum'],['🦇','die Fledermaus','nacht','baum'],['🦔','der Igel','nacht','kraut'],['🦡','der Dachs','nacht','wurzel'],['🦊','der Fuchs','nacht','wurzel'],['🐿️','das Eichhörnchen','tag','baum'],['🐦','der Specht','tag','baum'],['🦋','der Schmetterling','tag','kraut'],['🐜','die Ameise','tag','moos'],['🪱','der Regenwurm','nacht','wurzel'],['🐌','die Schnecke','nacht','moos'],['🐭','die Waldmaus','nacht','kraut'],['🪲','der Käfer','tag','moos'],['🐦','das Rotkehlchen','tag','strauch']];
+const SWT={wurzel:1,moos:2,kraut:3,strauch:4,baum:5};
+const WINT=[['🦔','der Igel','Winterschlaf'],['🦇','die Fledermaus','Winterschlaf'],['🐭','der Siebenschläfer','Winterschlaf'],['🐿️','das Eichhörnchen','Winterruhe'],['🦡','der Dachs','Winterruhe'],['🐸','der Frosch','Winterstarre'],['🦎','die Eidechse','Winterstarre'],['🦊','der Fuchs','im Winter aktiv'],['🦌','das Reh','im Winter aktiv']];
+const TQ={0:[['Wer klopft mit dem Schnabel Löcher in den Baum?','der Specht',['die Eule','der Igel']],['Wer sammelt Nüsse für den Winter?','das Eichhörnchen',['der Fuchs','die Schnecke']],['Wer jagt nachts und kann den Kopf weit drehen?','die Eule',['der Specht','das Reh']]],
+ 1:[['Wer wohnt in einem Bau unter der Erde?','der Fuchs',['das Eichhörnchen','der Specht']],['Wer frisst Laub und lockert den Boden?','der Regenwurm',['die Eule','der Fuchs']],['Wer hängt am Tag kopfüber und schläft?','die Fledermaus',['der Igel','die Ameise']]],
+ 2:[['Wer schläft im Winter und senkt dabei seine Körpertemperatur?','der Igel',['das Reh','der Fuchs']],['Wer wacht in der Winterruhe öfter auf und frisst Vorräte?','das Eichhörnchen',['der Frosch','die Fledermaus']],['Wer fällt bei Kälte in eine Winterstarre?','der Frosch',['der Dachs','das Reh']]]};
+const KETT={0:[['🌰 die Nuss','🐿️ das Eichhörnchen'],['🌱 das Gras','🐭 die Maus'],['🍃 das Blatt','🐛 die Raupe']],
+ 1:[['🌱 das Gras','🐭 die Maus','🦊 der Fuchs'],['🍃 das Blatt','🐛 die Raupe','🐦 die Meise'],['🌰 die Nuss','🐭 die Maus','🦉 die Eule']],
+ 2:[['🍃 das Blatt','🐛 die Raupe','🐦 die Meise','🦅 der Habicht'],['🌱 die Pflanzen','🦌 das Reh','🐺 der Wolf'],['🍂 das Laub','🪱 der Regenwurm','🦡 der Dachs']]};
+const FRESS=[['🦌','das Reh','Pflanzenfresser'],['🐿️','das Eichhörnchen','Pflanzenfresser'],['🦉','die Eule','Fleischfresser'],['🐺','der Wolf','Fleischfresser'],['🐗','das Wildschwein','Allesfresser'],['🦡','der Dachs','Allesfresser'],['🦅','der Habicht','Fleischfresser'],['🐛','die Raupe','Pflanzenfresser'],['🦊','der Fuchs','Allesfresser']];
+const HOLZ={ok:['📄 Papier','🪑 Stuhl','✏️ Bleistift','🪵 Brennholz','🏠 Dachbalken','🎻 Geige','🧻 Klopapier','🥄 Kochlöffel'],no:['🥫 Dose','🪟 Fensterglas','🔩 Schraube','👟 Turnschuh','📱 Handy','🎈 Luftballon']};
+const NUQ={0:[['Was kommt aus dem Wald?','Holz, Pilze und Beeren',['Plastik und Glas','Eisen und Stahl']],['Wer kümmert sich um den Wald?','die Försterin oder der Förster',['der Bäcker','der Pilot']]],
+ 1:[['Was macht die Försterin?','Sie pflegt den Wald und pflanzt junge Bäume.',['Sie baut Straßen.','Sie fängt Fische.']],['Woraus wird Papier gemacht?','aus Holz',['aus Sand','aus Milch']],['Warum pflanzt man neue Bäume?','Damit wieder Wald nachwächst.',['Damit der Wald kleiner wird.','Damit es weniger Tiere gibt.']]],
+ 2:[['Was bedeutet nachhaltig?','nur so viel Holz fällen, wie nachwächst',['alle Bäume auf einmal fällen','nie wieder Holz benutzen']],['Wie lange braucht ein Baum, bis man ihn fällen kann?','viele Jahrzehnte',['ein paar Wochen','ein Jahr']],['Warum ist Altpapier gut für den Wald?','Es werden weniger Bäume gefällt.',['Es macht den Wald nass.','Es düngt den Wald.']]]};
+const NUTZ={ok:['🌬️ macht Sauerstoff','💧 speichert Wasser','🧹 filtert Staub aus der Luft','🏡 Lebensraum für Tiere','🧘 Erholung für Menschen','🌡️ kühlt im Sommer','⛰️ schützt vor Erdrutsch'],no:['🚗 macht Autos','🔥 macht die Luft heiß','🗑️ macht Müll','🔊 macht Lärm']};
+const NFACT={0:[['Bäume machen Sauerstoff zum Atmen.',0],['Im Wald wohnen viele Tiere.',0],['Der Wald macht die Luft schmutzig.',1],['Im Wald kann man sich gut erholen.',0]],
+ 1:[['Der Waldboden speichert Regenwasser wie ein Schwamm.',0],['Die Blätter filtern Staub aus der Luft.',0],['Im Sommer ist es im Wald heißer als in der Stadt.',1],['Wurzeln halten den Boden fest.',0]],
+ 2:[['Bäume speichern Kohlendioxid. Das schützt das Klima.',0],['Aus dem Waldboden wird sauberes Grundwasser.',0],['Im Gebirge schützt der Wald vor Lawinen.',0],['Ein Baum braucht kein Licht zum Wachsen.',1]]};
+const GEF={ok:['🌡️ Hitze und Trockenheit','🪲 der Borkenkäfer','🔥 Waldbrand','🗑️ Müll','🌪️ Sturm','🪓 zu viele Bäume fällen'],no:['🌧️ Regen im Sommer','🐦 Vögel','🍄 Pilze','🐜 Ameisen']};
+const REG={ok:['leise sein','auf den Wegen bleiben','Müll wieder mitnehmen','den Hund an die Leine nehmen','Tiere nur beobachten'],no:['ein Feuer machen','laut schreien','Pflanzen ausreißen','Müll liegen lassen','Tierbaue kaputt machen','Junge Tiere anfassen']};
+const GFACT={0:[['Im Wald darf man kein Feuer machen.',0],['Müll im Wald ist gefährlich für die Tiere.',0],['Im Wald darf man laut schreien.',1],['Junge Rehe darf man nicht anfassen.',0]],
+ 1:[['Der Borkenkäfer frisst sich unter die Rinde.',0],['Wenn es lange nicht regnet, sind die Bäume geschwächt.',0],['Eine Glasflasche im Wald kann ein Feuer auslösen.',0],['Ein Sturm kann den Bäumen nicht schaden.',1]],
+ 2:[['Durch den Klimawandel wird es heißer und trockener. Das schadet vielen Bäumen.',0],['Geschwächte Fichten werden leicht vom Borkenkäfer befallen.',0],['Ein Mischwald ist stärker als ein Wald mit nur einer Baumart.',0],['Waldbrände sind gut für junge Bäume.',1]]};
+const ZWW=[['🌲','Tannen','🌰','Zapfen','der Tannenzapfen'],['🌳','Laub','🌳','Baum','der Laubbaum'],['🌲','Nadel','🌳','Baum','der Nadelbaum'],['🌳','Baum','🪵','Stamm','der Baumstamm'],['🌲','Wald','🛤️','Weg','der Waldweg'],['🌲','Wald','🟫','Boden','der Waldboden'],['🦊','Fuchs','🕳️','Bau','der Fuchsbau'],['🐦','Vogel','🪺','Nest','das Vogelnest'],['🍄','Pilz','🧺','Korb','der Pilzkorb'],['🔥','Brenn','🪵','Holz','das Brennholz'],['🌳','Baum','👑','Krone','die Baumkrone'],['🌲','Wald','🐜','Ameise','die Waldameise']];
+const SILW={0:[['Fich-te','🌲'],['Tan-ne','🌲'],['Ei-che','🌳'],['Bu-che','🌳'],['Rin-de','🪵'],['Ei-cheln','🌰'],['Pil-ze','🍄'],['Fuch-se','🦊']],
+ 1:[['Kas-ta-nie','🌰'],['Eich-hörn-chen','🐿️'],['Fle-der-maus','🦇'],['Re-gen-wurm','🪱'],['Brom-bee-re','🫐'],['Wild-schwei-ne','🐗'],['Wur-zel-schicht','🌳']],
+ 2:[['Sie-ben-schlä-fer','🐭'],['Ei-chel-hä-her','🐦'],['Bor-ken-kä-fer','🪲'],['Tan-nen-zap-fen','🌲'],['Fich-ten-na-deln','🌲'],['Fle-der-mäu-se','🦇']]};
+const LUECKW=[['Das Eichhörnchen sammelt ___.','Nüsse',['Steine','Blätter']],['Der Specht klopft an den ___.','Baum',['Bach','Pilz']],['Im Herbst fallen die bunten ___.','Blätter',['Nadeln','Wurzeln']],['Die Fichte hat spitze ___.','Nadeln',['Eicheln','Federn']],['Der Fuchs wohnt in einem ___.','Bau',['Nest','Haus']],['Im Wald bleibe ich auf dem ___.','Weg',['Baum','Dach']],['Die ___ hat Eicheln.','Eiche',['Tanne','Birke']],['Der Igel hält einen ___.','Winterschlaf',['Mittagsschlaf','Sommerurlaub']]];
+
+/* ---------- Aufgaben ---------- */
+function bTask(lv,i){const f=i%3;const ks=Object.keys(LEAF);
+  if(f===0){const n=uniq(()=>pick(lv===0?['die Eiche','der Ahorn','die Kastanie','die Buche']:ks));return {prompt:'Von welchem Baum ist dieses Blatt?',pic:()=>leafSVG(n),type:'choice',optCls:'word2',options:O(mix(n,lv===0?['die Eiche','der Ahorn','die Kastanie','die Buche']:ks,lv===0?3:4)),ans:n,hint:()=>'Eiche: Buchten · Ahorn: Spitzen · Kastanie: Finger · Buche: glatt und oval · Linde: Herz · Birke: Dreieck mit Zacken'};}
+  if(f===1){const fr=uniq(()=>pick(FR.filter((x,k)=>lv===2||k<5)));return {prompt:'Zu welchem Baum gehören diese Früchte?',pic:()=>sent(fr[0],'🌰'),type:'choice',optCls:'word2',options:O(mix(fr[1],FR.map(x=>x[1]),lv===0?3:4)),ans:fr[1],hint:()=>'Eiche: Eicheln · Buche: Bucheckern · Ahorn: Propeller · Fichte: hängende Zapfen'};}
+  return yn(BFACT[lv],'🌳');}
+function lnTask(lv,i){const f=i%3;
+  if(f===0){const t=uniq(()=>pick(LN.filter(x=>lv===2||x[0]!=='die Lärche')));return {prompt:'Ist <b>'+t[0]+'</b> ein Laubbaum oder ein Nadelbaum?',type:'choice',optCls:'word2',options:[{html:'🌳 Laubbaum',val:'laub'},{html:'🌲 Nadelbaum',val:'nadel'}],ans:t[1],hint:()=>'Nadelbäume: Fichte, Tanne, Kiefer, Lärche.'};}
+  if(f===1){if(lv===0)return tapT('Tippe alle <b>Nadelbäume</b> an.',LN.filter(x=>x[1]==='nadel'&&x[0]!=='die Lärche').map(x=>'🌲 '+x[0]),LN.filter(x=>x[1]==='laub').map(x=>'🌳 '+x[0]),4,2,'Nadelbäume haben Nadeln statt Blätter.');
+    const k=pick(['fichte','tanne']);return {prompt:'Fichte oder Tanne?',pic:()=>twigSVG(k),type:'choice',optCls:'word2',options:O(['die Fichte','die Tanne']),ans:k==='fichte'?'die Fichte':'die Tanne',hint:()=>'Die Fichte sticht, die Tanne nicht: Fichtennadeln stehen spitz rundherum, Tannennadeln liegen flach in zwei Reihen.'};}
+  return qa(LNQ[lv],'🌲',lv===0?2:3,'word2');}
+function tpTask(lv,i){const f=i%3;
+  if(f===0){const t=uniq(()=>pick(TP.filter(x=>lv>0||x[0]!==6)));const nm=lv===2?2:1;return {prompt:'Was ist bei Nummer <b>'+t[0]+'</b>?',pic:()=>treeSVG(t[0]),type:'choice',optCls:'word2',options:O(mix(t[nm],TP.map(x=>x[nm]),lv===0?3:4)),ans:t[nm],hint:()=>'Schau auf die gelbe Nummer im Bild.'};}
+  if(f===1){const n=lv===0?R(2,5):lv===1?R(5,9):R(9,14);return {prompt:'Wie alt war der Baum? Zähle die <b>Jahresringe</b>.',pic:()=>ringSVG(n),type:'choice',optCls:'word2',options:O(mix(n+' Jahre',[(n-1)+' Jahre',(n+1)+' Jahre',(n+2)+' Jahre',(n-2)+' Jahre'],3)),ans:n+' Jahre',hint:()=>'Jeder helle und jeder dunkle Ring ist ein Jahr. Zähle von innen nach außen.'};}
+  const t=uniq(()=>pick(TP));return {prompt:'Wozu braucht der Baum <b>'+t[1]+'</b>?',type:'choice',optCls:'sentopt',options:O(mix(t[3],TP.map(x=>x[3]),lv===0?2:3)),ans:t[3],hint:()=>'Schau in die Merkhilfe.'};}
+function jlTask(lv,i){const f=i%3;
+  if(f===0){const j=uniq(()=>pick(JL));return {prompt:'Wann ist das?',pic:()=>sent(j[1],j[2]),type:'choice',optCls:'word2',options:O(lv===0?mix(j[0],JL.map(x=>x[0]),2):JL.map(x=>x[0])),ans:j[0],hint:()=>'Frühling: Blüten · Sommer: grün · Herbst: bunt · Winter: kahl'};}
+  if(f===1){const st=lv===2?0:R(0,3);const it=[];for(let k=0;k<(lv===0?3:4);k++)it.push(JL[(st+k)%4]);return ordT('Ordne den Baum durch das Jahr. Fange '+'an.',it.map(x=>x[2]+' '+x[1]),'Tippe der Reihe nach an. Beginne '+it[0][0]+'.','Frühling → Sommer → Herbst → Winter');}
+  return yn(JLF[lv],'🍂');}
+function jlTaskW(lv,i){const t=jlTask(lv,i);if(t.type==='order'){t.prompt='Ordne den Baum durch das Jahr.';}return t;}
+function swTask(lv,i){const f=i%3;const nm=lv===2?2:1;
+  if(f===0){const s=uniq(()=>pick(SW));return {prompt:'Welches Stockwerk ist Nummer <b>'+s[0]+'</b>?',pic:()=>stockSVG(s[0]),type:'choice',optCls:'word2',options:O(mix(s[nm],SW.map(x=>x[nm]),lv===0?3:4)),ans:s[nm],hint:()=>'Von unten nach oben: Wurzeln, Moos, Kräuter, Sträucher, Baumkronen.'};}
+  if(f===1){const t=uniq(()=>pick(TIER));const s=SW[SWT[t[3]]-1];return {prompt:'In welchem Stockwerk lebt <b>'+t[1]+'</b>?',pic:()=>emo(t[0]),type:'choice',optCls:'word2',options:O(mix(s[nm],SW.map(x=>x[nm]),lv===0?3:4)),ans:s[nm],hint:()=>'Wo findet das Tier Nahrung und Schutz?'};}
+  const it=SW.map(x=>x[nm]);return ordT('Ordne die Stockwerke von <b>unten</b> nach <b>oben</b>.',lv===0?it.slice(1):it,'Tippe der Reihe nach an: zuerst das unterste Stockwerk.','Unten ist der Boden, oben sind die Baumkronen.');}
+function tierTask(lv,i){const f=i%3;
+  if(f===0){const t=uniq(()=>pick(TIER.filter(x=>['die Eule','die Fledermaus','der Igel','der Dachs','das Eichhörnchen','der Specht','der Schmetterling','die Ameise','der Käfer','das Rotkehlchen'].includes(x[1]))));return {prompt:'Ist <b>'+t[1]+'</b> am Tag oder in der Nacht unterwegs?',pic:()=>emo(t[0]),type:'choice',optCls:'word2',options:[{html:'☀️ am Tag',val:'tag'},{html:'🌙 in der Nacht',val:'nacht'}],ans:t[2],hint:()=>'Nachttiere: Eule, Fledermaus, Igel, Dachs.'};}
+  if(f===1)return qa(TQ[lv],'🐾',lv===0?2:3,'word2');
+  if(lv===0)return yn([['Der Igel hält Winterschlaf.',0],['Das Eichhörnchen sammelt Vorräte für den Winter.',0],['Die Eule schläft in der Nacht.',1],['Der Fuchs ist auch im Winter unterwegs.',0]],'❄️');
+  const w=uniq(()=>pick(WINT));const ops=lv===1?['Winterschlaf','Winterruhe','im Winter aktiv']:['Winterschlaf','Winterruhe','Winterstarre','im Winter aktiv'];if(lv===1&&w[2]==='Winterstarre')return tierTask(lv,i);
+  return {prompt:'Wie verbringt <b>'+w[1]+'</b> den Winter?',pic:()=>emo(w[0]),type:'choice',optCls:'word2',options:O(ops),ans:w[2],hint:()=>'Winterschlaf: schläft durch · Winterruhe: wacht oft auf · Winterstarre: erstarrt bei Kälte'};}
+function kettTask(lv,i){const f=i%2;
+  if(f===0){const k=uniq(()=>pick(KETT[lv]));return ordT('Wer frisst wen? Ordne die Nahrungskette.',k,'Tippe der Reihe nach an: Wer wird zuerst gefressen?','Am Anfang steht immer eine Pflanze.');}
+  const t=uniq(()=>pick(FRESS));const ops=lv===0?['Pflanzenfresser','Fleischfresser']:['Pflanzenfresser','Fleischfresser','Allesfresser'];if(lv===0&&t[2]==='Allesfresser')return kettTask(lv,i);
+  return {prompt:'Was frisst <b>'+t[1]+'</b>?',pic:()=>emo(t[0]),type:'choice',optCls:'word2',options:O(ops),ans:t[2],hint:()=>'Pflanzenfresser: Reh · Fleischfresser: Eule · Allesfresser: Wildschwein'};}
+function nutzTask(lv,i){const f=i%3;
+  if(f===0)return tapT('Tippe an: Was wird aus <b>Holz</b> gemacht?',HOLZ.ok,HOLZ.no,[4,6,8][lv],[2,3,4][lv],'Auch Papier und Klopapier werden aus Holz gemacht.');
+  if(f===1)return qa(NUQ[lv],'🪵',lv===0?2:3);
+  return yn([['Aus Holz kann man Häuser bauen.',0],['Papier wird aus Steinen gemacht.',1],['Die Försterin pflanzt junge Bäume.',0],['Im Wald findet man Pilze und Beeren.',0],['Man darf alle Pilze essen.',1]],'🍄');}
+function nutzenTask(lv,i){const f=i%2;
+  if(f===0)return tapT('Tippe an: Wie <b>hilft</b> uns der Wald?',NUTZ.ok,NUTZ.no,[4,6,8][lv],[2,3,4][lv],'Der Wald macht Sauerstoff, speichert Wasser und ist ein Zuhause für Tiere.');
+  return yn(NFACT[lv],'🌳');}
+function gefTask(lv,i){const f=i%3;
+  if(f===0)return tapT('Tippe an: Was ist <b>gefährlich</b> für den Wald?',GEF.ok,GEF.no,[4,6,8][lv],[2,3,4][lv],'Hitze, Trockenheit, Borkenkäfer, Feuer, Müll und Sturm schaden dem Wald.');
+  if(f===1)return tapT('Tippe an: Wie verhältst du dich <b>richtig</b> im Wald?',REG.ok,REG.no,[4,6,8][lv],[2,3,4][lv],'Im Wald bin ich Gast: leise, auf den Wegen, kein Feuer, kein Müll.');
+  return yn(GFACT[lv],'🔥');}
+function wortTask(lv,i){const f=i%3;
+  if(f===0){const z=uniq(()=>pick(ZWW));const w=NOM(z[4]);
+    if(lv===0)return {prompt:'Welches Wort entsteht?',pic:()=>'<div class="emo" style="font-size:4rem">'+z[0]+' + '+z[2]+'</div><div class="word"><span class="wN">'+z[1]+'</span> + <span class="wN">'+z[3]+'</span></div>',type:'choice',optCls:'word2 cN',options:O(mix(w,ZWW.map(y=>NOM(y[4])),3)),ans:w,hint:()=>'Setze die beiden Wörter zusammen.'};
+    if(lv===1)return {prompt:'Welcher Artikel passt zu <b>'+w+'</b>?',pic:()=>'<div class="emo" style="font-size:4rem">'+z[0]+' + '+z[2]+'</div>',type:'choice',optCls:'word2 cT',options:O(['der','die','das']),ans:ART(z[4]),hint:()=>'Das letzte Wort bestimmt den Artikel: '+ART(z[4])+' '+z[3]+'.',after:z[4]};
+    const pr=z[1]+' + '+z[3];return {prompt:'Aus welchen zwei Wörtern besteht <b>'+w+'</b>?',type:'choice',optCls:'word2',options:O(mix(pr,ZWW.filter(y=>y!==z).map(y=>y[1]+' + '+y[3]),4)),ans:pr,hint:()=>'Zerlege das lange Wort in zwei Teile.'};}
+  if(f===1){const s=uniq(()=>pick(SILW[lv]));const syl=s[0].split('-');return {prompt:'Lege die Silben in die richtige Reihenfolge.',pic:()=>emo(s[1]),type:'order',what:'Silben',items:shuffle(syl.map((x,k)=>({html:x,k:k+x}))),ans:syl.map((x,k)=>k+x),hint:'Sprich das Wort langsam und schwinge mit.',after:syl.join('')};}
+  const q=uniq(()=>pick(LUECKW));return {prompt:'Welches Wort passt in die Lücke?',pic:()=>'<div class="sent">'+q[0].replace('___','<span class="gap">___</span>')+'</div>',type:'choice',optCls:'word2 cN',options:O(shuffle([q[1],...q[2]])),ans:q[1],hint:()=>'Lies den Satz mit jedem Wort.'};}
+
+/* ---------- Merkhilfen ---------- */
+const MERK={
+b:SYM('baum','sym')+' <b>Die Eiche</b>: Blatt mit Buchten, Eicheln · <b>die Buche</b>: glattes ovales Blatt, Bucheckern · <b>der Ahorn</b>: Blatt mit Spitzen, Propeller-Früchte · <b>die Kastanie</b>: Blatt wie eine Hand, Kastanien · <b>die Linde</b>: Herzblatt · <b>die Birke</b>: kleines Dreieck-Blatt, weiße Rinde',
+ln:SYM('baum','sym')+' <b>Laubbäume</b> haben Blätter und werfen sie im Herbst ab: Eiche, Buche, Ahorn, Kastanie, Birke, Linde.<br><b>Nadelbäume</b> haben Nadeln und sind meist immergrün: Fichte, Tanne, Kiefer. <b>Die Fichte sticht, die Tanne nicht.</b>',
+ln_2:SYM('baum','sym')+' Laubbäume werfen im Herbst ihr Laub ab. Nadelbäume sind meist <b>immergrün</b> – nur die <b>Lärche</b> verliert im Herbst ihre Nadeln.<br>Fichte: spitze Nadeln rundum, Zapfen hängen · Tanne: weiche Nadeln mit zwei weißen Streifen, Zapfen stehen aufrecht',
+tp:SYM('baum','sym')+' <b>die Wurzeln</b> halten den Baum und holen Wasser · <b>der Stamm</b> trägt die Krone · <b>die Rinde</b> schützt · <b>die Äste</b> und <b>die Zweige</b> tragen die Blätter · <b>die Krone</b><br>Jedes Jahr wächst ein <b>Jahresring</b>. Zähle die Ringe, dann weißt du, wie alt der Baum ist.',
+jl:SYM('baum','sym')+' 🌸 <b>Frühling</b>: Knospen und Blüten · 🌳 <b>Sommer</b>: grüne Blätter, Früchte wachsen · 🍂 <b>Herbst</b>: bunte Blätter fallen, Früchte sind reif · ❄️ <b>Winter</b>: Der Laubbaum ist kahl und ruht.',
+sw:SYM('tier','sym')+' Der Wald hat <b>Stockwerke</b> (von unten nach oben):<br>Wurzelschicht · Moosschicht · Krautschicht · Strauchschicht · Baumschicht',
+sw_0:SYM('tier','sym')+' Der Wald hat Stockwerke wie ein Haus: unten <b>unter der Erde</b> die Wurzeln, dann das <b>Moos</b>, dann <b>Kräuter und Farne</b>, dann die <b>Sträucher</b>, ganz oben die <b>Baumkronen</b>.',
+tier:SYM('tier','sym')+' <b>Nachttiere</b>: die Eule, die Fledermaus, der Igel, der Dachs · <b>Tagtiere</b>: das Eichhörnchen, der Specht, der Schmetterling<br>Im Winter: <b>Winterschlaf</b> (der Igel, die Fledermaus) · <b>Winterruhe</b> (das Eichhörnchen, der Dachs) · <b>Winterstarre</b> (der Frosch)',
+kett:SYM('tier','sym')+' <b>Nahrungskette</b>: Am Anfang steht immer eine <b>Pflanze</b>. 🌱 das Gras → 🐭 die Maus → 🦊 der Fuchs<br><b>Pflanzenfresser</b>: das Reh · <b>Fleischfresser</b>: die Eule · <b>Allesfresser</b>: das Wildschwein',
+nutz:SYM('mensch','sym')+' Aus dem Wald kommt <b>Holz</b>: für Möbel, Häuser, Papier und Bleistifte. Im Wald wachsen Pilze und Beeren.<br>Die <b>Försterin</b> und der <b>Förster</b> pflegen den Wald und pflanzen junge Bäume. <b>Nachhaltig</b>: nur so viel Holz fällen, wie nachwächst.',
+nutzen:SYM('mensch','sym')+' Der Wald macht <b>Sauerstoff</b>, filtert <b>Staub</b>, speichert <b>Wasser</b> wie ein Schwamm, kühlt im Sommer, hält mit den Wurzeln den Boden fest und ist ein <b>Zuhause</b> für viele Tiere. Wir können uns im Wald erholen.',
+gef:SYM('mensch','sym')+' <b>Gefahren</b>: Hitze und Trockenheit, der Borkenkäfer, Waldbrand, Müll, Sturm<br><b>Waldregeln</b>: leise sein · auf den Wegen bleiben · kein Feuer · Müll mitnehmen · Tiere nur beobachten · Hunde an die Leine',
+wort:SYM('abc','sym')+' <span class="wN">Tannen</span> + <span class="wN">Zapfen</span> = <span class="wN">Tannenzapfen</span>: Das <b>letzte Wort</b> bestimmt den Artikel: <span class="wT">das</span> Nest → <span class="wT">das</span> Vogelnest.<br>Silben schwingen: Eich-hörn-chen · Sie-ben-schlä-fer'};
+
+const ST=[
+{t:'Bäume erkennen',g:'Bäume',d:'Blätter und Früchte',m:'b',icon:'🍁 🌰',gen:[i=>bTask(0,i),i=>bTask(1,i),i=>bTask(2,i)]},
+{t:'Laubbaum oder Nadelbaum?',g:'Bäume',d:'Die Fichte sticht, die Tanne nicht',m:'ln',icon:'🌳 🌲',gen:[i=>lnTask(0,i),i=>lnTask(1,i),i=>lnTask(2,i)]},
+{t:'Teile des Baumes',g:'Bäume',d:'Wurzel, Stamm, Krone, Jahresringe',m:'tp',icon:'🪵',gen:[i=>tpTask(0,i),i=>tpTask(1,i),i=>tpTask(2,i)]},
+{t:'Der Baum im Jahreslauf',g:'Bäume',d:'Frühling, Sommer, Herbst, Winter',m:'jl',icon:'🌸 🍂',gen:[i=>jlTaskW(0,i),i=>jlTaskW(1,i),i=>jlTaskW(2,i)]},
+{t:'Die Stockwerke des Waldes',g:'Lebensraum Wald',d:'vom Boden bis zur Krone',m:'sw',icon:'🍄 🌿 🌳',gen:[i=>swTask(0,i),i=>swTask(1,i),i=>swTask(2,i)]},
+{t:'Waldtiere',g:'Lebensraum Wald',d:'Tag und Nacht, Winterschlaf',m:'tier',icon:'🦔 🦉 🐿️',gen:[i=>tierTask(0,i),i=>tierTask(1,i),i=>tierTask(2,i)]},
+{t:'Wer frisst wen?',g:'Lebensraum Wald',d:'Nahrungskette',m:'kett',icon:'🌱 🐭 🦊',gen:[i=>kettTask(0,i),i=>kettTask(1,i),i=>kettTask(2,i)]},
+{t:'Was kommt aus dem Wald?',g:'Wald und Mensch',d:'Holz, Papier, Försterin',m:'nutz',icon:'🪵 📄',gen:[i=>nutzTask(0,i),i=>nutzTask(1,i),i=>nutzTask(2,i)]},
+{t:'Wie hilft uns der Wald?',g:'Wald und Mensch',d:'Luft, Wasser, Lebensraum',m:'nutzen',icon:'🌬️ 💧',gen:[i=>nutzenTask(0,i),i=>nutzenTask(1,i),i=>nutzenTask(2,i)]},
+{t:'Gefahren und Waldregeln',g:'Wald und Mensch',d:'Schutz für den Wald',m:'gef',icon:'🔥 🪲',gen:[i=>gefTask(0,i),i=>gefTask(1,i),i=>gefTask(2,i)]},
+{t:'Waldwörter',g:'Waldwörter',d:'Nomen, Artikel, Silben, Lücken',m:'wort',icon:'Tannen + Zapfen',gen:[i=>wortTask(0,i),i=>wortTask(1,i),i=>wortTask(2,i)]}];
+const GROUPS=['Bäume','Lebensraum Wald','Wald und Mensch','Waldwörter'];
+const GSYM={'Bäume':'baum','Lebensraum Wald':'tier','Wald und Mensch':'mensch','Waldwörter':'abc'};
+const LV=['leicht','mittel','schwer'];
+function merkOf(k){const l=(typeof S!=='undefined'&&S&&S.lv!=null)?S.lv:0;return MERK[k+'_'+l]||MERK[k];}
+function colorize(t,m){}
+function doneColor(){}
+
+/* ---------- Sprache ---------- */
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;const v=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));if(v.length)u.voice=v[0];speechSynthesis.speak(u);}catch(e){}}
+function plain(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/[👧👦]/gu,'');}
+
+/* ---------- Anzeige ---------- */
+let cur=null;
+function renderTask(t,report0,merkKey,showMerk){S0.help=showMerk?1:0;cur={t:t};if(!t._col){colorize(t,merkKey);t._col=1;}
+  const report=(ok,h)=>{report0(ok,h);if(ok)doneColor();};
+  const fb=$('#fb');fb.className='';fb.textContent='';
+  const pr=$('#prompt');pr.innerHTML='';const sp=el('button','spk','&#128264;');sp.title='Vorlesen';sp.onclick=()=>say(t.say?plain(t.prompt)+' '+t.say:plain(t.prompt));pr.appendChild(sp);pr.appendChild(el('span','',t.prompt));
+  $('#help').innerHTML=showMerk&&merkOf(merkKey)?'<div class="merk">'+merkOf(merkKey)+'</div>':'';
+  $('#pic').innerHTML=t.pic?t.pic():'';
+  const A=$('#answer');A.innerHTML='';
+  if(t.type==='choice'){const o=el('div','opts');t.options.forEach(op=>{const b=el('button','opt '+(t.optCls||''),op.html);b.onclick=()=>{if(cur.locked()||b.classList.contains('bad'))return;if(op.val===t.ans){b.classList.add('good');report(true);}else{b.classList.add('bad');report(false,t.hint?t.hint(op.val):'Schau noch einmal genau.');}};o.appendChild(b);});A.appendChild(o);cur.check=null;}
+  else if(t.type==='tap'){const box=el('div','taps '+t.unit);cur.sel=t.tokens.map(()=>false);cur.btns=[];
+    t.tokens.forEach((tk,k)=>{const b=el('button','tapb',tk.html);b.onclick=()=>{if(cur.locked())return;cur.sel[k]=!cur.sel[k];b.classList.toggle('on',cur.sel[k]);b.classList.remove('bad');};box.appendChild(b);cur.btns.push(b);});
+    if(t.tail)box.appendChild(el('span','tail',t.tail));A.appendChild(box);
+    const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;if(!cur.sel.some(Boolean)){fb.className='warn';fb.textContent='Tippe zuerst an.';return;}
+      const wrong=t.tokens.map((tk,k)=>cur.sel[k]&&!tk.ok);const miss=t.tokens.filter((tk,k)=>tk.ok&&!cur.sel[k]).length;
+      if(!wrong.some(Boolean)&&!miss){cur.btns.forEach((b,k)=>{if(cur.sel[k])b.classList.add('good');});report(true);return;}
+      cur.btns.forEach((b,k)=>{if(wrong[k]){b.classList.add('bad');cur.sel[k]=false;b.classList.remove('on');}});
+      report(false,(wrong.some(Boolean)?'Ein Wort passt nicht. ':'')+(miss?'Es fehlt noch '+(miss===1?'eins':'etwas')+'. ':'')+(t.hint?t.hint():''));};
+    ck.onclick=cur.check;}
+  else if(t.type==='custom'){const box=el('div','custom');A.appendChild(box);const m=t.mount(box);cur.custom=m;const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;const r=m.check();if(r.ok)report(true);else report(false,r.hint);};ck.onclick=cur.check;}
+  else{const slots=el('div','slots '+(t.ordCls||''));const pool=el('div','opts '+(t.ordCls||''));cur.seq=[];
+    const draw=()=>{slots.innerHTML='';t.ans.forEach((x,k)=>{const s=el('button','slot'+(cur.seq[k]!=null?' full':''),(cur.seq[k]!=null?t.items[cur.seq[k]].html:''));s.onclick=()=>{if(cur.locked()||cur.seq[k]==null)return;cur.seq.splice(k,1);draw();};slots.appendChild(s);});
+      pool.innerHTML='';t.items.forEach((it,k)=>{const b=el('button','opt ord'+(cur.seq.includes(k)?' usedx':''),it.html);b.onclick=()=>{if(cur.locked()||cur.seq.includes(k))return;cur.seq.push(k);draw();};pool.appendChild(b);});};
+    A.appendChild(pool);A.appendChild(slots);A.appendChild(el('div','legend',t.legend||'Tippe der Reihe nach an. Zum Zurücknehmen unten auf ein Feld tippen.'));
+    const ck=el('button','check','Prüfen');A.appendChild(ck);draw();cur.draw=draw;
+    cur.check=()=>{if(cur.locked())return;if(cur.seq.length<t.ans.length){fb.className='warn';fb.textContent='Lege zuerst alle '+(t.what||'Kärtchen')+'.';return;}
+      const got=cur.seq.map(k=>t.items[k].k);if(got.every((x,k)=>x===t.ans[k]))report(true);else{const k=got.findIndex((x,j)=>x!==t.ans[j]);cur.seq=cur.seq.slice(0,k);draw();report(false,'Platz '+(k+1)+' stimmt noch nicht. '+t.hint);}};
+    ck.onclick=cur.check;}
+}
+function solution(){const t=cur.t;if(t.type==='custom')return '<b>'+t.solution+'</b>';if(t.type==='choice')return '<b>'+t.ans+'</b>'+(t.after?' ('+t.after+')':'');if(t.type==='tap')return '<b>'+t.tokens.filter(x=>x.ok).map(x=>x.html).join(', ')+'</b>';return '<b>'+t.ans.join(' – ')+'</b>';}
+function showSolution(){setTimeout(doneColor,0);const t=cur.t;if(t.type==='choice')document.querySelectorAll('#answer .opt').forEach((b,k)=>{if(t.options[k].val===t.ans)b.classList.add('good');});
+  else if(t.type==='tap')cur.btns.forEach((b,k)=>{b.classList.remove('bad','on');if(t.tokens[k].ok)b.classList.add('good');});
+  else if(t.type==='custom')cur.custom.solve();
+  else{cur.seq=t.ans.map(a=>t.items.findIndex(x=>x.k===a));cur.draw();}}
+function solveAuto(){const t=cur.t;if(t.type==='choice'){document.querySelectorAll('#answer .opt')[t.options.findIndex(o=>o.val===t.ans)].click();}
+  else if(t.type==='tap'){t.tokens.forEach((tk,k)=>{if(tk.ok)cur.btns[k].click();});cur.check();}
+  else if(t.type==='custom'){cur.custom.solve();cur.check();}
+  else{t.ans.forEach(a=>{const k=t.items.findIndex(x=>x.k===a);document.querySelectorAll('#answer .opt.ord')[k].click();});cur.check();}}
+function validate(t,tag,errs){
+  if(t.type==='choice'){const vs=t.options.map(o=>o.val);if(!vs.includes(t.ans))errs.push(tag+' Lösung fehlt '+t.ans+' in '+vs);if(new Set(vs).size!==vs.length)errs.push(tag+' doppelt '+vs);if(vs.length<2)errs.push(tag+' zu wenig');
+    vs.forEach(v=>{if(v==null||v===''||/undefined|null|NaN/.test(String(v)))errs.push(tag+' leer '+vs);});}
+  if(t.type==='tap'){if(!t.tokens.some(x=>x.ok))errs.push(tag+' nichts zu tippen');}
+  if(t.type==='order'){if(new Set(t.ans).size!==t.ans.length)errs.push(tag+' Silben doppelt');}
+  if(/undefined|NaN|null/.test(t.prompt+(t.pic?t.pic():'')))errs.push(tag+' Text kaputt: '+t.prompt);}
+
+/* ---------- Werkstatt ---------- */
+const S={lv:0,help:false,st:0,tasks:[],i:0,tries:0,locked:false,res:[],best:{}};
+try{const b=JSON.parse(localStorage.getItem('wd_best')||'{}');if(b&&typeof b==='object')S.best=b;}catch(e){}
+S.hidden=new Set(typeof DEFAULT_HIDDEN!=='undefined'?DEFAULT_HIDDEN:[]);S.edit=false;try{const raw=localStorage.getItem('wd_hidden');if(raw!=null){const h=JSON.parse(raw);if(Array.isArray(h))S.hidden=new Set(h);}}catch(e){}
+function saveHidden(){try{localStorage.setItem('wd_hidden',JSON.stringify([...S.hidden]));}catch(e){}}
+function saveBest(){try{localStorage.setItem('wd_best',JSON.stringify(S.best));}catch(e){}}
+function seg(id,key,cb){document.querySelectorAll(id+' button').forEach(b=>{b.onclick=()=>{S[key]=+b.dataset.v;mark(id,S[key]);cb&&cb();};});mark(id,S[key]);}
+function mark(id,v){document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+v));}
+function buildHome(){const box=$('#stations');box.innerHTML='';$('#editBtn').classList.toggle('on',S.edit);$('#editBtn').textContent=S.edit?'Fertig ✓':'Stationen ein-/ausblenden';$('#editHint').classList.toggle('hidden',!S.edit);
+  GROUPS.forEach(g=>{const ids=ST.map((s,i)=>s.g===g?i:-1).filter(i=>i>=0);if(!S.edit&&ids.every(i=>S.hidden.has(i)))return;
+    const hd=el('div','group',SYM(GSYM[g],'sym')+' '+g);if(S.edit){const allOff=ids.every(i=>S.hidden.has(i));const gb=el('button','plain small',allOff?'Gruppe einblenden':'Gruppe ausblenden');gb.onclick=()=>{ids.forEach(i=>allOff?S.hidden.delete(i):S.hidden.add(i));saveHidden();buildHome();};hd.appendChild(gb);}
+    box.appendChild(hd);const grid=el('div','grid');
+    ST.forEach((s,id)=>{if(s.g!==g)return;const off=S.hidden.has(id);if(off&&!S.edit)return;const b=el('button','st'+(off?' off':''));const best=S.best[id]||{};
+      b.innerHTML='<div class="ic"><span>'+s.icon+'</span></div><b><span class="nr">'+(id+1)+'</span>'+s.t+'</b><small>'+s.d+'</small><div class="stars">'+(S.edit?(off?'🚫 ausgeblendet':'👁 sichtbar'):LV.map((l,k)=>best[k]!=null?l[0].toUpperCase()+': '+'★'.repeat(best[k]):'').filter(Boolean).join('  '))+'</div>';
+      b.onclick=()=>{if(S.edit){off?S.hidden.delete(id):S.hidden.add(id);saveHidden();buildHome();}else start(id,S.lv);};grid.appendChild(b);});box.appendChild(grid);});}
+$('#editBtn').onclick=()=>{S.edit=!S.edit;buildHome();};
+function start(id,lv){S.st=id;S.lv=lv;used=new Set();S.tasks=[];
+  for(let i=0;i<6;i++)S.tasks.push(ST[id].gen[lv](i));
+  S.i=0;S.res=[];$('#home').classList.add('hidden');$('#end').classList.add('hidden');$('#game').classList.remove('hidden');
+  $('#title').innerHTML='<span class="nr" style="display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:2rem;height:2rem;text-align:center;line-height:2rem;font-size:1.1rem;margin-right:.4rem">'+(id+1)+'</span>'+ST[id].t;
+  mark('#gLv',lv);render();}
+function dots(){const d=$('#dots');d.innerHTML='';for(let i=0;i<6;i++){const x=el('i');if(i<S.res.length)x.className=S.res[i];else if(i===S.i)x.className='cur';d.appendChild(x);}}
+function render(){const t=S.tasks[S.i];S.tries=0;S.locked=false;$('#next').disabled=true;renderTask(t,report,ST[S.st].m,S.help);cur.locked=()=>S.locked;dots();}
+const PRAISE=['Super!','Richtig!','Klasse!','Prima!','Toll gemacht!','Stark!'];
+function report(ok,hint){if(S.locked)return;const fb=$('#fb');const t=cur.t;
+  if(ok){S.locked=true;S.res[S.i]=S.tries===0?'star':'ok';fb.className='ok';fb.innerHTML=pick(PRAISE)+(S.tries===0?' ★':'')+(t.after?' <span style="font-weight:normal">'+t.after+'</span>':'');finish();return;}
+  S.tries++;
+  if(S.tries>=3){S.locked=true;S.res[S.i]='miss';fb.className='warn';fb.innerHTML='Schau dir die Lösung an: '+solution();showSolution();finish();return;}
+  fb.className='warn';fb.textContent=hint||'Versuche es noch einmal.';}
+function finish(){dots();const n=$('#next');n.disabled=false;n.textContent=S.i<5?'Weiter →':'Fertig ✓';}
+$('#next').onclick=()=>{if(S.i<5){S.i++;render();}else endRound();};
+function endRound(){const st=S.res.filter(r=>r==='star').length;S.best[S.st]=S.best[S.st]||{};S.best[S.st][S.lv]=Math.max(S.best[S.st][S.lv]||0,st);saveBest();
+  $('#endS').textContent='★'.repeat(st)+'☆'.repeat(6-st);$('#endT').textContent=st>=5?'Super gemacht!':st>=3?'Gut gemacht!':'Geschafft!';
+  $('#endP').textContent=ST[S.st].t+' – '+LV[S.lv]+': '+st+' von 6 Sternen.'+(st>=5&&S.lv<2?' Probier doch die nächste Stufe!':st<3&&S.lv>0?' Tipp: Üb noch einmal oder nimm eine leichtere Stufe.':'');
+  $('#harder').classList.toggle('hidden',S.lv>=2);$('#end').classList.remove('hidden');}
+$('#again').onclick=()=>start(S.st,S.lv);
+$('#harder').onclick=()=>start(S.st,Math.min(2,S.lv+1));
+$('#other').onclick=goHome;$('#homeBtn').onclick=goHome;
+function goHome(){$('#end').classList.add('hidden');$('#game').classList.add('hidden');$('#home').classList.remove('hidden');buildHome();try{speechSynthesis.cancel();}catch(e){}}
+$('#helpBtn').onclick=()=>{S.help=!S.help;S0.help=S.help?1:0;$('#helpBtn').classList.toggle('on',S.help);const t=S.tasks[S.i];const m=merkOf(ST[S.st].m);$('#help').innerHTML=S.help&&m?'<div class="merk">'+m+'</div>':'';$('#pic').innerHTML=t.pic?t.pic():'';};
+$('#fsBtn').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+seg('#sLv','lv');seg('#gLv','lv',()=>start(S.st,S.lv));
+document.addEventListener('keydown',e=>{if($('#game').classList.contains('hidden'))return;if(e.key==='Enter'){if(!$('#next').disabled)$('#next').click();else if(cur&&cur.check)cur.check();}});
+buildHome();
+window.__selftest=function(rounds){rounds=rounds||20;const errs=[];let count=0;const keep=S.best;
+  [false,true].forEach(h=>{S.help=h;ST.forEach((s,id)=>{for(let lv=0;lv<3;lv++)for(let r=0;r<rounds;r++){
+    try{start(id,lv);for(let i=0;i<6;i++){const t=S.tasks[i];count++;const tag=s.t+'/'+LV[lv]+'#'+i;validate(t,tag,errs);
+      if(r%4===3&&t.type==='choice'&&t.options.length>2){const bad=t.options.findIndex(o=>o.val!==t.ans);document.querySelectorAll('#answer .opt')[bad].click();if(S.locked)errs.push(tag+' falsch gesperrt');solveAuto();if(S.res[i]!=='ok')errs.push(tag+' 2. Versuch');}
+      else{solveAuto();if(!S.locked||S.res[i]!=='star')errs.push(tag+' nicht gelöst: '+$('#fb').textContent);}
+      if(i<5){S.i++;render();}}}catch(e){errs.push(s.t+'/'+lv+' '+e.message+' '+e.stack.split('\n')[1]);}
+  }});});S.best={};saveBest();S.hidden=new Set();saveHidden();goHome();return {count:count,errs:errs.slice(0,40),nerr:errs.length};};
+</script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+return {title:"Das weiß ich über den Wald",topics:[
+{icon:"🍁",t:"Bäume erkennen",r:"Bäume erkennt man an den <b>Blättern</b>, den <b>Früchten</b> und der <b>Rinde</b>.",
+ ex:()=>["Die Eiche: Blätter mit Buchten, Früchte: Eicheln","Die Buche: glatte ovale Blätter, Früchte: Bucheckern","Der Ahorn: Blätter mit Spitzen, Früchte mit Flügeln wie ein Propeller","Die Kastanie: Blätter wie eine Hand, Früchte: Kastanien in einer stacheligen Schale","Die Linde: herzförmige Blätter","Die Birke: kleine Dreieck-Blätter und eine weiße Rinde"]},
+{icon:"🌲",t:"Laubbaum oder Nadelbaum?",r:"<b>Laubbäume</b> haben Blätter. <b>Nadelbäume</b> haben Nadeln.",
+ ex:()=>["Laubbäume werfen im Herbst ihre Blätter ab.","Nadelbäume sind meist immergrün. Nur die Lärche verliert im Herbst ihre Nadeln.","Die Fichte sticht, die Tanne nicht.","Die Zapfen der Fichte hängen nach unten, die Zapfen der Tanne stehen aufrecht."]},
+{icon:"🪵",t:"Teile des Baumes",r:"Ein Baum hat <b>Wurzeln</b>, einen <b>Stamm</b> mit <b>Rinde</b>, <b>Äste</b> und eine <b>Krone</b>.",
+ ex:()=>["Die Wurzeln halten den Baum fest und holen Wasser aus dem Boden.","Der Stamm trägt die Krone.","Die Rinde schützt den Stamm wie eine Haut.","In den Blättern macht der Baum mit dem Sonnenlicht seine Nahrung.","Jedes Jahr wächst ein Jahresring. So kann man das Alter zählen."]},
+{icon:"🍂",t:"Der Baum im Jahreslauf",r:"Der Laubbaum verändert sich im Lauf des Jahres.",
+ ex:()=>["🌸 Im Frühling gehen die Knospen auf. Der Baum blüht.","🌳 Im Sommer sind die Blätter grün. Die Früchte wachsen.","🍂 Im Herbst werden die Blätter bunt und fallen ab. Die Früchte sind reif.","❄️ Im Winter ist der Laubbaum kahl. Er ruht sich aus."]},
+{icon:"🌿",t:"Die Stockwerke des Waldes",r:"Der Wald hat <b>Stockwerke</b> wie ein Haus.",
+ ex:()=>["1. die Wurzelschicht: der Regenwurm, der Fuchsbau","2. die Moosschicht: die Ameise, der Käfer, die Pilze","3. die Krautschicht: die Farne, die Waldmaus, der Igel","4. die Strauchschicht: die Brombeere, das Rotkehlchen","5. die Baumschicht: das Eichhörnchen, der Specht, die Eule"]},
+{icon:"🦔",t:"Waldtiere",r:"Manche Tiere sind am <b>Tag</b> unterwegs, manche in der <b>Nacht</b>.",
+ ex:()=>["Nachttiere: die Eule, die Fledermaus, der Igel, der Dachs","Tagtiere: das Eichhörnchen, der Specht, der Schmetterling","Winterschlaf: der Igel, die Fledermaus, der Siebenschläfer","Winterruhe: das Eichhörnchen, der Dachs","Winterstarre: der Frosch, die Eidechse"]},
+{icon:"🦊",t:"Wer frisst wen?",r:"In einer <b>Nahrungskette</b> steht am Anfang immer eine <b>Pflanze</b>.",
+ ex:()=>["das Gras → die Maus → der Fuchs","das Blatt → die Raupe → die Meise → der Habicht","Pflanzenfresser: das Reh, das Eichhörnchen","Fleischfresser: die Eule, der Wolf","Allesfresser: das Wildschwein, der Dachs"]},
+{icon:"🪓",t:"Was kommt aus dem Wald?",r:"Aus dem Wald kommt <b>Holz</b>.",
+ ex:()=>["Aus Holz macht man Möbel, Häuser, Papier und Bleistifte.","Im Wald wachsen Pilze und Beeren. Nicht alle darf man essen!","Die Försterin und der Förster pflegen den Wald und pflanzen junge Bäume.","Nachhaltig heißt: nur so viel Holz fällen, wie nachwächst."]},
+{icon:"🌬️",t:"Wie hilft uns der Wald?",r:"Der Wald ist für Menschen und Tiere <b>wichtig</b>.",
+ ex:()=>["Die Bäume machen Sauerstoff zum Atmen.","Die Blätter filtern den Staub aus der Luft.","Der Waldboden speichert das Wasser wie ein Schwamm.","Die Wurzeln halten den Boden fest.","Im Sommer ist es im Wald kühl.","Der Wald ist ein Zuhause für viele Tiere."]},
+{icon:"🔥",t:"Gefahren und Waldregeln",r:"Der Wald ist in Gefahr. Wir schützen ihn.",
+ ex:()=>["Gefahren: die Hitze und die Trockenheit, der Borkenkäfer, der Waldbrand, der Müll, der Sturm","Ich bin leise und bleibe auf den Wegen.","Ich mache kein Feuer und nehme meinen Müll wieder mit.","Ich beobachte die Tiere nur und fasse junge Tiere nicht an.","Der Hund kommt an die Leine."]},
+{icon:"🔤",t:"Waldwörter",r:"Aus zwei Nomen wird ein neues Nomen. Das <b>letzte Wort</b> bestimmt den Artikel.",
+ ex:()=>["<span class='uv-n'>Tannen</span> + <span class='uv-n'>Zapfen</span> = <span class='uv-art'>der</span> <span class='uv-n'>Tannenzapfen</span>","<span class='uv-n'>Vogel</span> + <span class='uv-n'>Nest</span> = <span class='uv-art'>das</span> <span class='uv-n'>Vogelnest</span>","<span class='uv-n'>Baum</span> + <span class='uv-n'>Krone</span> = <span class='uv-art'>die</span> <span class='uv-n'>Baumkrone</span>","Silben: Eich-hörn-chen · Sie-ben-schlä-fer"]}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
+</body>
+</html>
