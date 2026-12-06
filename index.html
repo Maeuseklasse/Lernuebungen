@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernübungen der Mäuseklasse</title>
+<style>
+:root{
+  --blau:#1f5fbf; --blau-hell:#e6efff; --gruen:#2a9d3a; --gruen-hell:#e3f5e5;
+  --kaese:#f2b705; --kaese-hell:#fff4c2; --lila:#6a4fb3; --lila-hell:#efe9ff;
+  --rot:#d84315; --rot-hell:#fde7df; --bg:#fdf8ef; --text:#222;
+  font-size:clamp(15px, 1.2vmin + 10px, 22px);
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{font-family:"Andika","Century Gothic","Avenir Next","Segoe UI","Helvetica Neue",Arial,sans-serif;
+  background:var(--bg);color:var(--text);min-height:100vh;-webkit-tap-highlight-color:transparent}
+header{background:var(--blau);color:#fff;padding:.9rem 1rem 1rem;text-align:center}
+header h1{margin:0;font-size:1.7rem}
+header p{margin:.3rem 0 0;font-size:1rem;opacity:.95}
+.bar{position:sticky;top:0;z-index:5;background:var(--bg);padding:.7rem 1rem .5rem;border-bottom:1px solid #eadfca}
+.bar-in{max-width:1150px;margin:0 auto;display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+#q{flex:1 1 14rem;font:inherit;font-size:1.05rem;padding:.5rem .8rem;border:3px solid var(--blau);border-radius:.8rem;background:#fff;min-height:2.6rem}
+.jump{display:flex;flex-wrap:wrap;gap:.35rem}
+.jump a{font-weight:bold;text-decoration:none;color:var(--blau);background:#fff;border:2px solid var(--blau);border-radius:.6rem;padding:.3rem .6rem;font-size:.9rem}
+.jump a:hover,.jump a:focus-visible{background:var(--blau-hell)}
+.legend{max-width:1150px;margin:.6rem auto 0;padding:0 1rem;display:flex;flex-wrap:wrap;gap:.4rem .9rem;font-size:.85rem;color:#555}
+main{max-width:1150px;margin:0 auto;padding:.4rem 1rem 6rem}
+section{scroll-margin-top:7rem}
+h2{font-size:1.35rem;margin:1.4rem 0 .6rem;color:var(--blau);display:flex;align-items:center;gap:.4rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,17rem),1fr));gap:.75rem}
+.card{background:#fff;border-radius:1rem;padding:.75rem .8rem .85rem;box-shadow:0 2px 6px rgba(0,0,0,.1);border-top:.4rem solid var(--blau)}
+.card h3{margin:0 0 .5rem;font-size:1.12rem;display:flex;align-items:center;gap:.4rem}
+.card h3 .ic{font-size:1.5rem}
+.links{display:flex;flex-direction:column;gap:.4rem}
+.links a{display:flex;align-items:center;gap:.5rem;text-decoration:none;font-weight:bold;font-size:1rem;
+  padding:.5rem .7rem;border-radius:.7rem;border:2px solid;min-height:2.7rem;color:#1a1a1a}
+.links a .t{font-size:1.2rem;flex:none}
+.links a:hover,.links a:focus-visible{filter:brightness(.95);transform:translateY(-1px)}
+.lw{background:var(--gruen-hell);border-color:var(--gruen)}
+.kd{background:var(--kaese-hell);border-color:var(--kaese)}
+.tt{background:var(--lila-hell);border-color:var(--lila)}
+.sp{background:var(--blau-hell);border-color:var(--blau)}
+.vg{background:var(--rot-hell);border-color:var(--rot)}
+.legend span{display:inline-flex;align-items:center;gap:.3rem}
+.legend i{display:inline-block;width:.9rem;height:.9rem;border-radius:.25rem;border:2px solid}
+.old .card{border-top-color:#aaa}
+.old .links a{background:#f4f4f4;border-color:#bbb;font-weight:normal}
+.old h2{color:#777}
+.hint{font-size:.9rem;color:#666;margin:-.3rem 0 .6rem}
+#none{display:none;text-align:center;font-size:1.1rem;color:#666;margin:2rem 0}
+.sig{position:fixed;right:.6rem;bottom:.4rem;width:min(6.2rem,12vh);opacity:.9;pointer-events:none;z-index:3}
+.sig svg{display:block;width:100%;height:auto}
+@media (max-width:520px){header h1{font-size:1.35rem}.jump a{font-size:.8rem;padding:.25rem .45rem}}
+</style>
+</head>
+<body>
+<header>
+  <h1>🐭 Lernübungen der Mäuseklasse</h1>
+  <p>Such dir ein Thema aus und tippe auf ein Spiel!</p>
+</header>
+<div class="bar"><div class="bar-in">
+  <input id="q" type="search" placeholder="🔍 Spiel suchen, z. B. Wald oder Verben" aria-label="Spiel suchen">
+  <nav class="jump" aria-label="Fächer">
+    <a href="#mathe">🔢 Mathe</a><a href="#deutsch">📖 Deutsch</a><a href="#sachunterricht">🌍 Sachunterricht</a><a href="#kunst">🎨 Kunst &amp; Musik</a><a href="#gemischt">🎲 Gemischt</a>
+  </nav>
+</div></div>
+<div class="legend">
+  <span><i style="background:var(--gruen-hell);border-color:var(--gruen)"></i>Werkstatt: alleine üben</span>
+  <span><i style="background:var(--kaese-hell);border-color:var(--kaese)"></i>Klassenduell: Team gegen Team</span>
+  <span><i style="background:var(--lila-hell);border-color:var(--lila)"></i>Tic Tac Toe: zu zweit</span>
+  <span><i style="background:var(--rot-hell);border-color:var(--rot)"></i>Vier gewinnt: zu zweit</span>
+</div>
+<main id="main"></main>
+<p id="none">Dazu habe ich kein Spiel gefunden. Versuche ein anderes Wort.</p>
+<div class="sig" title="by J.Otto"><svg viewBox="478 66 164 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maus mit Schild: by J.Otto"><circle cx="526" cy="92" r="20" fill="#c3beb7"/><circle cx="526" cy="92" r="13" fill="#f4b6c2"/><circle cx="594" cy="92" r="20" fill="#c3beb7"/><circle cx="594" cy="92" r="13" fill="#f4b6c2"/><path d="M522 170 A38 38 0 0 1 598 170 Z" fill="#c3beb7"/><circle cx="560" cy="136" r="38" fill="#c3beb7"/><ellipse cx="545" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="547" cy="129" r="1.8" fill="#fff"/><ellipse cx="575" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="577" cy="129" r="1.8" fill="#fff"/><ellipse cx="536" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><ellipse cx="584" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><circle cx="560" cy="145" r="5" fill="#ef7f97"/><path d="M555 152 Q560 157 565 152" fill="none" stroke="#5a4a44" stroke-width="2" stroke-linecap="round"/><path d="M549 147 L526 143 M549 151 L526 155 M571 147 L594 143 M571 151 L594 155" stroke="#8d867e" stroke-width="1.4" stroke-linecap="round"/><rect x="485" y="168" width="150" height="44" rx="8" fill="#f6ecd8" stroke="#a8854a" stroke-width="2"/><text x="560" y="197" text-anchor="middle" font-family="Verdana,DejaVu Sans,FreeSans,Arial,sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6b4f2a">by J.Otto</text><ellipse cx="530" cy="170" rx="11" ry="8" fill="#c3beb7"/><ellipse cx="590" cy="170" rx="11" ry="8" fill="#c3beb7"/><path d="M524 166 L524 172 M530 165 L530 172 M536 166 L536 172 M584 166 L584 172 M590 165 L590 172 M596 166 L596 172" stroke="#9c958d" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+<script>
+"use strict";
+/* Link-Arten: lw = Werkstatt, kd = Klassenduell, tt = Tic Tac Toe, sp = Spiel, vg = Vier gewinnt */
+const T={lw:["📚","Werkstatt"],kd:["🏆","Klassenduell"],tt:["⭕","Tic Tac Toe"],sp:["🎮","Spiel"],vg:["🔴","Vier gewinnt"]};
+const L=(k,f,n)=>({k,f,n:n||T[k][1]});
+const FAECHER=[
+ {id:"mathe",ic:"🔢",n:"Mathe",themen:[
+  {ic:"🔟",n:"Zahlen bis 20",l:[L("lw","rechenwerkstatt-bis-20.html","Rechenwerkstatt"),L("kd","rechenduell-bis-20.html","Rechenduell")]},
+  {ic:"💯",n:"Zahlen bis 100",l:[L("lw","lernwerkstatt-bis-100.html"),L("lw","rechenwerkstatt-bis-100.html","Rechenwerkstatt"),L("kd","klassenduell-bis-100.html"),L("kd","klassenduell-bis-100-matherad.html","Klassenduell Matherad-Farben"),L("kd","rechenduell-bis-100.html","Rechenduell")]},
+  {ic:"➕",n:"Rechnen bis 100",l:[L("lw","lernwerkstatt-rechnen100.html"),L("kd","klassenduell-rechnen100.html")]},
+  {ic:"✖️",n:"Malnehmen und Teilen",l:[L("lw","lernwerkstatt-malnehmen.html"),L("kd","klassenduell-malnehmen.html"),L("tt","tictactoe-malnehmen.html")]},
+  {ic:"🔺",n:"Rechendreiecke & Zahlenmauern",l:[L("lw","lernwerkstatt-rechendreiecke-zahlenmauern.html"),L("kd","klassenduell-rechendreiecke-zahlenmauern.html")]},
+  {ic:"🧮",n:"Sachaufgaben",l:[L("lw","lernwerkstatt-sachaufgaben.html"),L("kd","klassenduell-sachaufgaben.html"),L("tt","tictactoe-sachaufgaben.html")]},
+  {ic:"📐",n:"Geometrie",l:[L("lw","lernwerkstatt-geometrie.html"),L("kd","klassenduell-geometrie.html"),L("tt","tictactoe-geometrie.html")]},
+  {ic:"📏",n:"Größen",l:[L("lw","lernwerkstatt-groessen.html"),L("kd","klassenduell-groessen.html"),L("tt","tictactoe-groessen.html")]},
+  {ic:"🕒",n:"Uhrzeit",l:[L("kd","uhrzeit-duell.html","Werkstatt & Uhrzeit-Duell")]}]},
+ {id:"deutsch",ic:"📖",n:"Deutsch",themen:[
+  {ic:"🔤",n:"ABC",l:[L("lw","abc-werkstatt_1.html","ABC-Werkstatt"),L("kd","klassenduell-abc.html")]},
+  {ic:"✏️",n:"FRESCH",l:[L("lw","lernwerkstatt-fresch.html"),L("kd","klassenduell-fresch.html"),L("tt","tictactoe-fresch.html")]},
+  {ic:"🦊",n:"Niko Rechtschreibung",l:[L("lw","lernwerkstatt-niko.html"),L("kd","klassenduell-niko.html")]},
+  {ic:"🏷️",n:"Wortarten",l:[L("lw","lernwerkstatt-wortarten.html"),L("kd","klassenduell-wortarten.html")]},
+  {ic:"🏃",n:"Verben",l:[L("lw","lernwerkstatt-verben.html","Verben-Werkstatt"),L("kd","klassenduell-verben-beugen.html","Verben beugen"),L("kd","klassenduell-verben-vergangenheit.html","Verben in der Vergangenheit")]},
+  {ic:"🌈",n:"Adjektive",l:[L("kd","adjektive-spiel.html","Adjektive-Spiel")]},
+  {ic:"❓",n:"Satzarten",l:[L("lw","lernwerkstatt-satzarten.html","Satzarten-Werkstatt")]},
+  {ic:"🫖",n:"Teekesselchen",l:[L("sp","teekesselchen.html","Teekesselchen")]},
+  {ic:"🇬🇧",n:"Englisch",l:[L("tt","englisch-lernspiel.html")]}]},
+ {id:"sachunterricht",ic:"🌍",n:"Sachunterricht",themen:[
+  {ic:"🦕",n:"Dinos",l:[L("lw","lernwerkstatt-dinos.html"),L("kd","klassenduell-dinos.html"),L("tt","tictactoe-dinos.html")]},
+  {ic:"🏰",n:"Ritter und Burgen",l:[L("lw","lernwerkstatt-ritter.html"),L("kd","klassenduell-ritter.html"),L("tt","tictactoe-ritter.html")]},
+  {ic:"🗺️",n:"Hessen",l:[L("lw","lernwerkstatt-hessen.html"),L("kd","klassenduell-hessen.html"),L("tt","tictactoe-hessen.html")]},
+  {ic:"🌲",n:"Wald",l:[L("lw","lernwerkstatt-wald.html"),L("kd","klassenduell-wald.html"),L("tt","tictactoe-wald.html")]},
+  {ic:"💧",n:"Wasser",l:[L("lw","lernwerkstatt-wasser.html"),L("kd","klassenduell-wasser.html"),L("tt","tictactoe-wasser.html")]},
+  {ic:"🌦️",n:"Wetter",l:[L("lw","lernwerkstatt-wetter.html"),L("kd","klassenduell-wetter.html"),L("tt","tictactoe-wetter.html")]},
+  {ic:"🚀",n:"Weltall",l:[L("lw","lernwerkstatt-weltall.html"),L("kd","klassenduell-weltall.html"),L("tt","tictactoe-weltall.html")]},
+  {ic:"🐞",n:"Tiere und Natur",l:[L("tt","tiere-natur-lernspiel.html")]},
+  {ic:"🚦",n:"Verkehr",l:[L("tt","verkehr-lernspiel.html")]},
+  {ic:"📅",n:"Zeit",l:[L("tt","zeit-lernspiel.html")]},
+  {ic:"🦒",n:"Giraffensprache",l:[L("tt","giraffensprache.html")]}]},
+ {id:"kunst",ic:"🎨",n:"Kunst & Musik",themen:[
+  {ic:"🖌️",n:"Kunst",l:[L("lw","lernwerkstatt-kunst.html"),L("kd","klassenduell-kunst.html"),L("tt","tictactoe-kunst.html")]},
+  {ic:"🎵",n:"Musik",l:[L("lw","lernwerkstatt-musik.html"),L("kd","klassenduell-musik.html"),L("tt","tictactoe-musik.html")]}]},
+ {id:"gemischt",ic:"🎲",n:"Gemischt",themen:[
+  {ic:"🔴",n:"Vier gewinnt",l:[L("vg","vier-gewinnt.html","Vier gewinnt"),L("vg","vier-gewinnt-deutsch.html","Vier gewinnt Deutsch"),L("vg","vier-gewinnt-mathe.html","Vier gewinnt Mathe"),L("vg","vier-gewinnt-rechnen.html","Vier gewinnt Rechnen")]},
+  {ic:"⭕",n:"Tic Tac Toe gemischt",l:[L("tt","tictactoe-lernspiel.html","Tic Tac Toe Lernspiel"),L("tt","tictactoe-jahrgang.html","Tic Tac Toe für unseren Jahrgang")]}]},
+ {id:"weitere",ic:"🗂️",n:"Weitere Versionen",old:true,hint:"Ältere Fassungen und Varianten. Für die Kinder sind die Spiele oben gedacht.",themen:[
+  {ic:"📄",n:"Varianten",l:[L("lw","abc-werkstatt.html","ABC-Werkstatt (ältere Fassung)"),L("kd","klassenduell-abc_1neu.html","Klassenduell ABC (Variante)"),L("lw","lernwerkstatt-bis-100_Zahlraum.html","Werkstatt Zahlen bis 100 (Zahlraum)"),
+   L("lw","BEISPIEL_lernwerkstatt-rechendreiecke-zahlenmauern.html","Rechendreiecke & Zahlenmauern (Beispiel)"),L("tt","giraffensprache-stick.html","Giraffensprache (Stick-Fassung)"),L("tt","jahrgang.html","Tic Tac Toe Jahrgang (zweiter Link)")]}]}
+];
+const main=document.getElementById("main");
+const esc=s=>s.replace(/&/g,"&amp;").replace(/</g,"&lt;");
+main.innerHTML=FAECHER.map(f=>`<section id="${f.id}"${f.old?' class="old"':""}><h2><span>${f.ic}</span>${esc(f.n)}</h2>${f.hint?`<p class="hint">${f.hint}</p>`:""}<div class="grid">`+
+  f.themen.map(t=>`<div class="card" data-s="${esc((f.n+" "+t.n+" "+t.l.map(x=>x.n).join(" ")).toLowerCase())}"><h3><span class="ic">${t.ic}</span>${esc(t.n)}</h3><div class="links">`+
+    t.l.map(x=>`<a class="${x.k}" href="${x.f}"><span class="t">${T[x.k][0]}</span>${esc(x.n)}</a>`).join("")+`</div></div>`).join("")+`</div></section>`).join("");
+const q=document.getElementById("q"),none=document.getElementById("none");
+q.addEventListener("input",()=>{
+  const v=q.value.trim().toLowerCase();let any=false;
+  main.querySelectorAll("section").forEach(sec=>{let vis=0;
+    sec.querySelectorAll(".card").forEach(c=>{const ok=!v||c.dataset.s.includes(v);c.style.display=ok?"":"none";if(ok)vis++;});
+    sec.style.display=vis?"":"none";if(vis)any=true;});
+  none.style.display=any?"none":"block";
+});
+</script>
+</body>
+</html>
