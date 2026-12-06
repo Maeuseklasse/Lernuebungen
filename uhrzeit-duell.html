@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Lernwerkstatt Uhrzeit &amp; Uhrzeit-Duell</title>
+<style>
+:root{--bg:#f6f3ec;--card:#fff;--ink:#222;--grey:#777;--line:#ddd;--ok:#3a9a4a;--bad:#d9534f;--acc:#2f5fb3;
+--gelb:#f4c430;--orange:#f39237;--rot:#e2483d;--blau:#3b6fd1;--gruen:#3fa65a;--rad:16px}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);font-family:"Andika","FreeSans","Arial",sans-serif;-webkit-tap-highlight-color:transparent}
+body{display:flex;flex-direction:column;min-height:100dvh}
+header{display:flex;align-items:center;gap:.5rem;padding:.6rem .9rem;background:#fff;border-bottom:2px solid var(--line);flex-wrap:wrap}
+header h1{font-size:clamp(1.05rem,3.2vw,1.6rem);margin:0;flex:1;min-width:10rem}
+.hbtn{border:2px solid var(--line);background:#fff;border-radius:12px;padding:.4rem .7rem;font-size:clamp(.9rem,2.4vw,1.1rem);cursor:pointer}
+.hbtn:active{transform:scale(.97)}
+main{flex:1;display:flex;flex-direction:column;align-items:center;padding:clamp(.5rem,2vw,1.5rem);gap:1rem;width:100%}
+footer{text-align:right;color:var(--grey);font-size:.8rem;padding:.3rem .8rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:clamp(.6rem,2vw,1.1rem);width:100%;max-width:70rem}
+.tile{background:var(--card);border:2px solid var(--line);border-radius:var(--rad);padding:1rem;cursor:pointer;display:flex;flex-direction:column;gap:.5rem;align-items:flex-start;font-size:clamp(1rem,2.6vw,1.25rem)}
+.tile:hover{border-color:var(--acc)}
+.tile .big{font-size:2.2rem;line-height:1}
+.tile b{font-size:1.15em}
+.stars{color:#e0a800;font-size:1.1rem;letter-spacing:.1rem}
+.levels{display:flex;gap:.4rem;flex-wrap:wrap}
+.lvl{border:2px solid var(--line);border-radius:10px;padding:.3rem .6rem;background:#fafafa;font-size:.95rem;cursor:pointer}
+.lvl:hover{border-color:var(--acc)}
+.panel{background:var(--card);border:2px solid var(--line);border-radius:var(--rad);padding:clamp(.8rem,2.5vw,1.6rem);width:100%;max-width:60rem;display:flex;flex-direction:column;align-items:center;gap:1rem}
+.q{font-size:clamp(1.25rem,4.2vw,2.1rem);text-align:center;font-weight:bold}
+.sub{font-size:clamp(1rem,3vw,1.4rem);text-align:center;color:#444}
+.answers{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,11rem),1fr));gap:.7rem;width:100%}
+.ans{font-size:clamp(1.15rem,3.8vw,1.8rem);padding:.8rem .6rem;border-radius:14px;border:3px solid var(--line);background:#fff;cursor:pointer;font-family:inherit}
+.ans:hover{border-color:var(--acc)}
+.ans.ok{background:#e3f4e6;border-color:var(--ok)}
+.ans.bad{background:#fbe5e4;border-color:var(--bad)}
+.clockwrap{width:min(62vw,40vh,20rem);aspect-ratio:1}
+.clocks{display:flex;gap:.8rem;flex-wrap:wrap;justify-content:center;width:100%}
+.clockbtn{border:3px solid var(--line);border-radius:16px;background:#fff;padding:.4rem;cursor:pointer;width:min(28vw,26vh,12rem)}
+.clockbtn.ok{border-color:var(--ok);background:#e3f4e6}.clockbtn.bad{border-color:var(--bad);background:#fbe5e4}
+.digital{font-family:"Courier New",monospace;font-weight:bold;font-size:clamp(2rem,9vw,4rem);background:#222;color:#fff;border-radius:14px;padding:.2rem 1rem;letter-spacing:.15rem}
+.progress{display:flex;gap:.3rem;flex-wrap:wrap;justify-content:center}
+.dot{width:1rem;height:1rem;border-radius:50%;background:#e6e6e6;border:1px solid #ccc}
+.dot.ok{background:var(--ok)}.dot.bad{background:var(--bad)}.dot.now{outline:3px solid var(--acc)}
+.row{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center;align-items:center}
+.setbtn{font-size:clamp(1rem,3.2vw,1.4rem);padding:.6rem .9rem;border-radius:12px;border:2px solid var(--line);background:#fff;cursor:pointer}
+.go{background:var(--acc);color:#fff;border-color:var(--acc)}
+.fb{font-size:clamp(1.1rem,3.5vw,1.6rem);min-height:2rem;text-align:center}
+.fb.ok{color:var(--ok)}.fb.bad{color:var(--bad)}
+.help{background:#fffbe6;border:2px solid #f0d36b;border-radius:14px;padding:1rem;max-width:50rem;font-size:clamp(1rem,2.8vw,1.25rem);line-height:1.45}
+.teams{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center}
+.team{border-radius:14px;padding:.6rem 1rem;font-weight:bold;font-size:clamp(1rem,3vw,1.4rem);border:3px solid transparent;cursor:pointer;color:#222;min-width:7rem;text-align:center}
+.team.on{border-color:#222;box-shadow:0 0 0 3px #fff inset}
+.team.off{opacity:.35}
+.score{display:flex;flex-wrap:wrap;gap:.6rem;justify-content:center;width:100%}
+.sc{border-radius:12px;padding:.5rem .9rem;font-size:clamp(1rem,3vw,1.4rem);font-weight:bold;min-width:6.5rem;text-align:center;border:3px solid transparent}
+.sc.turn{border-color:#222;transform:scale(1.06)}
+.mice{font-size:1.2rem}
+@media (max-width:480px){header .hbtn span{display:none}}
+@media (max-height:520px){
+  header{padding:.25rem .6rem} header h1{font-size:1rem} main{padding:.4rem;gap:.4rem}
+  .panel{padding:.5rem;gap:.45rem} .q{font-size:1.15rem} .sub{font-size:.95rem}
+  .clockwrap{width:min(34vw,46vh)} .clockbtn{width:min(22vw,34vh)}
+  .ans{padding:.35rem;font-size:1.05rem} .setbtn{padding:.35rem .6rem;font-size:.95rem}
+  .digital{font-size:2rem} .progress .dot{width:.7rem;height:.7rem}
+}
+</style>
+</head>
+<body>
+<header>
+  <h1 id="title">⏰ Uhrzeit-Werkstatt</h1>
+  <button class="hbtn" id="homeBtn" onclick="home()">🏠 <span>Start</span></button>
+  <button class="hbtn" id="helpBtn" onclick="toggleHelp()">❓ <span>Hilfe</span></button>
+  <button class="hbtn" onclick="fullscreen()">⛶ <span>Vollbild</span></button>
+</header>
+<main id="main"></main>
+<footer>by J.Otto</footer>
+<script>
+"use strict";
+/* ===================== Hilfsfunktionen ===================== */
+const $ = s => document.querySelector(s);
+const R = (a, b) => a + Math.floor(Math.random() * (b - a + 1));
+const pick = a => a[Math.floor(Math.random() * a.length)];
+const shuffle = a => { a = a.slice(); for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const pad = n => String(n).padStart(2, "0");
+const h12 = h => { h = h % 12; return h === 0 ? 12 : h; };
+const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+const MONATE = ["Januar", "Februar", "März", "April", "Mai", "Juni", "Juli", "August", "September", "Oktober", "November", "Dezember"];
+function store(k, v) { try { if (v === undefined) return JSON.parse(localStorage.getItem(k) || "null"); localStorage.setItem(k, JSON.stringify(v)); } catch (e) { return null; } }
+
+/* Uhrzeit in Worten (wie im Unterricht) */
+function sagen(h, m) {
+  const a = h12(h), b = h12(h + 1);
+  if (m === 0) return a + " Uhr";
+  if (m === 15) return "Viertel nach " + a;
+  if (m === 30) return "halb " + b;
+  if (m === 45) return "Viertel vor " + b;
+  if (m === 25) return "5 vor halb " + b;
+  if (m === 35) return "5 nach halb " + b;
+  if (m < 30) return m + " nach " + a;
+  return (60 - m) + " vor " + b;
+}
+function minutesFor(level) {
+  if (level === 1) return pick([0, 30]);
+  if (level === 2) return pick([0, 15, 30, 45]);
+  return pick([5, 10, 20, 25, 35, 40, 50, 55, 15, 45]);
+}
+function clockMode(level) { return level === 1 ? "inner" : level === 2 ? "all" : pick(["all", "quarter"]); }
+
+/* SVG-Uhr */
+function clockSVG(h, m, mode, hideHands) {
+  let s = '<svg viewBox="0 0 200 200" width="100%" height="100%" role="img" aria-label="Uhr">';
+  s += '<circle cx="100" cy="100" r="94" fill="#fff" stroke="#222" stroke-width="5"/>';
+  for (let i = 0; i < 60; i++) {
+    const a = (i * 6 - 90) * Math.PI / 180, q = i % 15 === 0, big = i % 5 === 0;
+    const r1 = q ? 76 : big ? 80 : 86;
+    s += `<line x1="${100 + Math.cos(a) * r1}" y1="${100 + Math.sin(a) * r1}" x2="${100 + Math.cos(a) * 91}" y2="${100 + Math.sin(a) * 91}" stroke="#222" stroke-width="${q ? 4 : big ? 2.6 : 1}"/>`;
+  }
+  if (mode !== "strokes") {
+    const nums = mode === "quarter" ? [12, 3, 6, 9] : [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12];
+    for (const n of nums) {
+      const a = (n * 30 - 90) * Math.PI / 180;
+      s += `<text x="${100 + Math.cos(a) * 62}" y="${100 + Math.sin(a) * 62 + 7}" font-size="21" font-weight="bold" text-anchor="middle" font-family="Arial,sans-serif">${n}</text>`;
+      if (mode === "inner") s += `<text x="${100 + Math.cos(a) * 41}" y="${100 + Math.sin(a) * 41 + 4}" font-size="11" fill="#666" text-anchor="middle" font-family="Arial,sans-serif">${n === 12 ? 24 : n + 12}</text>`;
+    }
+  }
+  if (!hideHands) {
+    const ah = ((h % 12) + m / 60) * 30 - 90, am = m * 6 - 90;
+    const hx = 100 + Math.cos(ah * Math.PI / 180) * 46, hy = 100 + Math.sin(ah * Math.PI / 180) * 46;
+    const mx = 100 + Math.cos(am * Math.PI / 180) * 76, my = 100 + Math.sin(am * Math.PI / 180) * 76;
+    s += `<line x1="100" y1="100" x2="${hx}" y2="${hy}" stroke="#222" stroke-width="10" stroke-linecap="round"/>`;
+    s += `<line x1="100" y1="100" x2="${mx}" y2="${my}" stroke="#2f5fb3" stroke-width="6" stroke-linecap="round"/>`;
+  }
+  s += '<circle cx="100" cy="100" r="6" fill="#222"/></svg>';
+  return s;
+}
+
+/* ===================== Aufgaben-Generatoren ===================== */
+/* Jede Aufgabe: {q, sub, view:{type,...}, options:[...], answer, help}  type: clock | digital | text | clocks | set */
+function distinctOptions(correct, gen, n = 3) {
+  const set = new Set([correct]); let guard = 0;
+  while (set.size < n && guard++ < 200) set.add(gen());
+  return shuffle([...set]);
+}
+const GEN = {
+  lesen(level) {
+    const h = R(1, 12), m = minutesFor(level), mode = clockMode(level);
+    const ans = sagen(h, m);
+    const opts = distinctOptions(ans, () => {
+      const t = pick([[h + 1, m], [h - 1 + 12, m], [h, (m + pick([15, 30, 45])) % 60], [h, (60 - m) % 60]]);
+      return sagen(t[0], t[1]);
+    });
+    return { q: "Wie spät ist es?", view: { type: "clock", h, m, mode }, options: opts, answer: ans };
+  },
+  digital(level) {
+    let h = R(0, 23); const m = minutesFor(level);
+    if (level === 1) h = R(1, 23);
+    const mode = level === 1 ? "inner" : level === 2 ? "all" : pick(["all", "quarter"]);
+    const ans = { h, m };
+    const cands = [{ h: h + 1, m }, { h: h - 1, m }, { h, m: (m + 30) % 60 }, { h: h + 6, m }, { h, m: (60 - m) % 60 }];
+    const set = [ans]; const key = t => (((t.h % 12) + 12) % 12) * 60 + t.m;
+    for (const c of shuffle(cands)) { if (set.length >= 3) break; if (!set.some(x => key(x) === key(c))) set.push(c); }
+    return { q: "Welche Uhr zeigt diese Zeit?", view: { type: "digital", text: pad(h) + ":" + pad(m) },
+      clockOptions: shuffle(set).map(t => ({ h: t.h, m: t.m, mode, ok: key(t) === key(ans) })), answer: "clock" };
+  },
+  tageszeit(level) {
+    const h = R(1, 11) + (Math.random() < 0.6 ? 12 : 0), m = minutesFor(level);
+    const teil = h < 12 ? (h < 10 ? "morgens" : "vormittags") : h < 18 ? "nachmittags" : "abends";
+    const words = sagen(h, m) + " " + teil;
+    const ans = pad(h) + ":" + pad(m);
+    const other = pad((h + 12) % 24) + ":" + pad(m);
+    const opts = distinctOptions(ans, () => pick([other, pad((h + 1) % 24) + ":" + pad(m), pad(h) + ":" + pad((m + 30) % 60), pad((h + 11) % 24) + ":" + pad(m)]));
+    return { q: "Es ist " + words + ".", sub: "Wie schreibt man das digital?", view: { type: "none" }, options: opts, answer: ans };
+  },
+  stellen(level) {
+    const h = R(1, 12), m = minutesFor(level);
+    let q;
+    if (level === 1 || Math.random() < 0.5) q = sagen(h, m);
+    else { const hh = (Math.random() < 0.5 && h !== 12) ? h + 12 : h; q = pad(hh) + ":" + pad(m) + " Uhr"; }
+    return { q: "Stelle die Uhr: " + q, view: { type: "set", h, m, mode: clockMode(level) }, answer: "set" };
+  },
+  spanne(level) {
+    let h1, m1, d;
+    if (level === 1) { h1 = R(7, 14); m1 = 0; d = R(1, 4) * 60; }
+    else if (level === 2) { h1 = R(7, 15); m1 = pick([0, 15, 30]); d = pick([15, 30]); if (m1 + d > 45) m1 = 0; }
+    else { h1 = R(7, 16); m1 = pick([30, 35, 40, 45, 50, 55]); d = pick([10, 15, 20, 25, 30, 35, 40]); }
+    const t2 = h1 * 60 + m1 + d, h2 = Math.floor(t2 / 60), m2 = t2 % 60;
+    const fmtD = x => x >= 60 && x % 60 === 0 ? (x / 60) + (x === 60 ? " Stunde" : " Stunden") : x + " Minuten";
+    const ans = fmtD(d);
+    const opts = distinctOptions(ans, () => fmtD(level === 1 ? R(1, 5) * 60 : Math.max(5, d + pick([-15, -10, -5, 5, 10, 15, 30]))));
+    return { q: `Von ${h1}:${pad(m1)} Uhr bis ${h2}:${pad(m2)} Uhr`, sub: "Wie lange dauert das?", view: { type: "twoclocks", a: [h1, m1], b: [h2, m2], mode: level === 3 ? "quarter" : "all" }, options: opts, answer: ans };
+  },
+  kalender(level) {
+    if (level === 1) {
+      const i = R(0, 6), nach = Math.random() < 0.5;
+      const ans = TAGE[(i + (nach ? 1 : 6)) % 7];
+      return { q: `Welcher Tag kommt ${nach ? "nach" : "vor"} dem ${TAGE[i]}?`, view: { type: "none" }, options: distinctOptions(ans, () => pick(TAGE)), answer: ans };
+    }
+    if (level === 2) {
+      if (Math.random() < 0.5) {
+        const i = R(0, 11), nach = Math.random() < 0.5; const ans = MONATE[(i + (nach ? 1 : 11)) % 12];
+        return { q: `Welcher Monat kommt ${nach ? "nach dem" : "vor dem"} ${MONATE[i]}?`, view: { type: "none" }, options: distinctOptions(ans, () => pick(MONATE)), answer: ans };
+      }
+      const i = R(0, 6), w = pick([["übermorgen", 2], ["vorgestern", 5]]); const ans = TAGE[(i + w[1]) % 7];
+      return { q: `Heute ist ${TAGE[i]}. Welcher Tag ist ${w[0]}?`, view: { type: "none" }, options: distinctOptions(ans, () => pick(TAGE)), answer: ans };
+    }
+    if (Math.random() < 0.5) {
+      const i = R(0, 6), n = R(3, 10); const ans = TAGE[(i + n) % 7];
+      return { q: `Heute ist ${TAGE[i]}. Welcher Tag ist in ${n} Tagen?`, view: { type: "none" }, options: distinctOptions(ans, () => pick(TAGE)), answer: ans };
+    }
+    const i = R(0, 11); const ans = (i + 1) + ".";
+    return { q: `Der ${MONATE[i]} ist der wievielte Monat?`, view: { type: "none" }, options: distinctOptions(ans, () => R(1, 12) + "."), answer: ans };
+  },
+  einheiten(level) {
+    const L1 = [["1 Tag hat", "24 Stunden", ["12 Stunden", "60 Stunden", "7 Stunden"]], ["1 Woche hat", "7 Tage", ["5 Tage", "10 Tage", "12 Tage"]],
+                ["1 Jahr hat", "12 Monate", ["7 Monate", "10 Monate", "24 Monate"]], ["1 Jahr hat", "4 Jahreszeiten", ["3 Jahreszeiten", "12 Jahreszeiten", "2 Jahreszeiten"]]];
+    const L2 = [["1 Stunde hat", "60 Minuten", ["100 Minuten", "30 Minuten", "24 Minuten"]], ["Eine halbe Stunde hat", "30 Minuten", ["50 Minuten", "15 Minuten", "20 Minuten"]],
+                ["Eine Viertelstunde hat", "15 Minuten", ["25 Minuten", "4 Minuten", "30 Minuten"]], ["1 Minute hat", "60 Sekunden", ["100 Sekunden", "10 Sekunden", "30 Sekunden"]],
+                ["Was dauert länger?", "1 Minute", ["50 Sekunden"]], ["Was dauert länger?", "1 Stunde", ["50 Minuten"]]];
+    const L3 = [["2 Wochen sind", "14 Tage", ["12 Tage", "20 Tage", "9 Tage"]], ["1 Stunde und 15 Minuten sind", "75 Minuten", ["115 Minuten", "65 Minuten", "90 Minuten"]],
+                ["90 Sekunden sind", "1 Minute und 30 Sekunden", ["9 Minuten", "1 Minute und 50 Sekunden"]], ["3 Wochen sind", "21 Tage", ["18 Tage", "24 Tage", "30 Tage"]],
+                ["2 Stunden sind", "120 Minuten", ["200 Minuten", "100 Minuten", "60 Minuten"]], ["Was dauert länger?", "40 Sekunden", ["eine halbe Minute"]]];
+    const t = pick(level === 1 ? L1 : level === 2 ? L2 : L3);
+    return { q: t[0] + (t[0].endsWith("?") ? "" : " …"), view: { type: "none" }, options: shuffle([t[1], ...t[2].slice(0, 2)]), answer: t[1] };
+  }
+};
+const STATIONEN = [
+  { id: "lesen", icon: "🕒", name: "Uhr lesen", help: "Schau zuerst auf den <b>kleinen Zeiger</b>: Er zeigt die Stunde. Dann schau auf den <b>großen Zeiger</b>: Er zeigt die Minuten. Steht er oben auf der 12, ist es eine volle Stunde. Steht er unten auf der 6, ist es <b>halb</b> – dann sagt man schon die nächste Stunde: 6:30 Uhr = halb 7." },
+  { id: "digital", icon: "🔢", name: "Digital und analog", help: "Die Zahl <b>vor</b> dem Doppelpunkt sind die Stunden, die Zahl <b>danach</b> die Minuten. 15:30 heißt: 15 Uhr und 30 Minuten. Am Nachmittag rechnest du: 15 − 12 = 3. Auf der Uhr ist es also halb 4." },
+  { id: "tageszeit", icon: "🌙", name: "Morgens oder abends?", help: "Ein Tag hat 24 Stunden. Nach 12 Uhr mittags zählt man weiter: 13, 14, 15 … Nachmittags 3 Uhr ist also 15 Uhr. Rechne: 3 + 12 = 15." },
+  { id: "stellen", icon: "✋", name: "Uhr stellen", help: "Drücke auf die Knöpfe. <b>Minuten +5</b> dreht den großen Zeiger weiter. <b>Stunde +1</b> dreht den kleinen Zeiger. Wenn deine Uhr fertig ist, drücke auf <b>Fertig</b>." },
+  { id: "spanne", icon: "⏳", name: "Wie lange dauert es?", help: "Zähle vom Anfang bis zum Ende. Tipp: Gehe zuerst bis zur vollen Stunde und zähle dann weiter. Eine Stunde hat 60 Minuten." },
+  { id: "kalender", icon: "📅", name: "Tage und Monate", help: "Sage die Wochentage oder Monate der Reihe nach auf. Nach dem Sonntag kommt wieder der Montag. Nach dem Dezember kommt wieder der Januar." },
+  { id: "einheiten", icon: "📏", name: "Zeit-Wörter und Einheiten", help: "1 Minute = 60 Sekunden. 1 Stunde = 60 Minuten. 1 Tag = 24 Stunden. 1 Woche = 7 Tage. 1 Jahr = 12 Monate." }
+];
+const LEVELNAME = { 1: "🐭 leicht", 2: "🐭🐭 mittel", 3: "🐭🐭🐭 schwer" };
+const PER_RUN = 10;
+
+/* ===================== Ansichten ===================== */
+let state = {}; let helpOpen = false; let currentHelp = "";
+function setTitle(t) { $("#title").textContent = t; }
+function toggleHelp() {
+  helpOpen = !helpOpen; const h = $("#helpBox"); if (h) h.style.display = helpOpen ? "block" : "none";
+}
+function fullscreen() {
+  const d = document.documentElement;
+  try { if (!document.fullscreenElement) (d.requestFullscreen || d.webkitRequestFullscreen).call(d); else (document.exitFullscreen || document.webkitExitFullscreen).call(document); } catch (e) {}
+}
+function home() {
+  state = {}; helpOpen = false; setTitle("⏰ Uhrzeit-Werkstatt");
+  const st = store("uhr_stars") || {};
+  $("#main").innerHTML = `
+  <div class="panel" style="max-width:70rem">
+    <div class="q">Was möchtest du machen?</div>
+    <div class="grid">
+      <div class="tile" onclick="werkstatt()"><span class="big">🧭</span><b>Lernwerkstatt</b>Übe an 7 Stationen – leicht, mittel oder schwer. Sammle Sterne!</div>
+      <div class="tile" onclick="duellSetup()"><span class="big">🏆</span><b>Uhrzeit-Duell</b>Für die Tafel: Tischgruppen spielen gegeneinander.</div>
+    </div>
+    <div class="sub">Gesammelte Sterne: <span class="stars">${"★".repeat(Object.values(st).reduce((a, b) => a + b, 0)) || "–"}</span></div>
+  </div>`;
+}
+function werkstatt() {
+  setTitle("🧭 Lernwerkstatt Uhrzeit");
+  const st = store("uhr_stars") || {};
+  let html = '<div class="grid">';
+  for (const s of STATIONEN) {
+    html += `<div class="tile" style="cursor:default"><span class="big">${s.icon}</span><b>${s.name}</b><div class="levels">`;
+    for (const l of [1, 2, 3]) html += `<button class="lvl" onclick="startRun('${s.id}',${l})">${LEVELNAME[l]} <span class="stars">${st[s.id + l] ? "★" : "☆"}</span></button>`;
+    html += "</div></div>";
+  }
+  $("#main").innerHTML = html + "</div>";
+}
+function startRun(id, level) {
+  const s = STATIONEN.find(x => x.id === id);
+  state = { mode: "run", id, level, n: 0, right: 0, res: [] };
+  currentHelp = s.help; setTitle(s.icon + " " + s.name + " – " + LEVELNAME[level]);
+  nextTask();
+}
+function nextTask() {
+  if (state.n >= PER_RUN) return endRun();
+  state.task = GEN[state.id](state.level); state.locked = false;
+  renderTask(state.task, $("#main"), onAnswer, progressHTML());
+}
+function progressHTML() {
+  let p = '<div class="progress">';
+  for (let i = 0; i < PER_RUN; i++) p += `<span class="dot ${state.res[i] === true ? "ok" : state.res[i] === false ? "bad" : i === state.n ? "now" : ""}"></span>`;
+  return p + "</div>";
+}
+function renderTask(t, root, cb, top) {
+  let v = "";
+  if (t.view.type === "clock") v = `<div class="clockwrap">${clockSVG(t.view.h, t.view.m, t.view.mode)}</div>`;
+  if (t.view.type === "digital") v = `<div class="digital">${t.view.text}</div>`;
+  if (t.view.type === "twoclocks") v = `<div class="clocks"><div class="clockbtn" style="cursor:default">${clockSVG(t.view.a[0], t.view.a[1], t.view.mode)}<div class="sub">Anfang</div></div><div class="clockbtn" style="cursor:default">${clockSVG(t.view.b[0], t.view.b[1], t.view.mode)}<div class="sub">Ende</div></div></div>`;
+  let a = "";
+  if (t.options) a = '<div class="answers">' + t.options.map((o, i) => `<button class="ans" data-i="${i}">${o}</button>`).join("") + "</div>";
+  if (t.clockOptions) a = '<div class="clocks">' + t.clockOptions.map((o, i) => `<button class="clockbtn" data-i="${i}">${clockSVG(o.h, o.m, o.mode)}</button>`).join("") + "</div>";
+  if (t.view.type === "set") {
+    state.setH = 12; state.setM = 0;
+    v = `<div class="clockwrap" id="setclock">${clockSVG(12, 0, t.view.mode)}</div>`;
+    a = `<div class="row"><button class="setbtn" data-d="-60">Stunde −1</button><button class="setbtn" data-d="60">Stunde +1</button>
+         <button class="setbtn" data-d="-5">Minuten −5</button><button class="setbtn" data-d="5">Minuten +5</button></div>
+         <div class="row"><button class="setbtn go" id="setok">Fertig</button></div>`;
+  }
+  root.innerHTML = `<div class="panel">${top || ""}<div class="q">${t.q}</div>${t.sub ? `<div class="sub">${t.sub}</div>` : ""}${v}${a}<div class="fb" id="fb"></div>
+    <div class="help" id="helpBox" style="display:${helpOpen ? "block" : "none"}">💡 ${currentHelp}</div></div>`;
+  root.querySelectorAll(".ans").forEach(b => b.onclick = () => cb(t.options[+b.dataset.i] === t.answer, b, () => root.querySelectorAll(".ans").forEach(x => { if (x.textContent === t.answer) x.classList.add("ok"); })));
+  root.querySelectorAll(".clockbtn[data-i]").forEach(b => b.onclick = () => cb(t.clockOptions[+b.dataset.i].ok, b, () => root.querySelectorAll(".clockbtn[data-i]").forEach((x, i) => { if (t.clockOptions[i].ok) x.classList.add("ok"); })));
+  root.querySelectorAll(".setbtn[data-d]").forEach(b => b.onclick = () => {
+    let tot = (state.setH % 12) * 60 + state.setM + (+b.dataset.d); tot = ((tot % 720) + 720) % 720;
+    state.setH = Math.floor(tot / 60) || 12; state.setM = tot % 60;
+    $("#setclock").innerHTML = clockSVG(state.setH, state.setM, t.view.mode);
+  });
+  const ok = root.querySelector("#setok");
+  if (ok) ok.onclick = () => cb((state.setH % 12) === (t.view.h % 12) && state.setM === t.view.m, ok, () => {
+    $("#setclock").innerHTML = clockSVG(t.view.h, t.view.m, t.view.mode); });
+}
+function onAnswer(correct, el, showRight) {
+  if (state.locked) return; state.locked = true;
+  el.classList.add(correct ? "ok" : "bad");
+  state.res[state.n] = correct; if (correct) state.right++;
+  const fb = $("#fb");
+  if (correct) { fb.className = "fb ok"; fb.textContent = pick(["Super! ✔", "Richtig! ✔", "Klasse! ✔", "Genau! ✔"]); }
+  else { fb.className = "fb bad"; fb.textContent = "Schau noch einmal – so ist es richtig:"; showRight(); }
+  state.n++;
+  setTimeout(nextTask, correct ? 1100 : 2600);
+}
+function endRun() {
+  const ok = state.right >= 8;
+  if (ok) { const st = store("uhr_stars") || {}; st[state.id + state.level] = 1; store("uhr_stars", st); }
+  $("#main").innerHTML = `<div class="panel"><div class="q">${ok ? "⭐ Geschafft! ⭐" : "Gut geübt!"}</div>
+    <div class="sub">Du hast <b>${state.right}</b> von ${PER_RUN} Aufgaben richtig.</div>
+    <div class="sub">${ok ? "Du bekommst einen Stern für diese Station." : "Ab 8 richtigen Aufgaben bekommst du einen Stern. Versuch es noch einmal!"}</div>
+    <div class="row"><button class="setbtn go" onclick="startRun('${state.id}',${state.level})">Noch einmal</button><button class="setbtn" onclick="werkstatt()">Zu den Stationen</button></div></div>`;
+}
+
+/* ===================== Uhrzeit-Duell ===================== */
+const TEAMS = { gruppen: [["Gelb", "var(--gelb)"], ["Orange", "var(--orange)"], ["Rot", "var(--rot)"], ["Blau", "var(--blau)"], ["Grün", "var(--gruen)"]],
+                mj: [["Mädchen", "#f2a7c3"], ["Jungen", "#8fc3f2"]] };
+let duell = { set: "gruppen", active: [true, true, true, true, true], level: 1, rounds: 5 };
+function duellSetup() {
+  setTitle("🏆 Uhrzeit-Duell"); currentHelp = "Jede Gruppe bekommt in einer Runde die gleiche Art von Aufgabe. Die Lehrkraft oder die Gruppe tippt die Antwort an. Für jede richtige Antwort gibt es einen Punkt.";
+  const T = TEAMS[duell.set];
+  if (duell.active.length !== T.length) duell.active = T.map(() => true);
+  $("#main").innerHTML = `<div class="panel">
+    <div class="q">Wer spielt mit?</div>
+    <div class="row"><button class="lvl" onclick="duell.set='gruppen';duell.active=[];duellSetup()">Tischgruppen</button><button class="lvl" onclick="duell.set='mj';duell.active=[];duellSetup()">Mädchen gegen Jungen</button></div>
+    <div class="teams">${T.map((t, i) => `<div class="team ${duell.active[i] ? "on" : "off"}" style="background:${t[1]}" onclick="duell.active[${i}]=!duell.active[${i}];duellSetup()">${t[0]}</div>`).join("")}</div>
+    <div class="sub">Stufe:</div>
+    <div class="row">${[1, 2, 3].map(l => `<button class="lvl" style="${duell.level === l ? "border-color:#2f5fb3;background:#e8efff" : ""}" onclick="duell.level=${l};duellSetup()">${LEVELNAME[l]}</button>`).join("")}</div>
+    <div class="sub">Runden:</div>
+    <div class="row">${[3, 5, 7].map(r => `<button class="lvl" style="${duell.rounds === r ? "border-color:#2f5fb3;background:#e8efff" : ""}" onclick="duell.rounds=${r};duellSetup()">${r} Runden</button>`).join("")}</div>
+    <div class="row"><button class="setbtn go" onclick="duellStart()">Los geht's!</button></div>
+    <div class="help" id="helpBox" style="display:${helpOpen ? "block" : "none"}">💡 ${currentHelp}</div></div>`;
+}
+function duellStart() {
+  const T = TEAMS[duell.set].filter((t, i) => duell.active[i]);
+  if (T.length < 2) { alertBox("Bitte mindestens 2 Gruppen auswählen."); return; }
+  const formats = shuffle(["lesen", "digital", "tageszeit", "stellen", "spanne", "kalender", "einheiten"]);
+  state = { mode: "duell", teams: T.map(t => ({ name: t[0], col: t[1], pts: 0 })), round: 0, turn: 0, formats };
+  duellTask();
+}
+function alertBox(msg) { const fb = document.createElement("div"); fb.className = "fb bad"; fb.textContent = msg; $("#main .panel").appendChild(fb); }
+function scoreHTML() {
+  return '<div class="score">' + state.teams.map((t, i) => `<div class="sc ${i === state.turn ? "turn" : ""}" style="background:${t.col}">${t.name}: ${t.pts}</div>`).join("") + "</div>";
+}
+function duellTask() {
+  if (state.round >= duell.rounds) return duellEnd();
+  const fmt = state.formats[state.round % state.formats.length];
+  const s = STATIONEN.find(x => x.id === fmt); currentHelp = s.help;
+  state.task = GEN[fmt](duell.level); state.locked = false;
+  setTitle(`🏆 Runde ${state.round + 1} von ${duell.rounds}: ${s.name}`);
+  const team = state.teams[state.turn];
+  renderTask(state.task, $("#main"), duellAnswer, scoreHTML() + `<div class="sub">Jetzt ist <b>${team.name}</b> dran!</div>`);
+}
+function duellAnswer(correct, el, showRight) {
+  if (state.locked) return; state.locked = true;
+  el.classList.add(correct ? "ok" : "bad");
+  const fb = $("#fb");
+  if (correct) { state.teams[state.turn].pts++; fb.className = "fb ok"; fb.textContent = "Richtig! +1 Punkt für " + state.teams[state.turn].name; }
+  else { fb.className = "fb bad"; fb.textContent = "Leider nicht – so ist es richtig:"; showRight(); }
+  state.turn++;
+  if (state.turn >= state.teams.length) { state.turn = 0; state.round++; }
+  setTimeout(duellTask, correct ? 1500 : 2800);
+}
+function duellEnd() {
+  const sorted = state.teams.slice().sort((a, b) => b.pts - a.pts);
+  const best = sorted[0].pts; const winners = sorted.filter(t => t.pts === best).map(t => t.name);
+  setTitle("🏆 Uhrzeit-Duell – Ergebnis");
+  $("#main").innerHTML = `<div class="panel"><div class="q">${winners.length > 1 ? "Unentschieden! 🎉" : "Gewonnen hat " + winners[0] + "! 🎉"}</div>
+    <div class="score">${sorted.map((t, i) => `<div class="sc" style="background:${t.col}">${i + 1}. ${t.name}: ${t.pts}</div>`).join("")}</div>
+    <div class="row"><button class="setbtn go" onclick="duellStart()">Noch ein Duell</button><button class="setbtn" onclick="duellSetup()">Einstellungen</button></div></div>`;
+}
+home();
+</script>
+</body>
+</html>

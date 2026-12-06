@@ -632,5 +632,127 @@ window.__selftest=function(rounds){rounds=rounds||20;const errs=[];let count=0;c
       if(i<5){S.i++;render();}}}catch(e){errs.push(s.t+'/'+lv+' '+e.message+' '+e.stack.split('\n')[1]);}
   }});});S.best={};saveBest();S.hidden=new Set();saveHidden();goHome();return {count:count,errs:errs.slice(0,40),nerr:errs.length};};
 </script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+const clock=(h,m)=>{const a=(m/60)*360,b=((h%12)+m/60)/12*360;const p=(ang,len)=>[30+len*Math.sin(ang*Math.PI/180),30-len*Math.cos(ang*Math.PI/180)];
+ const [mx,my]=p(a,22),[hx,hy]=p(b,14);let t="";for(let i=0;i<12;i++){const [x1,y1]=p(i*30,25),[x2,y2]=p(i*30,28);t+=`<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="#555" stroke-width="${i%3?1:2}"/>`;}
+ return `<svg class="uv-svg" width="58" height="58" viewBox="0 0 60 60"><circle cx="30" cy="30" r="28" fill="#fff" stroke="#1d4e89" stroke-width="2.5"/>${t}<line x1="30" y1="30" x2="${hx}" y2="${hy}" stroke="#cf2e2e" stroke-width="3.5" stroke-linecap="round"/><line x1="30" y1="30" x2="${mx}" y2="${my}" stroke="#1d4e89" stroke-width="2.5" stroke-linecap="round"/><circle cx="30" cy="30" r="2" fill="#333"/></svg>`;};
+const W=["eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun","zehn","elf","zwölf"];
+const name=(h,m)=>{const n=x=>W[((x-1)%12+12)%12];if(m===0)return n(h)+" Uhr";if(m===30)return "halb "+n(h+1);if(m===15)return "Viertel nach "+n(h);if(m===45)return "Viertel vor "+n(h+1);return "";};
+const dig=(h,m)=>`${h}:${String(m).padStart(2,"0")}`;
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+return {title:"Das weiß ich über Größen",topics:[
+{icon:"🕐",t:"Uhr lesen",r:"Der <b style='color:#cf2e2e'>kurze Zeiger</b> zeigt die <b>Stunden</b>. Der <b style='color:#1d4e89'>lange Zeiger</b> zeigt die <b>Minuten</b>.",
+ ex:()=>[0,30,15,45].sort(()=>Math.random()-.5).slice(0,3).map(m=>{const h=R(1,11);return `${clock(h,m)} <b>${name(h,m)}</b> · ${dig(h,m)} oder ${dig(h+12,m)}`;})},
+{icon:"🕧",t:"Halb, Viertel nach, Viertel vor",r:"Langer Zeiger auf der <b>12</b>: volle Stunde. Auf der <b>6</b>: <b>halb</b> – das zählt schon zur nächsten Stunde. Auf der <b>3</b>: <b>Viertel nach</b>. Auf der <b>9</b>: <b>Viertel vor</b>.",
+ ex:()=>{const h=R(2,10);return [`${clock(h,30)} ${dig(h,30)} = <b>halb ${W[h]}</b>`,`${clock(h,15)} ${dig(h,15)} = <b>Viertel nach ${W[h-1]}</b>`,`${clock(h,45)} ${dig(h,45)} = <b>Viertel vor ${W[h]}</b>`];}},
+{icon:"⏱️",t:"Zeiteinheiten",r:"Ich kenne diese <b>Zeiteinheiten</b> und weiß, wie sie zusammenhängen.",
+ ex:["1 Minute = 60 Sekunden","1 Stunde = 60 Minuten","1 Tag = 24 Stunden","1 Woche = 7 Tage","1 Jahr = 12 Monate","1 Jahr = 365 Tage, ein Schaltjahr hat 366 Tage"],n:4},
+{icon:"⌛",t:"Zeitspannen",r:"Eine <b>Zeitspanne</b> ist die Zeit von … bis … Ich zähle in Schritten: erst volle Stunden, dann Minuten.",
+ ex:()=>[1,2,3].map(()=>{const h=R(7,14),d=[30,60,90,120][R(0,3)];const e=h*60+d;return `von ${dig(h,0)} bis ${dig(Math.floor(e/60),e%60)} sind es <b>${d===30?"30 Minuten":d===60?"1 Stunde":d===90?"1 Stunde und 30 Minuten":"2 Stunden"}</b>`;})},
+{icon:"📅",t:"Wochentage und Monate",r:"Die Woche hat <b>7 Tage</b>, das Jahr hat <b>12 Monate</b>. Ich kenne die Reihenfolge.",
+ ex:["Montag, Dienstag, Mittwoch, Donnerstag, Freitag, Samstag, Sonntag","Januar, Februar, März, April, Mai, Juni","Juli, August, September, Oktober, November, Dezember","Vor Mittwoch ist Dienstag. Nach Mittwoch ist Donnerstag.","Nach Dezember beginnt ein neues Jahr mit Januar."],n:3},
+{icon:"🍂",t:"Jahreszeiten",r:"Ein Jahr hat <b>4 Jahreszeiten</b>. Zu jeder gehören ungefähr 3 Monate.",
+ ex:["🌷 Frühling: März, April, Mai","☀️ Sommer: Juni, Juli, August","🍂 Herbst: September, Oktober, November","❄️ Winter: Dezember, Januar, Februar"],n:4},
+{icon:"💶",t:"Münzen und Scheine",r:"<b>1 € = 100 ct</b>. Es gibt Münzen und Scheine.",
+ ex:["Münzen: 1 ct, 2 ct, 5 ct, 10 ct, 20 ct, 50 ct","Münzen: 1 €, 2 €","Scheine: 5 €, 10 €, 20 €, 50 €, 100 €, 200 €","2,50 € = 2 € und 50 ct","1,05 € = 1 € und 5 ct"]},
+{icon:"🪙",t:"Geld zählen und legen",r:"Ich zähle zuerst die <b>großen</b> Münzen und Scheine, dann die kleinen. Ich lege einen Betrag mit möglichst <b>wenigen</b> Münzen.",
+ ex:["20 € + 5 € + 2 € = 27 €","50 ct + 20 ct + 10 ct + 2 ct = 82 ct","35 ct = 20 ct + 10 ct + 5 ct","1,70 € = 1 € + 50 ct + 20 ct"]},
+{icon:"🛒",t:"Einkaufen und Rückgeld",r:"Beim <b>Rückgeld</b> rechne ich vom Preis bis zum bezahlten Betrag weiter (ergänzen).",
+ ex:()=>[1,2,3].map(()=>{const p=R(11,48),b=p<20?20:50;return `Preis ${p} €, ich zahle mit ${b} € → <b>${b-p} € zurück</b> (${p} + ${b-p} = ${b})`;})},
+{icon:"📏",t:"Messen",r:"Ich lege das Lineal genau an der <b>0</b> an. <b>1 m = 100 cm</b>.",
+ ex:["Mein Stift ist 14 cm lang.","Die Tür ist ungefähr 2 m hoch.","1 m = 100 cm · ½ m = 50 cm","Ein Finger ist ungefähr 1 cm breit.","Ein großer Schritt ist ungefähr 1 m lang."]},
+{icon:"🤔",t:"Schätzen",r:"Beim <b>Schätzen</b> vergleiche ich mit etwas, das ich kenne.",
+ ex:["Fingernagel: etwa 1 cm","Heft: etwa 30 cm","Tisch: etwa 1 m","Schulhof: etwa 50 m","Sportplatz: etwa 100 m"]},
+{icon:"🧮",t:"Rechnen mit Längen",r:"Ich rechne nur mit <b>gleichen Einheiten</b>: cm mit cm, m mit m. Ich schreibe die Einheit dazu.",
+ ex:()=>[1,2,3].map(()=>{const a=R(12,45),b=R(10,40);return Math.random()<.5?`${a} cm + ${b} cm = ${a+b} cm`:`1 m − ${b} cm = 100 cm − ${b} cm = ${100-b} cm`;})}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
 </body>
 </html>

@@ -657,5 +657,123 @@ window.__selftest=function(){const errs=[];let count=0;
       D.teams.forEach(t=>{if(t.p!==exp[t.n])errs.push('Punkte '+t.n+' '+t.p+'≠'+exp[t.n]);});}
   });return {count:count,errs:errs.slice(0,30),nerr:errs.length};};
 </script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+const S=(b)=>`<svg class="uv-svg" width="54" height="44" viewBox="0 0 54 44">${b}</svg>`;
+const F={Kreis:S('<circle cx="27" cy="22" r="18" fill="#8ec5ef" stroke="#1d4e89" stroke-width="2"/>'),
+Dreieck:S('<polygon points="27,3 50,41 4,41" fill="#ffe27a" stroke="#a07800" stroke-width="2"/>'),
+Quadrat:S('<rect x="9" y="4" width="36" height="36" fill="#a6dc8f" stroke="#2f8f3a" stroke-width="2"/>'),
+Rechteck:S('<rect x="2" y="9" width="50" height="26" fill="#f4b6c2" stroke="#b0405a" stroke-width="2"/>')};
+const K={Würfel:S('<rect x="8" y="14" width="26" height="26" fill="#efdcb5" stroke="#7d6136" stroke-width="2"/><polygon points="8,14 18,4 44,4 34,14" fill="#f7ead0" stroke="#7d6136" stroke-width="2"/><polygon points="34,14 44,4 44,30 34,40" fill="#d9c08f" stroke="#7d6136" stroke-width="2"/>'),
+Quader:S('<rect x="2" y="16" width="38" height="24" fill="#efdcb5" stroke="#7d6136" stroke-width="2"/><polygon points="2,16 12,6 50,6 40,16" fill="#f7ead0" stroke="#7d6136" stroke-width="2"/><polygon points="40,16 50,6 50,30 40,40" fill="#d9c08f" stroke="#7d6136" stroke-width="2"/>'),
+Kugel:S('<circle cx="27" cy="22" r="19" fill="#8ec5ef" stroke="#1d4e89" stroke-width="2"/><ellipse cx="20" cy="15" rx="6" ry="4" fill="#fff" opacity=".6"/>'),
+Zylinder:S('<rect x="12" y="8" width="30" height="28" fill="#a6dc8f" stroke="#2f8f3a" stroke-width="2"/><ellipse cx="27" cy="8" rx="15" ry="5" fill="#c9edb8" stroke="#2f8f3a" stroke-width="2"/><ellipse cx="27" cy="36" rx="15" ry="5" fill="#a6dc8f" stroke="#2f8f3a" stroke-width="2"/>'),
+Kegel:S('<polygon points="27,2 42,36 12,36" fill="#ffe27a" stroke="#a07800" stroke-width="2"/><ellipse cx="27" cy="36" rx="15" ry="5" fill="#ffe27a" stroke="#a07800" stroke-width="2"/>'),
+Pyramide:S('<polygon points="27,3 48,34 30,41" fill="#d9c08f" stroke="#7d6136" stroke-width="2"/><polygon points="27,3 6,34 30,41" fill="#efdcb5" stroke="#7d6136" stroke-width="2"/>')};
+return {title:"Das weiß ich über Geometrie",topics:[
+{icon:"🔺",t:"Ebene Figuren",r:"<b>Ebene Figuren</b> sind flach. Ich kenne <b>Kreis, Dreieck, Quadrat</b> und <b>Rechteck</b>.",
+ ex:()=>Object.entries(F).map(([n,s])=>`${s}<b>${n}</b>`)},
+{icon:"📐",t:"Ecken und Seiten",r:"Ich zähle die <b>Ecken</b> und die <b>Seiten</b>. Ein Kreis hat keine Ecken.",
+ ex:[F.Dreieck+"<b>Dreieck</b>: 3 Ecken, 3 Seiten",F.Quadrat+"<b>Quadrat</b>: 4 Ecken, 4 gleich lange Seiten",F.Rechteck+"<b>Rechteck</b>: 4 Ecken, 4 Seiten – gegenüber gleich lang",F.Kreis+"<b>Kreis</b>: keine Ecke, eine runde Linie"],n:4},
+{icon:"🧊",t:"Körper",r:"<b>Körper</b> kann man anfassen. Sie haben Flächen, Kanten und Ecken. Ich kenne <b>Würfel, Quader, Kugel, Zylinder, Kegel</b> und <b>Pyramide</b>.",
+ ex:()=>Object.entries(K).sort(()=>Math.random()-.5).slice(0,3).map(([n,s])=>`${s}<b>${n}</b>`+({Würfel:": 6 gleiche Quadrate als Flächen",Quader:": 6 Rechtecke als Flächen",Kugel:": rund, keine Ecke, keine Kante",Zylinder:": oben und unten ein Kreis, kann rollen",Kegel:": unten ein Kreis, oben eine Spitze",Pyramide:": oben eine Spitze, Dreiecke als Seiten"})[n])},
+{icon:"🏗️",t:"Würfelgebäude",r:"Ich zähle <b>alle</b> Würfel – auch die versteckten. Im <b>Bauplan</b> steht von oben, wie viele Würfel übereinander stehen.",
+ ex:["Bauplan <b>2 | 1</b>: links 2 Würfel übereinander, rechts 1 Würfel → zusammen 3 Würfel","Bauplan <b>3 | 2 | 1</b>: eine Treppe → 6 Würfel","Bauplan <b>1 | 1 | 1 | 1</b>: eine lange Reihe → 4 Würfel","Bauplan <b>2 | 2</b>: zwei Türme mit je 2 Würfeln → 4 Würfel"]},
+{icon:"🦋",t:"Symmetrie",r:"Eine Figur ist <b>symmetrisch</b>, wenn beide Hälften an der <b>Spiegelachse</b> genau gleich aussehen – nur gespiegelt.",
+ ex:["🦋 Schmetterling: symmetrisch","❤️ Herz: symmetrisch","🍁 Blatt: symmetrisch","Faltprobe: Ich falte an der Spiegelachse. Passen beide Hälften genau aufeinander? Dann ist die Figur symmetrisch."],n:4},
+{icon:"🔠",t:"Symmetrische Buchstaben",r:"Manche Buchstaben haben eine <b>senkrechte Spiegelachse</b>: Die linke Hälfte sieht aus wie die rechte.",
+ ex:()=>{const y="AHIMOTUVWXY".split(""),n="BCDEFGJKLNPQRSZ".split("");const sh=a=>a.sort(()=>Math.random()-.5);return [`mit Spiegelachse: <b style="font-size:1.4em">${sh(y).slice(0,5).join(" ")}</b>`,`ohne senkrechte Spiegelachse: <b style="font-size:1.4em">${sh(n).slice(0,5).join(" ")}</b>`];}},
+{icon:"🔁",t:"Muster",r:"Bei einem <b>Muster</b> wiederholt sich etwas immer wieder. Ich finde heraus, was sich wiederholt, und setze es fort.",
+ ex:["🔴🔵🔴🔵🔴 … → 🔵","🟡🟡🟢🟡🟡🟢 … → 🟡","⬛⬜⬜⬛⬜⬜ … → ⬛","🔺🔺🔵🔺🔺🔵 … → 🔺"],n:3},
+{icon:"🧭",t:"Lagebeziehungen",r:"Ich sage genau, wo etwas ist: <b>links, rechts, oben, unten, über, unter, neben, zwischen, vor, hinter</b>.",
+ ex:["Die Katze sitzt <b>unter</b> dem Tisch.","Der Ball liegt <b>neben</b> dem Stuhl.","Die Lampe hängt <b>über</b> dem Tisch.","Mia steht <b>zwischen</b> Tom und Lea.","Das Buch liegt <b>links</b> vom Heft.","Der Baum steht <b>hinter</b> dem Haus."]}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
 </body>
 </html>

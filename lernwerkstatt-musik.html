@@ -1,0 +1,1073 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lernwerkstatt Musik</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Andika:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{--z:#6a3d9a;--e:#2f8f3a;--el:#a6dc8f;--f:#8ec5ef;--bg:#faf6ee;--card:#fff;--line:#d9cfbd;--ink:#2b2b2b;--ok:#2e8b57;--warn:#d97a12;--hl:#ffe27a;--beige:#efdcb5;--beigel:#a8844f;--muted:#6b6250}
+*{box-sizing:border-box}
+html,body{margin:0;height:100%}
+body{font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;background:var(--bg);color:var(--ink);font-size:18px;-webkit-tap-highlight-color:transparent;user-select:none;-webkit-user-select:none}
+button{font-family:inherit;cursor:pointer;color:inherit}
+.cz{color:var(--z)}.ce{color:var(--e)}.ck{color:var(--ink)}
+body.nocol .cz,body.nocol .ce,body.nocol .wz,body.nocol .we{color:inherit}
+.wz{color:var(--z)}.we{color:var(--e)}.wk{color:var(--ink)}
+.hidden{display:none!important}
+/* Start */
+#home{max-width:1150px;margin:0 auto;padding:1.2rem 1.2rem 2rem}
+#home h1{font-size:2.3rem;margin:.2rem 0 .2rem;display:flex;align-items:center;gap:.6rem}
+#home .sub{color:var(--muted);margin:0 0 1rem;font-size:1.1rem}
+.settings{display:flex;flex-wrap:wrap;gap:.6rem 1.4rem;align-items:center;background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem 1rem;margin-bottom:1rem}
+.settings span{font-weight:bold}
+.seg{display:inline-flex;border:2px solid var(--line);border-radius:.8rem;overflow:hidden}
+.seg button{border:0;background:#fff;padding:.45rem .9rem;font-size:1.05rem}
+.seg button+button{border-left:2px solid var(--line)}
+.seg button.on{background:var(--z);color:#fff}
+.group{margin:1.1rem 0 .5rem;font-size:1.25rem;color:var(--muted);font-weight:bold;border-bottom:2px solid var(--line);padding-bottom:.2rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(205px,1fr));gap:.8rem}
+.st{background:var(--card);border:2px solid var(--line);border-radius:1rem;padding:.7rem .7rem .6rem;text-align:left;display:flex;flex-direction:column;gap:.35rem;min-height:170px;transition:transform .1s}
+.st:active{transform:scale(.97)}
+.st .ic{height:74px;display:flex;align-items:center;justify-content:center}
+.st .ic svg{max-height:74px;max-width:100%}
+.st b{font-size:1.15rem}
+.st .nr{display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:1.6rem;height:1.6rem;text-align:center;line-height:1.6rem;font-size:.95rem;margin-right:.3rem}
+.st small{color:var(--muted);font-size:.9rem}
+.st .stars{font-size:.95rem;color:#c8961a;min-height:1.1rem}
+.foot{margin-top:1.4rem;color:var(--muted);text-align:right;font-size:.95rem}
+/* Game */
+#game{height:100%;display:flex;flex-direction:column}
+header{display:flex;align-items:center;gap:.6rem;padding:.5rem .8rem;background:var(--card);border-bottom:2px solid var(--line);flex-wrap:wrap}
+header h2{margin:0;font-size:1.35rem;flex:1;min-width:150px}
+.plain{border:2px solid var(--line);background:#fff;border-radius:.7rem;padding:.4rem .8rem;font-size:1.05rem}
+.plain.on{background:var(--hl);border-color:#e0b800}
+#homeBtn{font-size:1.5rem;padding:.2rem .9rem}
+#dots{display:flex;gap:.4rem;justify-content:center;padding:.6rem 0 .1rem}
+#dots i{width:1.1rem;height:1.1rem;border-radius:50%;border:2px solid var(--line);background:#fff}
+#dots i.cur{border-color:var(--z)}
+#dots i.star{background:#f2c230;border-color:#d9a400}
+#dots i.ok{background:var(--el);border-color:var(--e)}
+#dots i.miss{background:#f5c58f;border-color:var(--warn)}
+main{flex:1;overflow:auto;display:flex;flex-direction:column;align-items:center;padding:.4rem 1rem 1rem;gap:.8rem}
+#prompt{font-size:1.75rem;font-weight:bold;text-align:center;display:flex;align-items:center;gap:.6rem;justify-content:center;flex-wrap:wrap}
+#prompt .big{font-size:2.3rem}
+.spk{border:2px solid var(--line);background:#fff;border-radius:50%;width:2.6rem;height:2.6rem;font-size:1.3rem;padding:0;flex:none}
+.legend{font-size:1.1rem;color:var(--muted);display:flex;gap:1.2rem;flex-wrap:wrap;justify-content:center}
+.legend b{font-size:1.5rem;color:var(--ink)}
+#pic{display:flex;justify-content:center;align-items:center;max-width:100%}
+.pic{display:block;max-width:100%}
+svg.dienes{height:230px}
+svg.field{height:300px}
+svg.strahl{width:min(980px,94vw)}
+svg.kette{width:min(900px,94vw)}
+svg.money{max-height:260px;width:auto;max-width:min(700px,92vw)}
+#answer{display:flex;flex-direction:column;align-items:center;gap:.8rem;width:100%}
+.opts{display:flex;gap:1rem;flex-wrap:wrap;justify-content:center}
+.opt{min-width:7rem;padding:.6rem 1.2rem;font-size:2.4rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem}
+.opt.word{font-size:1.9rem;min-width:13rem}
+.opt.pic{padding:.5rem;min-width:0;display:flex;align-items:center;justify-content:center;width:min(300px,29vw);height:230px}
+.opt.pic.four{width:min(250px,22vw);height:210px}
+.opt.pic svg{max-width:100%;max-height:100%}
+.opt.pic .wordbox{font-size:1.7rem}
+.opt.arrow{font-size:3rem;min-width:5.5rem}
+.opt.bad{border-color:var(--warn);background:#fde9d2;opacity:.6}
+.opt.good{border-color:var(--ok);background:#dff3e4}
+.eq{font-size:2.4rem;font-weight:bold;display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.eq .op{color:var(--muted)}
+.eq .lab{font-size:1.6rem}
+.fld{min-width:4.6rem;height:4rem;border:3px dashed #b8ab92;border-radius:.8rem;background:#fff;font-size:2.3rem;font-weight:bold;padding:0 .4rem}
+.fld.act{border-style:solid;border-color:#e0b800;background:#fff8d6}
+.fld.bad{border-style:solid;border-color:var(--warn);background:#fde9d2}
+.fld.good{border-style:solid;border-color:var(--ok);background:#dff3e4}
+.keys{display:grid;grid-template-columns:repeat(6,4.4rem);gap:.45rem}
+.key{height:4rem;font-size:2.1rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.8rem}
+.key.wide{grid-column:span 2;font-size:1.4rem}
+.key:active,.opt:active,.tool:active{transform:scale(.95)}
+.check{background:var(--z);color:#fff;border:0;border-radius:.9rem;font-size:1.5rem;padding:.6rem 1.8rem;font-weight:bold}
+.tools{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.tool{background:#fff;border:2px solid var(--line);border-radius:.8rem;font-size:1.4rem;padding:.5rem 1rem;font-weight:bold;min-width:5rem}
+.tool.z{border-color:var(--z);color:var(--z)}
+.tool.e{border-color:var(--e);color:var(--e)}
+#fb{min-height:3.2rem;font-size:1.4rem;font-weight:bold;text-align:center;padding:.4rem 1rem;border-radius:.8rem;max-width:900px}
+#fb.ok{background:#dff3e4;color:#1d6b3e}
+#fb.warn{background:#fdebd3;color:#8a4a00}
+footer{display:flex;justify-content:flex-end;padding:.5rem 1rem;border-top:2px solid var(--line);background:var(--card)}
+#next{font-size:1.5rem;padding:.6rem 2rem;border-radius:.9rem;border:0;background:var(--ok);color:#fff;font-weight:bold}
+#next:disabled{background:#c9c2b4}
+/* Tafel */
+table.tafel{border-collapse:collapse;font-weight:bold;font-size:1.35rem;background:#fff}
+table.tafel td{border:1.5px solid #bdb19a;width:2.9rem;height:2.45rem;text-align:center;padding:0}
+table.tafel tr:nth-child(5) td{border-bottom:3px solid #8e8270}
+table.tafel td:nth-child(5){border-right:3px solid #8e8270}
+table.tafel.click td{cursor:pointer}
+table.tafel td.hl{background:var(--hl)}
+table.tafel td.start{background:var(--hl);outline:3px solid #e0b800;outline-offset:-3px}
+table.tafel td.bad{background:#f8cf9c}
+table.tafel td.good{background:#bfe8c5}
+.cross{display:grid;grid-template-columns:repeat(3,6rem);grid-template-rows:repeat(3,5rem);gap:0}
+.cross>div{border:2px solid #bdb19a;background:#fff;display:flex;align-items:center;justify-content:center;font-size:2.2rem;font-weight:bold}
+.cross>div.no{border:0;background:transparent}
+.cross>div.mid{background:var(--hl)}
+.cross .fld{min-width:5.2rem;height:4.2rem;border-radius:.5rem}
+/* Stellenwerttafel */
+table.swt{border-collapse:collapse;background:#fff;font-weight:bold}
+table.swt th{font-size:2rem;padding:.2rem 1.5rem;border:2px solid #8e8270;color:#fff}
+table.swt th.hz{background:var(--z)}table.swt th.he{background:var(--e)}
+table.swt td{border:2px solid #8e8270;vertical-align:middle;text-align:center;padding:.5rem;min-width:9.5rem;height:8rem}
+table.swt td.num{height:auto;font-size:2.4rem;padding:.3rem}
+.pl{display:inline-grid;grid-template-columns:repeat(5,1.5rem);gap:.3rem}
+.pl i{width:1.5rem;height:1.5rem;border-radius:50%;display:block}
+.pl i.pz{background:var(--z)}.pl i.pe{background:var(--el);border:2px solid var(--e)}
+.pl i.mv{outline:3px dashed var(--warn);outline-offset:2px}
+table.swt th.hh{background:#8a6d3b}table.swt td.tdh{min-width:5rem}
+.pl i.ph{background:#c9a86a;border:2px solid #8a6d3b;border-radius:.2rem}
+.gh{fill:none;stroke:#333;stroke-width:3}.gz{stroke:var(--z);stroke-width:5;stroke-linecap:round}.ge{fill:var(--e)}
+svg.geheim{height:90px;max-width:92vw}
+.tiles{display:flex;gap:.5rem;flex-wrap:wrap;justify-content:center}
+.tile{font-size:1.8rem;font-weight:bold;background:#fff;border:2px solid var(--line);border-radius:.7rem;padding:.4rem .9rem}
+.tile.used{opacity:.3}
+.wline{min-height:4.2rem;min-width:22rem;border-bottom:4px solid #b8ab92;font-size:2.4rem;font-weight:bold;display:flex;align-items:flex-end;justify-content:center;padding:0 .5rem}
+.zdt{font-size:1.2rem;color:var(--muted);font-weight:bold}
+.settings input{font:inherit;font-size:1.1rem;width:7rem;padding:.35rem .5rem;border:2px solid var(--line);border-radius:.6rem}
+.mvnote{font-size:1.4rem;font-weight:bold;color:var(--muted)}
+.wordbig{font-size:3rem;font-weight:bold;background:#fff;border:3px solid var(--line);border-radius:1rem;padding:.6rem 1.6rem}
+.seq{display:flex;align-items:center;gap:.3rem;flex-wrap:wrap;justify-content:center;font-size:2.3rem;font-weight:bold}
+.seq .box{min-width:4.8rem;height:4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;display:flex;align-items:center;justify-content:center}
+.seq .ar{color:var(--muted);font-size:1.6rem}
+.nb{border-collapse:collapse;background:#fff}
+.nb th{font-size:1.05rem;padding:.3rem .5rem;border:2px solid #bdb19a;background:#f3ecdf}
+.nb td{border:2px solid #bdb19a;padding:.4rem;text-align:center;font-size:2.3rem;font-weight:bold;min-width:6rem}
+.nb td.mid{background:var(--hl)}
+.arrows{display:inline-flex;gap:.3rem;align-items:center}
+.arr{display:inline-flex;width:3rem;height:3rem;border:2px solid var(--line);border-radius:.6rem;background:#fff;align-items:center;justify-content:center;font-size:2rem}
+/* SVG classes */
+.db{fill:var(--beige);stroke:var(--beigel);stroke-width:1}
+.dbo{fill:none;stroke:#7d6136;stroke-width:1.6}
+.du{fill:var(--beige);stroke:#7d6136;stroke-width:1.4}
+.lbl{font:bold 15px sans-serif;fill:var(--muted);text-anchor:middle}
+.fd{fill:var(--z)}.fe{fill:#fff;stroke:#b9b0a0;stroke-width:1.6}
+.fclick circle{cursor:pointer}
+.ax{stroke:#333;stroke-width:3}
+.tk{stroke:#333;stroke-width:2}
+.sl{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.mk{fill:var(--warn)}
+.kb{fill:var(--z);stroke:#0f2f57;stroke-width:1}.kw{fill:#fff;stroke:#777;stroke-width:1.2}
+.ks{stroke:#777;stroke-width:1.5}
+.clip{fill:#555}
+.kclick circle{cursor:pointer}
+.n10{fill:#f3c9c2;stroke:#a85a4e;stroke-width:2}.n5{fill:#dcdcd5;stroke:#7d7d73;stroke-width:2}
+.mt{font:bold 22px sans-serif;fill:#333;text-anchor:middle}
+.gold{fill:#e2c25a;stroke:#9f8020;stroke-width:1.5}.silv{fill:#d5d9dd;stroke:#8a9097;stroke-width:1.5}
+.ct{font:bold 15px sans-serif;fill:#222;text-anchor:middle}
+.mclick g{cursor:pointer}
+/* End */
+#end{position:fixed;inset:0;background:rgba(40,35,25,.45);display:flex;align-items:center;justify-content:center;z-index:5}
+#end .box{background:#fff;border-radius:1.4rem;padding:1.6rem 2rem;text-align:center;max-width:620px}
+#end h3{font-size:2.2rem;margin:.2rem 0}
+#end .stars{font-size:3rem;color:#e0a800;letter-spacing:.2rem;margin:.4rem 0 1rem}
+#end .row{display:flex;gap:.7rem;flex-wrap:wrap;justify-content:center}
+#end button{font-size:1.3rem;padding:.6rem 1.2rem;border-radius:.8rem;border:2px solid var(--line);background:#fff;font-weight:bold}
+#end button.main{background:var(--ok);color:#fff;border-color:var(--ok)}
+@media (max-width:700px){.keys{grid-template-columns:repeat(4,4rem)}#prompt{font-size:1.4rem}svg.field{height:240px}svg.dienes{height:180px}}
+
+/* Signatur */
+.sig{position:fixed;right:.7rem;bottom:.4rem;width:min(6.2rem,11vh);opacity:.85;pointer-events:none;z-index:3}
+.sig svg{display:block;width:100%;height:auto}
+#game:not(.hidden) ~ .sig{right:auto;left:.5rem;bottom:.25rem;width:min(4.6rem,8vh)}
+#game footer{padding-left:5.6rem}
+.emo{font-size:6rem;line-height:1.1;text-align:center}
+.word{font-size:2.4rem;font-weight:bold;text-align:center;letter-spacing:.03em}
+.wbig{font-size:3rem}
+.sent{font-size:2.3rem;font-weight:bold;text-align:center;line-height:1.5;max-width:min(1000px,94vw)}
+.big2{font-size:2.8rem}
+.mk2{background:var(--hl);border-radius:.35rem;padding:0 .25rem;box-shadow:0 0 0 2px #e0b800 inset}
+.gap{color:var(--warn);padding:0 .15rem}
+.hint2{color:var(--muted);font-size:1.3rem;font-weight:normal}
+.opt.word2{font-size:2.1rem;min-width:9rem}
+.opt.let{font-size:2.8rem;min-width:5.5rem}
+.opt.ord{font-size:2.3rem}
+.opt.usedx{opacity:.25}
+.taps{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;align-items:flex-end;max-width:min(1000px,96vw)}
+.tapb{background:#fff;border:3px solid var(--line);border-radius:.8rem;font-weight:bold;font-size:2.2rem;padding:.25rem .7rem}
+.taps.letter .tapb{min-width:4.2rem;height:4.6rem;font-size:2.8rem;padding:0}
+.taps.letter{gap:.35rem}
+.tapb.on{background:var(--hl);border-color:#e0b800}
+.tapb.good{background:#dff3e4;border-color:var(--ok)}
+.tapb.bad{background:#fde9d2;border-color:var(--warn)}
+.tail{font-size:2.2rem;font-weight:bold;margin-left:-.3rem}
+#help{display:flex;justify-content:center;width:100%}
+.merk{background:#fffbe8;border:2px dashed #e0b800;border-radius:1rem;padding:.5rem 1.1rem;font-size:1.2rem;line-height:1.55;max-width:min(880px,94vw);text-align:center}
+.ptab{border-collapse:collapse;margin:.2rem auto .3rem;font-size:1.2rem}
+.ptab td{border:1.5px solid #d9c27a;padding:.15rem .6rem;background:#fff}
+.vh{background:#ffe9a8;border-radius:.3rem;padding:0 .2rem}
+.steig{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;justify-content:center}
+.sbox,.fld.fake{display:inline-flex;align-items:center;justify-content:center;min-width:10rem;height:4.4rem;border:3px solid var(--line);border-radius:.8rem;background:#fff;font-size:2.1rem;font-weight:bold;padding:0 .6rem}
+.fld.fake{border-style:dashed;color:var(--muted)}
+.steig .ar{color:var(--muted);font-size:1.8rem}
+.slab{display:flex;gap:.4rem;justify-content:center;flex-wrap:wrap;color:var(--muted);font-size:1rem}
+.slab span{min-width:10.9rem;text-align:center}
+.sb{color:var(--warn);padding:0 .25rem}
+.slots{display:flex;gap:.6rem;flex-wrap:wrap;justify-content:center}
+.slot{min-width:7rem;height:4.2rem;border:3px dashed #b8ab92;border-radius:.9rem;background:#fff;font-size:2.2rem;font-weight:bold;display:flex;align-items:center;justify-content:center;padding:0 .8rem}
+.slot.full{border-style:solid;border-color:var(--z)}
+.st .ic{font-size:1.45rem;font-weight:bold;color:var(--ink);text-align:center;line-height:1.2}
+@media (max-width:700px){.emo{font-size:4.2rem}.sent{font-size:1.6rem}.word{font-size:1.8rem}.wbig{font-size:2.2rem}.big2{font-size:2rem}.opt.word2{font-size:1.6rem;min-width:7rem}.tapb{font-size:1.6rem}.taps.letter .tapb{min-width:3rem;height:3.6rem;font-size:2rem}.sbox,.fld.fake{min-width:7rem;font-size:1.5rem;height:3.4rem}.slab span{min-width:7.5rem}.merk{font-size:1rem}}
+@media (max-height:560px) and (orientation:landscape){.emo{font-size:3.4rem}main{gap:.4rem}.sent{font-size:1.6rem}.wbig{font-size:2.2rem}}
+#pic{flex-direction:column;gap:.3rem}
+.wN{color:#cf2e2e}.wV{color:#1f5fbf}.wA{color:#2a8a3a}.wT{color:#e07a10}
+.tapb.cN,.opt.cN{color:#cf2e2e}.tapb.cV,.opt.cV{color:#1f5fbf}.tapb.cA,.opt.cA{color:#2a8a3a}.tapb.cT,.opt.cT{color:#e07a10}
+.tapb.good.cN,.tapb.good.cV,.tapb.good.cA,.tapb.good.cT{font-weight:bold}
+.merk .wN,.merk .wV,.merk .wA,.merk .wT{font-weight:bold}
+.sym{width:1.7em;height:1.7em;vertical-align:-.5em;display:inline-block}
+.symbig{width:4.4rem;height:4.4rem;display:block;margin:0 auto .2rem}
+.opt.symopt{display:flex;flex-direction:column;align-items:center;min-width:9.5rem;padding:.5rem .8rem}
+.opt.symopt small{font-size:1.15rem;font-weight:bold}
+.opt.sentopt{font-size:1.7rem;min-width:0}
+.vhint{font-size:1.6rem;color:var(--muted);display:flex;align-items:center;gap:.5rem;justify-content:center;font-weight:bold}
+.group{display:flex;align-items:center;gap:.5rem}
+.group .plain.small{margin-left:auto;font-size:.9rem;padding:.2rem .7rem}
+.st.off{opacity:.4;border-style:dashed}
+.st .ic .sym{width:2.6rem;height:2.6rem;margin:0 .1rem}
+.merk .sym{width:1.9em;height:1.9em}
+#editHint{color:var(--muted);font-size:1rem}
+.grow .gname{display:inline-flex;align-items:center;gap:.3rem}
+@media (max-width:700px){.symbig{width:3.2rem;height:3.2rem}.opt.symopt{min-width:6.5rem}.opt.symopt small{font-size:.9rem}.opt.sentopt{font-size:1.2rem}}
+.clk{width:min(290px,62vw);height:auto;display:block}
+.clk.sm{width:110px}
+.st .ic .clk.sm{width:74px}
+.opt.clkopt{padding:.35rem;min-width:0}
+.opt.clkopt svg{width:min(165px,26vw)}
+.money{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center;justify-content:center;max-width:min(900px,94vw)}
+.note{width:128px;height:auto;display:block}
+.coin{height:auto;display:block}
+.st .ic .note{width:90px}.st .ic .coin{width:56px!important}
+.opt.monopt{padding:.4rem;min-width:0}
+.pursebox{min-height:96px;border:3px dashed #b8ab92;border-radius:1rem;padding:.5rem;display:flex;flex-wrap:wrap;gap:.35rem;width:min(760px,92vw);justify-content:center;align-items:center;background:#fff}
+.palette{display:flex;flex-wrap:wrap;gap:.45rem;justify-content:center;align-items:center;max-width:min(900px,94vw)}
+.mbtn{border:0;background:transparent;padding:0}
+.mbtn:active{transform:scale(.94)}
+.empty{color:var(--muted);font-size:1.2rem}
+.clkctr{display:flex;gap:.5rem;align-items:center;flex-wrap:wrap;justify-content:center}
+.clab{font-weight:bold;margin-left:.8rem;font-size:1.2rem}
+.clkctr .tool{font-size:1.8rem;min-width:4rem}
+.ruler{width:min(900px,95vw);height:auto;display:block}
+.custom{display:flex;flex-direction:column;align-items:center;gap:.6rem}
+.group .sym{width:1.9em;height:1.9em}
+@media (max-width:700px){.note{width:96px}.clk{width:min(230px,70vw)}}
+.opt.repopt{display:flex;flex-direction:column;align-items:center;min-width:10rem;max-width:15rem;padding:.4rem .7rem}.opt.repopt .em{font-size:3.4rem;line-height:1.2}.opt.repopt small{font-size:1.05rem;line-height:1.25}
+
+.sentopt{font-size:1.6rem}
+.opts.sm .opt.ord{font-size:1.35rem;padding:.4rem .8rem}
+.slots.sm{flex-direction:column;align-items:center}
+.slots.sm .slot{font-size:1.3rem;height:auto;min-height:3.2rem;min-width:min(34rem,90vw);justify-content:flex-start;padding:.3rem .8rem}
+.slots.sm .slot::before{content:counter(sl)". ";counter-increment:sl;color:var(--muted);margin-right:.4rem}
+.slots.sm{counter-reset:sl}
+.taps.sm .tapb{font-size:1.55rem;padding:.35rem .8rem}
+svg.kreis{width:min(560px,92vw);height:auto;display:block}
+.expc{background:#fff;border:3px solid #5aa9e6;border-radius:1rem;padding:.6rem 1.1rem;font-size:1.3rem;max-width:min(760px,94vw);text-align:left;line-height:1.45}
+.expt{font-size:1.6rem;font-weight:bold;color:#6a3d9a;margin-bottom:.2rem}
+.expc ol{margin:.3rem 0 .3rem 1.2rem;padding:0}
+.expq{font-weight:bold;background:#fffbe8;border-radius:.5rem;padding:.2rem .5rem;margin-top:.3rem}
+@media (max-width:700px){.sentopt{font-size:1.2rem}.expc{font-size:1.05rem}.expt{font-size:1.25rem}.taps.sm .tapb{font-size:1.15rem}.slots.sm .slot{font-size:1.05rem}}
+svg.wsvg{width:min(560px,92vw);height:auto;display:block}
+svg.wsvg.planets{width:min(760px,96vw)}
+svg.moon{display:block}
+@media (max-width:700px){svg.moon{width:110px;height:110px}}
+.stb{background:#fff;border:3px solid #6a3d9a;border-radius:1rem;padding:.4rem .8rem;max-width:min(720px,94vw);font-size:1.05rem;text-align:left}
+.stbh{font-size:1.35rem;font-weight:bold;color:#6a3d9a;margin-bottom:.2rem}
+.stb table{border-collapse:collapse;width:100%}.stb th{text-align:left;padding:.15rem .5rem .15rem 0;color:#555;white-space:nowrap;vertical-align:top;font-size:.95rem}.stb td{padding:.15rem 0;border-bottom:1px solid #eee}
+@media (max-width:700px){.stb{font-size:.82rem}.stb th{font-size:.78rem;white-space:normal}}
+
+/* Musik */
+.listen{border:2px solid var(--line);background:#fff;border-radius:2rem;padding:.35rem 1rem;font-size:1.25rem;font-weight:bold;margin-left:.3rem}
+.listen:active{transform:scale(.95)}
+svg.ins{height:min(240px,32vh);width:auto;display:block}
+svg.one{height:min(200px,28vh);width:auto;display:block}
+svg.staff{height:min(220px,30vh);width:auto;display:block;max-width:94vw}
+svg.bar{height:min(170px,24vh);width:auto;display:block;max-width:94vw}
+.opt.insopt{padding:.35rem;min-width:0;display:flex;flex-direction:column;align-items:center}
+.opt.insopt svg{width:min(150px,21vw);height:auto;max-height:24vh;display:block}
+.opt.insopt.wide svg{width:min(260px,40vw)}
+.st .ic svg.sm{height:64px;width:auto;margin:0 .1rem}
+.lrows{display:flex;flex-wrap:wrap;gap:.5rem .9rem;justify-content:center}
+.lrow{display:flex;align-items:center;gap:.4rem}
+.lnum{display:inline-block;background:#6a3d9a;color:#fff;border-radius:50%;width:2.2rem;height:2.2rem;line-height:2.2rem;text-align:center;font-weight:bold;font-size:1.2rem}
+.lslot{min-width:12rem;min-height:3rem;border:3px dashed #b8ab92;border-radius:.8rem;background:#fff;font-size:1.3rem;font-weight:bold;padding:.2rem .6rem}
+.lslot.full{border-style:solid;border-color:#6a3d9a}.lslot.bad{border-color:var(--warn);background:#fde9d2}.lslot.good{border-color:var(--ok);background:#dff3e4}
+.rview{min-height:120px;display:flex;align-items:center;justify-content:center}
+.opt.rbtn{display:flex;flex-direction:column;align-items:center;padding:.3rem .7rem;min-width:6rem}
+.opt.rbtn svg.mini{height:80px;width:auto}.opt.rbtn small{font-size:1.1rem}
+@media (max-width:700px){.lslot{min-width:9rem;font-size:1.05rem}.opt.rbtn svg.mini{height:56px}}
+</style>
+</head>
+<body>
+<div id="home">
+  <h1>Lernwerkstatt: Musik</h1>
+  <p class="sub">Instrumente, Noten, Orchester, Komponisten und bekannte Musikstücke. Jede Station hat 6 Aufgaben und drei Stufen: leicht mit einfacher Sprache, schwer mit Fachwörtern. Bei 🔊 Anhören erklingen Töne und Melodien.</p>
+  <div class="settings">
+    <span>Stufe:</span>
+    <div class="seg" id="sLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="editBtn">Stationen ein-/ausblenden</button>
+    <span id="editHint" class="hidden">Tippe auf eine Station, um sie ein- oder auszublenden. Das Gerät merkt sich die Auswahl.</span>
+  </div>
+  <div id="stations"></div>
+</div>
+<div id="game" class="hidden">
+  <header>
+    <button class="plain" id="homeBtn" title="Zurück zu den Stationen" aria-label="Zurück zu den Stationen">&#8592;</button>
+    <h2 id="title"></h2>
+    <div class="seg" id="gLv"><button data-v="0">leicht</button><button data-v="1">mittel</button><button data-v="2">schwer</button></div>
+    <button class="plain" id="helpBtn">Merkhilfe</button>
+    <button class="plain" id="fsBtn">Vollbild</button>
+  </header>
+  <div id="dots"></div>
+  <main><div id="help"></div><div id="prompt"></div><div id="pic"></div><div id="answer"></div><div id="fb"></div></main>
+  <footer><button id="next" disabled>Weiter &#8594;</button></footer>
+</div>
+<div id="end" class="hidden"><div class="box">
+  <h3 id="endT">Geschafft!</h3>
+  <div class="stars" id="endS"></div>
+  <p id="endP" style="font-size:1.2rem"></p>
+  <div class="row"><button id="again">Nochmal spielen</button><button id="harder" class="main">Schwerer</button><button id="other">Andere Station</button></div>
+</div></div>
+<div class="sig" title="by J.Otto"><svg viewBox="478 66 164 152" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Maus mit Schild: by J.Otto"><circle cx="526" cy="92" r="20" fill="#c3beb7"/><circle cx="526" cy="92" r="13" fill="#f4b6c2"/><circle cx="594" cy="92" r="20" fill="#c3beb7"/><circle cx="594" cy="92" r="13" fill="#f4b6c2"/><path d="M522 170 A38 38 0 0 1 598 170 Z" fill="#c3beb7"/><circle cx="560" cy="136" r="38" fill="#c3beb7"/><ellipse cx="545" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="547" cy="129" r="1.8" fill="#fff"/><ellipse cx="575" cy="132" rx="5.5" ry="6.5" fill="#2b2b2b"/><circle cx="577" cy="129" r="1.8" fill="#fff"/><ellipse cx="536" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><ellipse cx="584" cy="147" rx="6.5" ry="4" fill="#f7a9b8"/><circle cx="560" cy="145" r="5" fill="#ef7f97"/><path d="M555 152 Q560 157 565 152" fill="none" stroke="#5a4a44" stroke-width="2" stroke-linecap="round"/><path d="M549 147 L526 143 M549 151 L526 155 M571 147 L594 143 M571 151 L594 155" stroke="#8d867e" stroke-width="1.4" stroke-linecap="round"/><rect x="485" y="168" width="150" height="44" rx="8" fill="#f6ecd8" stroke="#a8854a" stroke-width="2"/><text x="560" y="197" text-anchor="middle" font-family="Verdana,DejaVu Sans,FreeSans,Arial,sans-serif" font-size="19" font-weight="bold" font-style="italic" fill="#6b4f2a">by J.Otto</text><ellipse cx="530" cy="170" rx="11" ry="8" fill="#c3beb7"/><ellipse cx="590" cy="170" rx="11" ry="8" fill="#c3beb7"/><path d="M524 166 L524 172 M530 165 L530 172 M536 166 L536 172 M584 166 L584 172 M590 165 L590 172 M596 166 L596 172" stroke="#9c958d" stroke-width="1.2" stroke-linecap="round"/></svg></div>
+<script>
+"use strict";
+/* ---------- Helfer ---------- */
+const $=s=>document.querySelector(s);
+function el(tag,cls,html){const e=document.createElement(tag);if(cls)e.className=cls;if(html!=null)e.innerHTML=html;return e;}
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const pick=a=>a[Math.floor(Math.random()*a.length)];
+function shuffle(a){for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;}
+const uniqArr=a=>a.filter((x,k)=>a.indexOf(x)===k);
+let used=new Set();
+function uniq(fn){for(let k=0;k<80;k++){const v=fn();const s=JSON.stringify(v);if(!used.has(s)){used.add(s);return v;}}return fn();}
+const S0={help:0};
+const big=w=>'<span class="wbig">'+w+'</span>';
+
+/* ================= Musik ================= */
+const O=a=>a.map(v=>({html:v,val:v}));
+const O2=a=>a.map(v=>({html:v[0],val:v[1]}));
+function mix(correct,wrongs,n){return shuffle([correct,...shuffle(uniqArr(wrongs.filter(w=>w!==correct))).slice(0,n-1)]);}
+const emo=e=>'<div class="emo">'+e+'</div>';
+const sent=(s,e)=>'<div class="sent">'+(e?'<span style="font-size:1.3em">'+e+'</span><br>':'')+s+'</div>';
+const YN=['stimmt','stimmt nicht'];
+const yn=(pool,e,hint)=>{const s=uniq(()=>pick(pool));return {prompt:'Stimmt das?',pic:()=>sent(s[0],e),type:'choice',optCls:'word2',options:O(YN),ans:YN[s[1]],hint:()=>hint||'Denk an die Merkhilfe.'};};
+const qa=(pool,e,n,cls)=>{const q=uniq(()=>pick(pool));return {prompt:q[0],pic:e?()=>emo(e):null,type:'choice',optCls:cls||'sentopt',options:O(mix(q[1],q[2],n||3)),ans:q[1],hint:()=>'Schau in die Merkhilfe.'};};
+function tapT(prompt,okL,noL,n,k,hint,pic){const ok=shuffle(okL.slice()).slice(0,k),no=shuffle(noL.slice()).slice(0,n-k);return {prompt,pic,type:'tap',unit:'sm',tokens:shuffle([...ok.map(x=>({html:x,ok:1})),...no.map(x=>({html:x,ok:0}))]),hint:()=>hint};}
+const ordT=(prompt,it,legend,hint,cls)=>({prompt,type:'order',ordCls:cls===undefined?'sm':cls,items:shuffle(it.map(x=>({html:x,k:x}))),ans:it,legend,hint});
+
+/* ---------- Symbole für die Gruppen ---------- */
+function SYM(k,cls){const c='<circle cx="24" cy="24" r="21.5" fill="#fff" stroke="#111" stroke-width="2.4"/>';let p='';
+  if(k==='geige')p='<path d="M24 13 C30 13 30 19 27.5 21.5 C32 24 32 35 24 35 C16 35 16 24 20.5 21.5 C18 19 18 13 24 13Z" fill="#c47a2c" stroke="#6b3a10" stroke-width="1.3"/><rect x="23" y="5" width="2" height="12" fill="#3a2614"/><path d="M12 36 L37 10" stroke="#6b3a10" stroke-width="1.6"/>';
+  else if(k==='note')p='<path d="M20 31 V12 L34 9 V28" fill="none" stroke="#2b2b2b" stroke-width="2.4"/><ellipse cx="16.5" cy="31.5" rx="4.6" ry="3.4" fill="#2b2b2b" transform="rotate(-20 16.5 31.5)"/><ellipse cx="30.5" cy="28.5" rx="4.6" ry="3.4" fill="#2b2b2b" transform="rotate(-20 30.5 28.5)"/>';
+  else if(k==='orch')p='<path d="M8 34 A16 16 0 0 1 40 34" fill="none" stroke="#6a3d9a" stroke-width="3"/><path d="M14 34 A10 10 0 0 1 34 34" fill="none" stroke="#c47a2c" stroke-width="3"/><circle cx="24" cy="37" r="3" fill="#2b2b2b"/>';
+  else if(k==='komp')p='<rect x="12" y="20" width="24" height="14" rx="2" fill="#2b2b2b"/><rect x="14" y="27" width="20" height="5" fill="#fff"/><path d="M17 27v3M20 27v3M23 27v3M26 27v3M29 27v3M32 27v3" stroke="#2b2b2b" stroke-width="1"/><path d="M16 20 Q24 9 32 20" fill="#2b2b2b"/>';
+  else if(k==='stueck')p='<rect x="13" y="12" width="22" height="26" rx="2" fill="#fffbe8" stroke="#a8854a" stroke-width="1.5"/><path d="M16 18h16M16 22h16M16 26h16M16 30h16" stroke="#2b2b2b" stroke-width=".9"/><ellipse cx="22" cy="28" rx="2.4" ry="1.8" fill="#2b2b2b"/><path d="M24.2 28 V20" stroke="#2b2b2b" stroke-width="1"/>';
+  else if(k==='spez')p='<circle cx="21" cy="21" r="9" fill="none" stroke="#6a3d9a" stroke-width="3"/><path d="M27.5 27.5 L36 36" stroke="#6a3d9a" stroke-width="4" stroke-linecap="round"/><text x="21" y="25.5" text-anchor="middle" font-size="11" font-family="Arial" font-weight="bold" fill="#2b2b2b">♪</text>';
+  return '<svg class="'+(cls||'sym')+'" viewBox="0 0 48 48" aria-hidden="true">'+c+p+'</svg>';}
+
+/* ---------- Ton (Web Audio) ---------- */
+let AC=null;
+function ac(){try{if(!AC)AC=new (window.AudioContext||window.webkitAudioContext)();if(AC.state==='suspended')AC.resume();}catch(e){AC=null;}return AC;}
+const SEMI={C:0,'C#':1,Db:1,D:2,'D#':3,Eb:3,E:4,F:5,'F#':6,Gb:6,G:7,'G#':8,Ab:8,A:9,'A#':10,B:11,H:11};
+function fq(n){const m=n.match(/^([A-H][#b]?)(\d)$/);if(!m)return 440;const s=SEMI[m[1]]+12*(+m[2]+1);return 440*Math.pow(2,(s-69)/12);}
+let STOP=[];
+function stopAll(){STOP.forEach(o=>{try{o.stop();}catch(e){}});STOP=[];}
+function tone(f,start,dur,vol,type){const a=ac();if(!a)return;const o=a.createOscillator(),g=a.createGain();o.type=type||'triangle';o.frequency.value=f;
+  const t=a.currentTime+start+0.03,v=vol||.3,d=Math.max(.08,dur);g.gain.setValueAtTime(0.0001,t);g.gain.exponentialRampToValueAtTime(v,t+.02);g.gain.setValueAtTime(v,t+d-.06);g.gain.exponentialRampToValueAtTime(0.0001,t+d);
+  o.connect(g);g.connect(a.destination);o.start(t);o.stop(t+d+.03);STOP.push(o);}
+function tick(start,vol){tone(1600,start,.05,vol||.15,'square');}
+/* Melodie: [[Ton oder 'r', Dauer in Schlägen, Lautstärke?], ...] */
+function playMel(m,bpm,type,vol){stopAll();const b=60/(bpm||100);let t=0;
+  m.forEach(x=>{if(x[0]==='chord'){x[1].forEach(n=>tone(fq(n),t,x[2]*b,(x[3]||.25),type||'triangle'));t+=x[2]*b;return;}
+    if(x[0]!=='r')tone(fq(x[0]),t,x[1]*b*.92,(x[2]!=null?x[2]:(vol||.3)),type||'triangle');t+=x[1]*b;});}
+
+/* ---------- Noten zeichnen ---------- */
+const INK='#2b2b2b';
+function noteSVG(v,x,y,up){const filled=v<=1,stem=v<4;
+  let s='<ellipse cx="'+x+'" cy="'+y+'" rx="9.5" ry="6.8" transform="rotate(-22 '+x+' '+y+')" fill="'+(filled?INK:'#fff')+'" stroke="'+INK+'" stroke-width="2.6"/>';
+  if(stem){if(up){s+='<line x1="'+(x+8.6)+'" y1="'+(y-2)+'" x2="'+(x+8.6)+'" y2="'+(y-48)+'" stroke="'+INK+'" stroke-width="2.4"/>';if(v===0.5)s+='<path d="M'+(x+8.6)+' '+(y-48)+' q4 14 16 20 q-6 -4 -16 -10 z" fill="'+INK+'" stroke="'+INK+'" stroke-width="2"/>';}
+    else{s+='<line x1="'+(x-8.6)+'" y1="'+(y+2)+'" x2="'+(x-8.6)+'" y2="'+(y+48)+'" stroke="'+INK+'" stroke-width="2.4"/>';if(v===0.5)s+='<path d="M'+(x-8.6)+' '+(y+48)+' q4 -14 16 -20 q-6 4 -16 10 z" fill="'+INK+'" stroke="'+INK+'" stroke-width="2"/>';}}
+  return s;}
+function pairSVG(x,y){return noteSVG(1,x,y,true)+noteSVG(1,x+26,y,true)+'<path d="M'+(x+8.6)+' '+(y-48)+' L'+(x+34.6)+' '+(y-48)+' L'+(x+34.6)+' '+(y-41)+' L'+(x+8.6)+' '+(y-41)+'Z" fill="'+INK+'"/>';}
+const noteBox=(v,cls)=>'<svg class="'+(cls||'one')+'" viewBox="0 0 80 100">'+noteSVG(v,34,74,true)+'</svg>';
+const NAMEN={4:'die ganze Note',2:'die halbe Note',1:'die Viertelnote',0.5:'die Achtelnote'};
+const NAMK={4:'ganze Note',2:'halbe Note',1:'Viertelnote',0.5:'Achtelnote'};
+const SCHLAG={4:'4',2:'2',1:'1',0.5:'½'};
+const SILBE={4:'Ta-a-a-a',2:'Ta-a',1:'Ta',0.5:'Ti'};
+/* Notensystem: Linien von unten e, g, h, d, f – ein Schritt = 7,5 */
+const STEP={c:115,d:107.5,e:100,f:92.5,g:85,a:77.5,h:70,"c'":62.5};
+const NOTE_ORDER=["c","d","e","f","g","a","h","c'"];
+const PITCH={c:'C4',d:'D4',e:'E4',f:'F4',g:'G4',a:'A4',h:'B4',"c'":'C5'};
+const showN=n=>n==="c'"?'c':n;
+function clef(x){return '<text x="'+(x||10)+'" y="104" font-size="78" font-family="Segoe UI Symbol,Noto Music,Apple Symbols,Bravura,serif" fill="'+INK+'">𝄞</text>';}
+function lines(x1,x2){let s='';for(let i=0;i<5;i++)s+='<line x1="'+x1+'" x2="'+x2+'" y1="'+(40+i*15)+'" y2="'+(40+i*15)+'" stroke="'+INK+'" stroke-width="1.6"/>';return s;}
+function staffSVG(notes,w,cls){w=w||200;let s='<svg class="'+(cls||'staff')+'" viewBox="0 20 '+w+' 120">'+lines(6,w-6)+clef();
+  notes.forEach((n,i)=>{const x=110+i*52,y=STEP[n];if(n==='c')s+='<line x1="'+(x-16)+'" x2="'+(x+16)+'" y1="115" y2="115" stroke="'+INK+'" stroke-width="1.8"/>';s+=noteSVG(1,x,y,y>70);});
+  return s+'</svg>';}
+/* Pausen */
+function restSVG(v,x){if(v===4)return '<rect x="'+(x-11)+'" y="55" width="22" height="8" fill="'+INK+'"/>';
+  if(v===2)return '<rect x="'+(x-11)+'" y="62" width="22" height="8" fill="'+INK+'"/>';
+  if(v===1)return '<path d="M'+(x-4)+' 44 L'+(x+6)+' 56 L'+(x-4)+' 68 L'+(x+6)+' 80 Q'+(x-8)+' 76 '+(x-1)+' 94" fill="none" stroke="'+INK+'" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/>';
+  return '<circle cx="'+(x-4)+'" cy="62" r="4.5" fill="'+INK+'"/><path d="M'+(x-4)+' 64 Q'+(x+2)+' 67 '+(x+8)+' 58 L'+(x-1)+' 88" fill="none" stroke="'+INK+'" stroke-width="3"/>';}
+const restBox=(v,cls)=>'<svg class="'+(cls||'one')+'" viewBox="0 20 70 100">'+lines(4,66)+restSVG(v,35)+'</svg>';
+const PNAMEN={4:'die ganze Pause',2:'die halbe Pause',1:'die Viertelpause',0.5:'die Achtelpause'};
+/* Takt: Liste von Werten; 'p' = Achtelpaar; negative Zahl = Pause */
+function barSVG(vals,gap){let x=36,s='';vals.forEach(v=>{if(v==='p'){s+=pairSVG(x,80);x+=64;}else if(v<0){s+='<g transform="translate(0,0)">'+restSVG(-v,x).replace(/y="(\d+)"/g,(m,a)=>m)+'</g>';x+=48;}else{s+=noteSVG(v,x,80,true);x+=v>=2?58:48;}});
+  if(gap){s+='<rect x="'+(x-18)+'" y="30" width="50" height="66" rx="8" fill="#fff8d6" stroke="#e0b800" stroke-width="2.5" stroke-dasharray="6 4"/><text x="'+(x+7)+'" y="72" text-anchor="middle" font-size="30" font-weight="bold" fill="#b08a00">?</text>';x+=50;}
+  return '<svg class="bar" viewBox="0 0 '+(x+12)+' 110"><line x1="8" x2="8" y1="20" y2="100" stroke="'+INK+'" stroke-width="2.4"/>'+s+'<line x1="'+(x+2)+'" x2="'+(x+2)+'" y1="20" y2="100" stroke="'+INK+'" stroke-width="2.4"/></svg>';}
+const beatsOf=v=>v==='p'?1:Math.abs(v);
+function playBar(vals){stopAll();const b=0.62;let t=0;vals.forEach(v=>{if(v==='p'){tone(392,t,b/2*.9,.3);tone(392,t+b/2,b/2*.9,.3);t+=b;}else{if(v>0)tone(392,t,v*b*.92,.3);t+=Math.abs(v)*b;}});for(let i=0;i<4;i++)tick(i*b);}
+
+/* ---------- Instrumente zeichnen ---------- */
+const WF='#c47a2c',WS='#6b3a10',BF='#f0c75e',BS='#9a7412',SF='#d7dde2',SS='#6f7a84';
+function stringBody(cx,y0,h,slope){const uw=h*(slope?.2:.29),lw=h*.35,y1=y0+h,wy=y0+h*.45,ww=h*.19;
+  return 'M'+cx+' '+y0+' C'+(cx+uw*1.15)+' '+y0+' '+(cx+uw*1.05)+' '+(y0+h*.3)+' '+(cx+ww)+' '+wy+' C'+(cx+lw)+' '+(y0+h*.55)+' '+(cx+lw*1.05)+' '+y1+' '+cx+' '+y1+' C'+(cx-lw*1.05)+' '+y1+' '+(cx-lw)+' '+(y0+h*.55)+' '+(cx-ww)+' '+wy+' C'+(cx-uw*1.05)+' '+(y0+h*.3)+' '+(cx-uw*1.15)+' '+y0+' '+cx+' '+y0+'Z';}
+function stringInst(cx,y0,h,slope,pin){const neckTop=y0-h*.62;let s='';
+  if(pin)s+='<line x1="'+cx+'" y1="'+(y0+h)+'" x2="'+cx+'" y2="'+(y0+h+pin)+'" stroke="#555" stroke-width="2.5"/>';
+  s+='<path d="'+stringBody(cx,y0,h,slope)+'" fill="'+WF+'" stroke="'+WS+'" stroke-width="2"/>';
+  s+='<rect x="'+(cx-h*.045)+'" y="'+neckTop+'" width="'+(h*.09)+'" height="'+(h*.95)+'" rx="2" fill="#3a2614"/>';
+  s+='<circle cx="'+cx+'" cy="'+(neckTop-h*.04)+'" r="'+(h*.07)+'" fill="'+WF+'" stroke="'+WS+'" stroke-width="1.5"/>';
+  s+='<path d="M'+(cx-h*.13)+' '+(y0+h*.5)+' q'+(h*.04)+' '+(h*.08)+' 0 '+(h*.16)+' M'+(cx+h*.13)+' '+(y0+h*.5)+' q'+(-h*.04)+' '+(h*.08)+' 0 '+(h*.16)+'" fill="none" stroke="#3a2614" stroke-width="1.6"/>';
+  s+='<line x1="'+(cx-h*.1)+'" y1="'+(y0+h*.66)+'" x2="'+(cx+h*.1)+'" y2="'+(y0+h*.66)+'" stroke="#e8cfa0" stroke-width="2.5"/>';
+  [-1.5,-.5,.5,1.5].forEach(k=>s+='<line x1="'+(cx+k*h*.015)+'" y1="'+neckTop+'" x2="'+(cx+k*h*.03)+'" y2="'+(y0+h*.66)+'" stroke="#eee" stroke-width=".8"/>');
+  return s;}
+function kid(x,top,h){const hr=h*.09;return '<g><circle cx="'+x+'" cy="'+(top+hr)+'" r="'+hr+'" fill="#f3c9a8" stroke="#a7795a" stroke-width="1"/><path d="M'+(x-hr*1.2)+' '+(top+hr*2.2)+' h'+(hr*2.4)+' l'+(hr*.5)+' '+(h*.42)+' h'+(-hr*3.4)+'Z" fill="#7fb3e0" stroke="#4a7fae" stroke-width="1"/><path d="M'+(x-hr*.6)+' '+(top+hr*2.2+h*.42)+' V'+(top+h)+' M'+(x+hr*.6)+' '+(top+hr*2.2+h*.42)+' V'+(top+h)+'" stroke="#4a4a6a" stroke-width="'+(hr*.8)+'" stroke-linecap="round"/></g>';}
+const ground=w=>'<line x1="4" x2="'+(w-4)+'" y1="138" y2="138" stroke="#bdb19a" stroke-width="2"/>';
+const INSD={
+ geige:()=>stringInst(62,62,62,0,0)+'<path d="M50 104 q12 6 24 0" fill="#3a2614"/><line x1="14" y1="128" x2="128" y2="22" stroke="#6b3a10" stroke-width="3"/><line x1="18" y1="132" x2="130" y2="28" stroke="#eee" stroke-width="1.5"/>',
+ cello:()=>ground(150)+stringInst(55,72,52,0,14)+kid(118,38,100),
+ kontrabass:()=>ground(150)+stringInst(52,54,68,1,16)+kid(122,38,100),
+ gitarre:()=>'<circle cx="65" cy="82" r="20" fill="'+WF+'" stroke="'+WS+'" stroke-width="2"/><circle cx="65" cy="112" r="26" fill="'+WF+'" stroke="'+WS+'" stroke-width="2"/><path d="M47 92 q18 6 36 0" fill="'+WF+'"/><circle cx="65" cy="96" r="8" fill="#3a2614"/><rect x="61" y="18" width="8" height="70" fill="#3a2614"/><rect x="58" y="5" width="14" height="16" rx="3" fill="#3a2614"/><circle cx="56" cy="9" r="2" fill="#ccc"/><circle cx="56" cy="16" r="2" fill="#ccc"/><circle cx="74" cy="9" r="2" fill="#ccc"/><circle cx="74" cy="16" r="2" fill="#ccc"/><rect x="56" y="118" width="18" height="4" fill="#3a2614"/>'+[0,1,2,3,4,5].map(k=>'<line x1="'+(62.5+k)+'" y1="20" x2="'+(60+k*2)+'" y2="120" stroke="#eee" stroke-width=".7"/>').join(''),
+ harfe:()=>'<path d="M30 138 L30 20" stroke="'+WS+'" stroke-width="7"/><path d="M30 20 Q60 2 85 26 Q100 42 112 40" fill="none" stroke="'+WS+'" stroke-width="7" stroke-linecap="round"/><path d="M112 40 L36 136" stroke="'+WF+'" stroke-width="10" stroke-linecap="round"/>'+[40,48,56,64,72,80,88,96,104].map(x=>{const top=x<85?24+((x-30)/55)*0+ (x<60?-(x-30)*.3+12:(x-60)*.5+3):26+(x-85)*.4;const bot=40+(112-x)*(96/76);return '<line x1="'+x+'" y1="'+top+'" x2="'+x+'" y2="'+bot+'" stroke="#e7d9b8" stroke-width="1.2"/>';}).join(''),
+ klavier:()=>'<rect x="14" y="22" width="112" height="72" rx="4" fill="#3a2a20"/><rect x="40" y="32" width="60" height="22" rx="2" fill="#5a4030"/><rect x="8" y="78" width="124" height="18" fill="#fff" stroke="#3a2a20" stroke-width="2"/>'+Array.from({length:14},(_,k)=>'<line x1="'+(8+k*124/14)+'" y1="78" x2="'+(8+k*124/14)+'" y2="96" stroke="#888" stroke-width="1"/>').join('')+[0,1,3,4,5,7,8,10,11,12].map(k=>'<rect x="'+(8+(k+1)*124/14-3)+'" y="78" width="6" height="11" fill="#111"/>').join('')+'<rect x="16" y="96" width="8" height="40" fill="#3a2a20"/><rect x="116" y="96" width="8" height="40" fill="#3a2a20"/>',
+ orgel:()=>'<rect x="10" y="96" width="120" height="40" rx="3" fill="'+WF+'" stroke="'+WS+'" stroke-width="2"/>'+[[18,40],[30,26],[42,14],[54,6],[66,14],[78,26],[90,6],[102,22],[114,38]].map(p=>'<rect x="'+(p[0]-4)+'" y="'+p[1]+'" width="10" height="'+(96-p[1])+'" fill="'+SF+'" stroke="'+SS+'" stroke-width="1.2"/><path d="M'+(p[0]-2)+' '+(p[1]+14)+' l3 -4 l3 4z" fill="#555"/>').join('')+'<rect x="30" y="110" width="80" height="10" fill="#fff" stroke="#555"/>',
+ blockfloete:()=>'<path d="M62 10 h14 l-2 14 h-10Z" fill="#a8652a"/><path d="M63 24 h12 l2 112 h-16Z" fill="'+WF+'" stroke="'+WS+'" stroke-width="1.5"/><rect x="66" y="30" width="6" height="4" fill="#3a2614"/>'+[50,62,74,86,98,110].map(y=>'<circle cx="69" cy="'+y+'" r="2.8" fill="#3a2614"/>').join('')+'<rect x="61" y="128" width="16" height="8" rx="2" fill="#a8652a"/>',
+ querfloete:()=>'<g transform="rotate(-38 70 75)"><rect x="0" y="70" width="140" height="10" rx="4" fill="'+SF+'" stroke="'+SS+'" stroke-width="1.5"/><ellipse cx="18" cy="75" rx="5" ry="3" fill="#555"/>'+[50,62,74,90,102,114,124].map(x=>'<circle cx="'+x+'" cy="75" r="4" fill="#eef1f4" stroke="'+SS+'" stroke-width="1.2"/>').join('')+'</g>',
+ klarinette:()=>'<path d="M65 6 h8 l2 22 h-12Z" fill="#222"/><rect x="62" y="28" width="14" height="92" fill="#222"/><path d="M62 118 L52 140 H86 L76 118Z" fill="#222"/>'+[40,52,64,76,88,100,110].map(y=>'<circle cx="69" cy="'+y+'" r="3.2" fill="none" stroke="#cfd5db" stroke-width="1.8"/>').join('')+'<path d="M76 46 h5 M76 70 h5 M76 94 h5" stroke="#cfd5db" stroke-width="2"/>',
+ oboe:()=>'<path d="M67 4 h4 l1 16 h-6Z" fill="#c8a46a"/><path d="M65 20 h8 l3 104 h-14Z" fill="#3b2416"/><path d="M62 122 L58 140 H80 L76 122Z" fill="#3b2416"/>'+[36,48,60,74,88,102].map(y=>'<circle cx="69" cy="'+y+'" r="2.6" fill="none" stroke="#cfd5db" stroke-width="1.6"/>').join('')+'<path d="M74 42 h5 M74 66 h5 M74 96 h5" stroke="#cfd5db" stroke-width="2"/>',
+ fagott:()=>'<rect x="58" y="4" width="18" height="134" rx="5" fill="#9b5a25" stroke="'+WS+'" stroke-width="1.5"/><rect x="74" y="60" width="12" height="78" rx="4" fill="#8a4c1c" stroke="'+WS+'" stroke-width="1.2"/><path d="M60 64 C40 62 34 50 22 46" fill="none" stroke="'+SF+'" stroke-width="3.5"/><path d="M22 46 l-8 -3" stroke="#c8a46a" stroke-width="3"/>'+[80,92,104,116].map(y=>'<circle cx="67" cy="'+y+'" r="2.6" fill="none" stroke="#cfd5db" stroke-width="1.6"/>').join(''),
+ saxophon:()=>'<path d="M64 26 L64 104 Q64 128 84 128 Q100 128 100 106 L100 92" fill="none" stroke="'+BF+'" stroke-width="16" stroke-linecap="round"/><path d="M90 92 L110 92 L106 80 L94 80Z" fill="'+BF+'" stroke="'+BS+'" stroke-width="1.5"/><ellipse cx="100" cy="80" rx="12" ry="4" fill="#7a5c10"/><path d="M64 28 Q62 10 46 12 L36 16" fill="none" stroke="'+BF+'" stroke-width="5"/><path d="M36 16 l-8 3" stroke="#222" stroke-width="5"/>'+[44,58,72,86,100].map(y=>'<circle cx="64" cy="'+y+'" r="4" fill="#fff6d8" stroke="'+BS+'" stroke-width="1.2"/>').join(''),
+ trompete:()=>'<path d="M14 72 h6 M20 70 h60 v8 h-60" fill="'+BF+'" stroke="'+BS+'" stroke-width="1.5"/><path d="M80 66 L122 48 L122 100 L80 82Z" fill="'+BF+'" stroke="'+BS+'" stroke-width="2"/><ellipse cx="122" cy="74" rx="6" ry="26" fill="#d9a92a" stroke="'+BS+'" stroke-width="2"/><rect x="30" y="80" width="56" height="16" rx="8" fill="none" stroke="'+BF+'" stroke-width="5"/>'+[44,56,68].map(x=>'<rect x="'+(x-4)+'" y="52" width="8" height="36" rx="2" fill="'+BF+'" stroke="'+BS+'" stroke-width="1.2"/><circle cx="'+x+'" cy="50" r="5" fill="#fff6d8" stroke="'+BS+'" stroke-width="1.2"/>').join('')+'<path d="M8 72 h8" stroke="#888" stroke-width="5"/>',
+ posaune:()=>'<path d="M16 76 H112 M16 92 H112" stroke="'+BF+'" stroke-width="5"/><path d="M112 76 Q124 84 112 92" fill="none" stroke="'+BF+'" stroke-width="5"/><path d="M16 76 L16 50 H76" fill="none" stroke="'+BF+'" stroke-width="5"/><path d="M76 44 L120 26 L120 76 L76 58Z" fill="'+BF+'" stroke="'+BS+'" stroke-width="2"/><ellipse cx="120" cy="51" rx="5" ry="25" fill="#d9a92a" stroke="'+BS+'" stroke-width="2"/><path d="M16 92 L16 100" stroke="'+BF+'" stroke-width="5"/><path d="M10 100 h12" stroke="#888" stroke-width="5"/><line x1="40" y1="70" x2="40" y2="98" stroke="'+BS+'" stroke-width="3"/>',
+ horn:()=>'<circle cx="60" cy="76" r="38" fill="none" stroke="'+BF+'" stroke-width="7"/><circle cx="60" cy="76" r="26" fill="none" stroke="'+BF+'" stroke-width="5"/><path d="M90 98 L126 120 L110 138 L84 104Z" fill="'+BF+'" stroke="'+BS+'" stroke-width="2"/><ellipse cx="118" cy="129" rx="18" ry="7" transform="rotate(-48 118 129)" fill="#d9a92a" stroke="'+BS+'" stroke-width="2"/>'+[48,60,72].map(x=>'<circle cx="'+x+'" cy="76" r="5" fill="#fff6d8" stroke="'+BS+'" stroke-width="1.5"/>').join('')+'<path d="M28 60 L12 52" stroke="#888" stroke-width="5"/>',
+ tuba:()=>'<path d="M56 136 Q36 136 36 112 L40 50" fill="none" stroke="'+BF+'" stroke-width="16"/><path d="M28 50 L20 12 H100 L72 50Z" fill="'+BF+'" stroke="'+BS+'" stroke-width="2"/><ellipse cx="60" cy="12" rx="40" ry="8" fill="#d9a92a" stroke="'+BS+'" stroke-width="2"/><path d="M56 136 Q84 136 84 110 V70" fill="none" stroke="'+BF+'" stroke-width="12"/>'+[64,76,88].map(y=>'<rect x="84" y="'+(y-4)+'" width="18" height="8" rx="2" fill="'+BF+'" stroke="'+BS+'" stroke-width="1.2"/><circle cx="106" cy="'+y+'" r="4" fill="#fff6d8" stroke="'+BS+'" stroke-width="1.2"/>').join(''),
+ pauke:()=>'<path d="M20 64 Q22 120 70 124 Q118 120 120 64Z" fill="#c77b3a" stroke="#7d4518" stroke-width="2"/><ellipse cx="70" cy="64" rx="50" ry="11" fill="#f3ead6" stroke="#7d4518" stroke-width="2"/><path d="M40 118 L34 140 M100 118 L106 140 M70 124 L70 140" stroke="#555" stroke-width="3"/><path d="M84 40 L104 58" stroke="#6b3a10" stroke-width="3"/><circle cx="82" cy="38" r="7" fill="#f3ead6" stroke="#999" stroke-width="1.5"/>',
+ trommel:()=>'<rect x="28" y="62" width="84" height="40" fill="#cf2e2e"/><ellipse cx="70" cy="102" rx="42" ry="10" fill="#a32020"/><path d="M28 64 L42 100 L56 64 L70 100 L84 64 L98 100 L112 64" fill="none" stroke="#fff" stroke-width="1.8"/><ellipse cx="70" cy="62" rx="42" ry="10" fill="#f6f2ea" stroke="#888" stroke-width="2"/><path d="M40 22 L82 58 M100 22 L60 58" stroke="'+WS+'" stroke-width="4" stroke-linecap="round"/>',
+ grossetrommel:()=>'<circle cx="64" cy="76" r="54" fill="#cf2e2e"/><circle cx="64" cy="76" r="46" fill="#f6f2ea" stroke="#888" stroke-width="2"/><path d="M120 30 L96 64" stroke="'+WS+'" stroke-width="4"/><circle cx="122" cy="26" r="10" fill="#eee" stroke="#999" stroke-width="2"/>',
+ becken:()=>'<ellipse cx="48" cy="72" rx="38" ry="12" transform="rotate(-20 48 72)" fill="#e5bf4a" stroke="#9a7412" stroke-width="2"/><ellipse cx="48" cy="72" rx="9" ry="4" transform="rotate(-20 48 72)" fill="#c99b22"/><ellipse cx="92" cy="76" rx="38" ry="12" transform="rotate(20 92 76)" fill="#e5bf4a" stroke="#9a7412" stroke-width="2"/><ellipse cx="92" cy="76" rx="9" ry="4" transform="rotate(20 92 76)" fill="#c99b22"/><path d="M60 48 Q70 36 80 48" fill="none" stroke="#9aa" stroke-width="2"/>',
+ triangel:()=>'<path d="M64 26 L110 118 H26 L56 46" fill="none" stroke="#9aa3ab" stroke-width="6" stroke-linejoin="round"/><path d="M64 26 V8" stroke="#c0392b" stroke-width="2"/><circle cx="64" cy="8" r="3" fill="#c0392b"/><path d="M96 34 L120 74" stroke="#9aa3ab" stroke-width="4" stroke-linecap="round"/>',
+ xylophon:()=>'<path d="M10 64 L130 82 M10 120 L130 104" stroke="#8a5a2a" stroke-width="5"/>'+[0,1,2,3,4,5,6,7].map(k=>{const x=16+k*14,h=58-k*5,c=92-k*.3;return '<rect x="'+x+'" y="'+(c-h/2)+'" width="11" height="'+h+'" rx="2" fill="'+['#d9a066','#cf9356','#c98b4f','#c3854a','#bd7f45','#b77940','#b1733b','#ab6d36'][k]+'" stroke="'+WS+'" stroke-width="1"/>';}).join('')+'<path d="M40 20 L56 52 M80 18 L76 52" stroke="'+WS+'" stroke-width="3"/><circle cx="38" cy="16" r="6" fill="#c0392b"/><circle cx="80" cy="14" r="6" fill="#c0392b"/>',
+ glockenspiel:()=>'<rect x="8" y="58" width="124" height="70" rx="6" fill="#5b3b25"/>'+[0,1,2,3,4,5,6,7].map(k=>{const x=14+k*15,h=56-k*4;return '<rect x="'+x+'" y="'+(93-h/2)+'" width="12" height="'+h+'" rx="2" fill="'+SF+'" stroke="'+SS+'" stroke-width="1.2"/>';}).join('')+'<path d="M50 12 L62 50 M96 12 L86 50" stroke="'+WS+'" stroke-width="3"/><circle cx="48" cy="9" r="6" fill="#2b6cb0"/><circle cx="97" cy="9" r="6" fill="#2b6cb0"/>',
+ rassel:()=>'<ellipse cx="46" cy="50" rx="22" ry="28" fill="#e8743b" stroke="#9c4116" stroke-width="2"/><path d="M38 40 q8 -8 16 0 M36 56 q10 -6 20 0" fill="none" stroke="#ffd36b" stroke-width="3"/><rect x="42" y="76" width="8" height="46" rx="3" fill="'+WF+'"/><ellipse cx="96" cy="56" rx="22" ry="28" fill="#3aa18a" stroke="#1e6b5b" stroke-width="2"/><path d="M88 46 q8 -8 16 0 M86 62 q10 -6 20 0" fill="none" stroke="#fff3a6" stroke-width="3"/><rect x="92" y="82" width="8" height="46" rx="3" fill="'+WF+'"/>',
+ klanghoelzer:()=>'<rect x="20" y="40" width="100" height="16" rx="8" transform="rotate(-25 70 48)" fill="#d9a066" stroke="'+WS+'" stroke-width="2"/><rect x="20" y="84" width="100" height="16" rx="8" transform="rotate(20 70 92)" fill="#c98b4f" stroke="'+WS+'" stroke-width="2"/>',
+ handtrommel:()=>'<rect x="18" y="64" width="104" height="22" fill="#c98b4f" stroke="'+WS+'" stroke-width="2"/><ellipse cx="70" cy="86" rx="52" ry="14" fill="#b77940" stroke="'+WS+'" stroke-width="2"/><ellipse cx="70" cy="64" rx="52" ry="14" fill="#f3ead6" stroke="'+WS+'" stroke-width="2"/>',
+ schellenkranz:()=>'<ellipse cx="70" cy="76" rx="54" ry="44" fill="none" stroke="#c98b4f" stroke-width="12"/>'+[0,1,2,3,4,5].map(k=>{const a=k*Math.PI/3+.3,x=70+54*Math.cos(a),y=76+44*Math.sin(a);return '<circle cx="'+(x-5)+'" cy="'+y+'" r="6" fill="#e5bf4a" stroke="#9a7412" stroke-width="1.5"/><circle cx="'+(x+5)+'" cy="'+y+'" r="6" fill="#e5bf4a" stroke="#9a7412" stroke-width="1.5"/>';}).join('')
+};
+function ins(k,cls){const w=(k==='cello'||k==='kontrabass')?150:140;return '<svg class="'+(cls||'ins')+'" viewBox="0 0 '+w+' 145" xmlns="http://www.w3.org/2000/svg" role="img">'+INSD[k]()+'</svg>';}
+/* Instrumentendaten: k, Name mit Artikel, Familie, Spielart, Orchestergruppe, Material (Schule) */
+const IN=[
+ {k:'geige',n:'die Geige',f:'Saiteninstrument',sp:'streichen',og:'Streicher'},
+ {k:'cello',n:'das Cello',f:'Saiteninstrument',sp:'streichen',og:'Streicher'},
+ {k:'kontrabass',n:'der Kontrabass',f:'Saiteninstrument',sp:'streichen',og:'Streicher'},
+ {k:'gitarre',n:'die Gitarre',f:'Saiteninstrument',sp:'zupfen'},
+ {k:'harfe',n:'die Harfe',f:'Saiteninstrument',sp:'zupfen'},
+ {k:'blockfloete',n:'die Blockflöte',f:'Blasinstrument',sp:'blasen'},
+ {k:'querfloete',n:'die Querflöte',f:'Blasinstrument',sp:'blasen',og:'Holzbläser'},
+ {k:'klarinette',n:'die Klarinette',f:'Blasinstrument',sp:'blasen',og:'Holzbläser'},
+ {k:'oboe',n:'die Oboe',f:'Blasinstrument',sp:'blasen',og:'Holzbläser'},
+ {k:'fagott',n:'das Fagott',f:'Blasinstrument',sp:'blasen',og:'Holzbläser'},
+ {k:'trompete',n:'die Trompete',f:'Blasinstrument',sp:'blasen',og:'Blechbläser'},
+ {k:'posaune',n:'die Posaune',f:'Blasinstrument',sp:'blasen',og:'Blechbläser'},
+ {k:'horn',n:'das Horn',f:'Blasinstrument',sp:'blasen',og:'Blechbläser'},
+ {k:'tuba',n:'die Tuba',f:'Blasinstrument',sp:'blasen',og:'Blechbläser'},
+ {k:'pauke',n:'die Pauke',f:'Schlaginstrument',sp:'schlagen',og:'Schlagwerk',m:'Fell'},
+ {k:'trommel',n:'die Trommel',f:'Schlaginstrument',sp:'schlagen',og:'Schlagwerk',m:'Fell'},
+ {k:'grossetrommel',n:'die große Trommel',f:'Schlaginstrument',sp:'schlagen',og:'Schlagwerk',m:'Fell'},
+ {k:'becken',n:'das Becken',f:'Schlaginstrument',sp:'schlagen',og:'Schlagwerk',m:'Metall'},
+ {k:'triangel',n:'der Triangel',f:'Schlaginstrument',sp:'schlagen',og:'Schlagwerk',m:'Metall'},
+ {k:'xylophon',n:'das Xylophon',f:'Schlaginstrument',sp:'schlagen',og:'Schlagwerk',m:'Holz'},
+ {k:'glockenspiel',n:'das Glockenspiel',f:'Schlaginstrument',sp:'schlagen',og:'Schlagwerk',m:'Metall'},
+ {k:'rassel',n:'die Rassel',f:'Schlaginstrument',sp:'schütteln',m:'Rassel'},
+ {k:'klanghoelzer',n:'die Klanghölzer',f:'Schlaginstrument',sp:'schlagen',m:'Holz'},
+ {k:'handtrommel',n:'die Handtrommel',f:'Schlaginstrument',sp:'schlagen',m:'Fell'},
+ {k:'schellenkranz',n:'der Schellenkranz',f:'Schlaginstrument',sp:'schütteln',m:'Metall'},
+ {k:'klavier',n:'das Klavier',f:'Tasteninstrument',sp:'Tasten drücken'},
+ {k:'orgel',n:'die Orgel',f:'Tasteninstrument',sp:'Tasten drücken'}];
+const IK=k=>IN.find(x=>x.k===k);
+const NM=x=>x.n.split(' ').slice(1).join(' ');
+const EASY=['geige','gitarre','harfe','blockfloete','trompete','pauke','trommel','triangel','xylophon','klavier','becken','rassel'];
+const MID=EASY.concat(['cello','kontrabass','querfloete','klarinette','posaune','tuba','glockenspiel','orgel','handtrommel','schellenkranz','klanghoelzer','horn']);
+const insOpt=list=>list.map(x=>({html:ins(x.k,'insopt'),val:x.k}));
+
+/* ---------- Orchester-Sitzplan ---------- */
+const OGRP=['Streicher','Holzbläser','Blechbläser','Schlagwerk'];
+const OCOL={Streicher:'#f2d4a8',Holzbläser:'#cfe6c4',Blechbläser:'#f6e39a',Schlagwerk:'#e3d3ef',Dirigent:'#fff'};
+function sector(r1,r2){const cx=210,cy=262;const a=(r,ang)=>[cx+r*Math.cos(ang),cy-r*Math.sin(ang)];const p1=a(r2,Math.PI*.04),p2=a(r2,Math.PI*.96),p3=a(r1,Math.PI*.96),p4=a(r1,Math.PI*.04);
+  return 'M'+p1.join(' ')+' A'+r2+' '+r2+' 0 0 0 '+p2.join(' ')+' L'+p3.join(' ')+' A'+r1+' '+r1+' 0 0 1 '+p4.join(' ')+'Z';}
+const OR={Streicher:[42,95],Holzbläser:[100,140],Blechbläser:[145,178],Schlagwerk:[183,206]};
+function orchSVG(map,colored,hl){/* map: Gruppe -> Nummer (oder null) */let s='<svg class="wsvg" viewBox="0 0 420 290" xmlns="http://www.w3.org/2000/svg"><rect width="420" height="290" rx="14" fill="#faf3e3"/>';
+  OGRP.forEach(g=>{const r=OR[g];s+='<path d="'+sector(r[0],r[1])+'" fill="'+(colored||hl===g?OCOL[g]:'#fff')+'" stroke="'+(hl===g?'#d97a12':'#a8854a')+'" stroke-width="'+(hl===g?5:2)+'"/>';
+    const lab=map&&map[g]!=null?map[g]:(colored?g:'');if(lab!==''){const y=262-(r[0]+r[1])/2;s+=typeof lab==='number'?'<circle cx="210" cy="'+y+'" r="15" fill="#6a3d9a"/><text x="210" y="'+(y+7)+'" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff" font-family="Arial">'+lab+'</text>':'<text x="210" y="'+(y+6)+'" text-anchor="middle" font-size="17" font-weight="bold" fill="#2b2b2b" font-family="Arial">'+lab+'</text>';}});
+  s+='<rect x="190" y="252" width="40" height="22" rx="4" fill="#8a6d3b"/><circle cx="210" cy="243" r="9" fill="#f3c9a8" stroke="#a7795a"/><path d="M219 240 L240 224" stroke="#2b2b2b" stroke-width="2.5"/>';
+  const d=map&&map.Dirigent!=null?map.Dirigent:(colored?'Dirigent':'');if(d!=='')s+=typeof d==='number'?'<circle cx="262" cy="262" r="15" fill="#6a3d9a"/><text x="262" y="269" text-anchor="middle" font-size="20" font-weight="bold" fill="#fff" font-family="Arial">'+d+'</text>':'<text x="250" y="270" font-size="15" font-weight="bold" fill="#2b2b2b" font-family="Arial">Dirigent</text>';
+  s+='<text x="210" y="286" text-anchor="middle" font-size="13" fill="#6b6250" font-family="Arial">vorne: Publikum</text>';
+  return s+'</svg>';}
+
+/* ---------- Wortspeicher an Nummern legen (custom) ---------- */
+function labelT(prompt,keys,draw,hint,legend){const nums=shuffle(keys.map((_,i)=>i+1));const map={};keys.forEach((k,i)=>map[k]=nums[i]);const byNum={};keys.forEach(k=>byNum[map[k]]=k);
+  return {prompt,pic:()=>draw(map),type:'custom',solution:Object.keys(byNum).sort((a,b)=>a-b).map(n=>n+' = '+byNum[n]).join(' · '),
+    mount(box){let sel=null;const put={};const chips=el('div','taps sm');const rows=el('div','lrows');
+      const words=shuffle(keys.slice());const cb={};
+      const draw2=()=>{words.forEach(w=>{cb[w].classList.toggle('on',sel===w);cb[w].classList.toggle('usedx',Object.values(put).includes(w));});
+        rows.querySelectorAll('.lslot').forEach(sl=>{const n=+sl.dataset.n;sl.innerHTML=put[n]||'&nbsp;';sl.classList.toggle('full',!!put[n]);});};
+      words.forEach(w=>{const b=el('button','tapb',w);b.onclick=()=>{if(Object.values(put).includes(w))return;sel=sel===w?null:w;draw2();};chips.appendChild(b);cb[w]=b;});
+      Object.keys(byNum).sort((a,b)=>a-b).forEach(n=>{const r=el('div','lrow','<span class="lnum">'+n+'</span>');const sl=el('button','lslot');sl.dataset.n=n;sl.onclick=()=>{if(put[n]){delete put[n];sl.classList.remove('bad');draw2();return;}if(sel){put[n]=sel;sel=null;sl.classList.remove('bad');draw2();}};r.appendChild(sl);rows.appendChild(r);});
+      box.appendChild(chips);box.appendChild(rows);box.appendChild(el('div','legend',legend||'Tippe ein Wort an und dann die passende Nummer.'));draw2();
+      return {check(){const ns=Object.keys(byNum);if(ns.some(n=>!put[n]))return {ok:false,hint:'Lege zuerst alle Wörter.'};let w=0;ns.forEach(n=>{const sl=rows.querySelector('.lslot[data-n="'+n+'"]');if(put[n]!==byNum[n]){w++;sl.classList.add('bad');delete put[n];}else{sl.classList.remove('bad');sl.classList.add('good');}});draw2();
+          return w?{ok:false,hint:(w===1?'Ein Wort ist':w+' Wörter sind')+' noch falsch. '+(hint||'')}:{ok:true};},
+        solve(){Object.keys(byNum).forEach(n=>put[n]=byNum[n]);sel=null;draw2();rows.querySelectorAll('.lslot').forEach(s=>{s.classList.remove('bad');s.classList.add('good');});}};}};}
+/* Notensystem mit Nummern */
+const SYSK=['der Violinschlüssel','die Notenlinie','der Zwischenraum','die Note','die Hilfslinie','der Taktstrich','der Schlussstrich'];
+function sysSVG(map){const m=(k,x,y,tx,ty)=>map[k]==null?'':'<line x1="'+x+'" y1="'+y+'" x2="'+tx+'" y2="'+ty+'" stroke="#d97a12" stroke-width="2"/><circle cx="'+tx+'" cy="'+ty+'" r="12" fill="#6a3d9a"/><text x="'+tx+'" y="'+(ty+6)+'" text-anchor="middle" font-size="16" font-weight="bold" fill="#fff" font-family="Arial">'+map[k]+'</text>';
+  let s='<svg class="wsvg" viewBox="0 0 470 175" xmlns="http://www.w3.org/2000/svg"><g transform="translate(0,20)">'+lines(6,456)+clef(10)+noteSVG(1,110,85,true)+noteSVG(2,160,77.5,true)+'<line x1="190" x2="222" y1="115" y2="115" stroke="'+INK+'" stroke-width="1.8"/>'+noteSVG(1,206,115,true)+
+    '<line x1="250" x2="250" y1="40" y2="100" stroke="'+INK+'" stroke-width="2"/>'+noteSVG(4,300,92.5,true)+noteSVG(2,360,70,false)+'<line x1="440" x2="440" y1="40" y2="100" stroke="'+INK+'" stroke-width="2"/><rect x="446" y="40" width="6" height="60" fill="'+INK+'"/>';
+  if(map['die Notenlinie']!=null)s+='<line x1="380" x2="430" y1="40" y2="40" stroke="#d97a12" stroke-width="4"/>';if(map['der Zwischenraum']!=null)s+='<rect x="380" y="86" width="50" height="13" fill="#ffe27a" opacity=".8"/>';s+=m('der Violinschlüssel',30,40,30,4)+m('die Notenlinie',405,40,405,4)+m('der Zwischenraum',405,99,405,140)+m('die Note',110,92,110,140)+m('die Hilfslinie',190,115,170,140)+m('der Taktstrich',250,100,250,140)+m('der Schlussstrich',449,100,449,140);
+  return s+'</g></svg>';}
+
+/* ---------- Rhythmus bauen (custom) ---------- */
+const RHY=[{t:'Benutze nur <b>Viertelnoten</b>.',ok:a=>a.every(v=>v===1),ex:[1,1,1,1]},
+ {t:'Benutze <b>eine halbe Note</b> und <b>Viertelnoten</b>.',ok:a=>a.filter(v=>v===2).length===1&&a.every(v=>v===2||v===1),ex:[2,1,1]},
+ {t:'Benutze <b>zwei halbe Noten</b>.',ok:a=>a.length===2&&a.every(v=>v===2),ex:[2,2]},
+ {t:'Benutze <b>eine ganze Note</b>.',ok:a=>a.length===1&&a[0]===4,ex:[4]},
+ {t:'Benutze <b>zwei Achtelnoten</b> (Ti-Ti) und Viertelnoten.',ok:a=>a.includes('p')&&a.every(v=>v==='p'||v===1),ex:[1,'p',1,1]},
+ {t:'Benutze eine <b>halbe Note</b> und <b>zwei Achtelnoten</b> (Ti-Ti).',ok:a=>a.filter(v=>v===2).length===1&&a.includes('p'),ex:[2,'p',1]},
+ {t:'Baue einen <b>eigenen Takt</b>. Nimm mindestens 3 verschiedene Notenwerte.',ok:a=>new Set(a).size>=3,ex:[2,1,'p']}];
+function rhyT(lv){const r=uniq(()=>pick(lv===2?RHY:lv===1?RHY.slice(0,6):RHY.slice(0,4)));
+  return {prompt:'Baue einen Takt mit <b>4 Schlägen</b>. '+r.t,type:'custom',solution:r.ex.map(v=>v==='p'?'Ti-Ti':SILBE[v]).join(' · '),
+    mount(box){let a=[];const view=el('div','rview');const info=el('div','legend');const btns=el('div','opts');
+      const sum=()=>a.reduce((s,v)=>s+beatsOf(v),0);
+      const draw=()=>{view.innerHTML=a.length?barSVG(a):'<div class="empty">Tippe unten auf die Noten.</div>';const r=4-sum();info.innerHTML=r>0?'Es fehlen noch <b>'+r+'</b> '+(r===1?'Schlag.':'Schläge.'):'Der Takt ist voll. Hör ihn dir an und prüfe!';};
+      [[4,noteBox(4,'mini')],[2,noteBox(2,'mini')],[1,noteBox(1,'mini')],['p','<svg class="mini" viewBox="0 0 80 100">'+pairSVG(20,74)+'</svg>']].forEach(o=>{const b=el('button','opt rbtn',o[1]+'<small>'+(o[0]==='p'?'Ti-Ti':SILBE[o[0]])+'</small>');b.onclick=()=>{if(sum()+beatsOf(o[0])>4){info.innerHTML='Das passt nicht mehr in den Takt!';return;}a.push(o[0]);draw();};btns.appendChild(b);});
+      const ctl=el('div','opts');const un=el('button','plain','↩ zurück');un.onclick=()=>{a.pop();draw();};const pl=el('button','listen','🔊 Anhören');pl.onclick=()=>{if(a.length)playBar(a);};ctl.appendChild(un);ctl.appendChild(pl);
+      box.appendChild(view);box.appendChild(info);box.appendChild(btns);box.appendChild(ctl);draw();
+      return {check(){if(sum()<4)return {ok:false,hint:'Es fehlen noch '+(4-sum())+(4-sum()===1?' Schlag.':' Schläge.')};if(!r.ok(a)){return {ok:false,hint:'Der Takt hat 4 Schläge, aber lies die Aufgabe noch einmal genau.'};}return {ok:true};},solve(){a=r.ex.slice();draw();}};}};}
+
+/* ---------- Komponisten ---------- */
+const KP=[
+ {k:'Bach',n:'Johann Sebastian Bach',e:'⛪',g:1685,t:1750,land:'Deutschland',ort:'Eisenach und Leipzig',inst:'die Orgel',w:['Toccata und Fuge d-Moll','das Weihnachtsoratorium'],
+  h:['Ich wurde 1685 in Eisenach geboren.','Ich spielte wunderbar Orgel.','Ich war Kantor an der Thomaskirche in Leipzig.','Ich hatte 20 Kinder.','Von mir ist das Weihnachtsoratorium.']},
+ {k:'Händel',n:'Georg Friedrich Händel',e:'🌊',g:1685,t:1759,land:'Deutschland und England',ort:'Halle und London',inst:'die Orgel und das Cembalo',w:['die Wassermusik','der Messias mit dem Halleluja'],
+  h:['Ich wurde 1685 in Halle geboren.','Ich zog nach London in England.','Ich schrieb Musik für den König auf einem Schiff.','Von mir ist die Wassermusik.','Mein berühmtester Chor heißt „Halleluja“.']},
+ {k:'Vivaldi',n:'Antonio Vivaldi',e:'🍂',g:1678,t:1741,land:'Italien',ort:'Venedig',inst:'die Geige',w:['Die vier Jahreszeiten'],
+  h:['Ich lebte in Venedig in Italien.','Ich war ein toller Geiger.','Wegen meiner roten Haare nannte man mich den „roten Priester“.','Ich habe Frühling, Sommer, Herbst und Winter in Musik verwandelt.','Von mir sind Die vier Jahreszeiten.']},
+ {k:'Haydn',n:'Joseph Haydn',e:'🥁',g:1732,t:1809,land:'Österreich',ort:'Wien',inst:'das Klavier',w:['die Sinfonie mit dem Paukenschlag'],
+  h:['Ich lebte in Österreich.','Ich schrieb über 100 Sinfonien.','Man nennt mich den „Vater der Sinfonie“.','In einer Sinfonie weckt ein lauter Paukenschlag die Leute auf.','Meine Melodie ist heute die Melodie der deutschen Nationalhymne.']},
+ {k:'Mozart',n:'Wolfgang Amadeus Mozart',e:'👦',g:1756,t:1791,land:'Österreich',ort:'Salzburg und Wien',inst:'das Klavier und die Geige',w:['Eine kleine Nachtmusik','Die Zauberflöte','der Türkische Marsch'],
+  h:['Ich wurde 1756 in Salzburg geboren.','Ich war ein Wunderkind.','Schon mit 5 Jahren schrieb ich kleine Musikstücke.','Mit meiner Schwester Nannerl reiste ich durch Europa.','Von mir sind Eine kleine Nachtmusik und Die Zauberflöte.']},
+ {k:'Beethoven',n:'Ludwig van Beethoven',e:'🎼',g:1770,t:1827,land:'Deutschland und Österreich',ort:'Bonn und Wien',inst:'das Klavier',w:['Für Elise','die Ode an die Freude','die Schicksalssinfonie'],
+  h:['Ich wurde 1770 in Bonn geboren.','Später lebte ich in Wien.','Ich wurde taub und schrieb trotzdem weiter Musik.','Meine Ode an die Freude ist heute die Hymne von Europa.','Von mir ist das Klavierstück Für Elise.']},
+ {k:'Clara Schumann',n:'Clara Schumann',e:'🎹',g:1819,t:1896,land:'Deutschland',ort:'Leipzig und Frankfurt',inst:'das Klavier',w:['ein Klavierkonzert','viele Lieder'],
+  h:['Ich wurde 1819 in Leipzig geboren.','Schon als Kind war ich eine berühmte Pianistin.','Ich war eine der ersten bekannten Komponistinnen.','Ich unterrichtete in Frankfurt am Main Klavier.','Mein Bild war auf dem 100-Mark-Schein.']},
+ {k:'Tschaikowsky',n:'Peter Tschaikowsky',e:'🎄',g:1840,t:1893,land:'Russland',ort:'Sankt Petersburg',inst:'das Klavier',w:['Der Nussknacker','Schwanensee'],
+  h:['Ich lebte in Russland.','Ich schrieb Musik für Ballett, also zum Tanzen.','In meinem Ballett kämpft ein Nussknacker gegen den Mäusekönig.','Von mir ist auch Schwanensee.','Von mir ist der Tanz der Zuckerfee.']},
+ {k:'Saint-Saëns',n:'Camille Saint-Saëns',e:'🦁',g:1835,t:1921,land:'Frankreich',ort:'Paris',inst:'das Klavier und die Orgel',w:['Der Karneval der Tiere'],
+  h:['Ich lebte in Paris in Frankreich.','Ich war als Kind ein Wunderkind am Klavier.','Ich ließ in meiner Musik Tiere auftreten.','Bei mir tanzt sogar ein Elefant.','Von mir ist Der Karneval der Tiere.']},
+ {k:'Prokofjew',n:'Sergej Prokofjew',e:'🐺',g:1891,t:1953,land:'Russland',ort:'Moskau',inst:'das Klavier',w:['Peter und der Wolf'],
+  h:['Ich war ein russischer Komponist.','Ich schrieb ein Märchen mit Musik für Kinder.','Jede Figur hat bei mir ein eigenes Instrument.','Der Vogel ist die Querflöte, der Wolf sind die Hörner.','Von mir ist Peter und der Wolf.']},
+ {k:'Grieg',n:'Edvard Grieg',e:'⛰️',g:1843,t:1907,land:'Norwegen',ort:'Bergen',inst:'das Klavier',w:['In der Halle des Bergkönigs','Morgenstimmung'],
+  h:['Ich lebte in Norwegen.','Ich schrieb Musik zu einem Theaterstück über Peer Gynt.','Bei mir wird die Musik immer schneller und lauter, wenn die Trolle kommen.','Von mir ist In der Halle des Bergkönigs.','Von mir ist auch die Morgenstimmung.']},
+ {k:'Humperdinck',n:'Engelbert Humperdinck',e:'🍬',g:1854,t:1921,land:'Deutschland',ort:'Siegburg und Frankfurt',inst:'das Klavier',w:['Hänsel und Gretel'],
+  h:['Ich wurde 1854 in Siegburg geboren.','Ich lebte einige Jahre in Frankfurt am Main.','Ich machte aus einem Märchen der Brüder Grimm eine Oper.','In meiner Oper gibt es ein Knusperhäuschen.','Von mir ist die Oper Hänsel und Gretel.']}];
+const KN=KP.map(x=>x.k);
+const KPk=k=>KP.find(x=>x.k===k);
+/* ---------- Musikstücke ---------- */
+const STK=[['Eine kleine Nachtmusik','Mozart'],['Die Zauberflöte','Mozart'],['Der Türkische Marsch','Mozart'],['Für Elise','Beethoven'],['Ode an die Freude','Beethoven'],['Die Schicksalssinfonie','Beethoven'],
+ ['Die vier Jahreszeiten','Vivaldi'],['Toccata und Fuge d-Moll','Bach'],['Das Weihnachtsoratorium','Bach'],['Die Wassermusik','Händel'],['Das Halleluja','Händel'],['Sinfonie mit dem Paukenschlag','Haydn'],
+ ['Der Nussknacker','Tschaikowsky'],['Schwanensee','Tschaikowsky'],['Der Karneval der Tiere','Saint-Saëns'],['Peter und der Wolf','Prokofjew'],['In der Halle des Bergkönigs','Grieg'],['Morgenstimmung','Grieg'],['Hänsel und Gretel','Humperdinck']];
+/* Melodien (eigene Spieluhr-Fassung der Anfänge) */
+const MEL=[
+ {n:'Ode an die Freude',k:'Beethoven',bpm:120,m:[['E4',1],['E4',1],['F4',1],['G4',1],['G4',1],['F4',1],['E4',1],['D4',1],['C4',1],['C4',1],['D4',1],['E4',1],['E4',1.5],['D4',.5],['D4',2]]},
+ {n:'Für Elise',k:'Beethoven',bpm:132,m:[['E5',.5],['D#5',.5],['E5',.5],['D#5',.5],['E5',.5],['B4',.5],['D5',.5],['C5',.5],['A4',1.5],['r',.5],['C4',.5],['E4',.5],['A4',.5],['B4',1.5],['r',.5],['E4',.5],['G#4',.5],['B4',.5],['C5',1.5]]},
+ {n:'Eine kleine Nachtmusik',k:'Mozart',bpm:120,m:[['G4',1],['r',.5],['D4',.5],['G4',1],['r',.5],['D4',.5],['G4',.5],['D4',.5],['G4',.5],['B4',.5],['D5',2],['C5',1],['r',.5],['A4',.5],['C5',1],['r',.5],['A4',.5],['C5',.5],['A4',.5],['F#4',.5],['A4',.5],['D4',2]]},
+ {n:'Der Türkische Marsch',k:'Mozart',bpm:110,m:[['B4',.25],['A4',.25],['G#4',.25],['A4',.25],['C5',1],['D5',.25],['C5',.25],['B4',.25],['C5',.25],['E5',1],['F5',.25],['E5',.25],['D#5',.25],['E5',.25],['B5',.25],['A5',.25],['G#5',.25],['A5',.25],['B5',.25],['A5',.25],['G#5',.25],['A5',.25],['C6',1.5]]},
+ {n:'In der Halle des Bergkönigs',k:'Grieg',bpm:112,type:'square',vol:.16,m:[['B3',.5],['C#4',.5],['D4',.5],['E4',.5],['F#4',.5],['D4',.5],['F#4',1],['F4',.5],['C#4',.5],['F4',1],['E4',.5],['C4',.5],['E4',1],['B3',.5],['C#4',.5],['D4',.5],['E4',.5],['F#4',.5],['D4',.5],['F#4',.5],['B4',.5],['A4',.5],['F#4',.5],['D4',.5],['F#4',.5],['A4',2]]},
+ {n:'Morgenstimmung',k:'Grieg',bpm:100,m:[['G4',1],['E4',.5],['D4',.5],['C4',.5],['D4',.5],['E4',.5],['G4',1],['E4',.5],['D4',.5],['C4',.5],['D4',.5],['E4',.5],['D4',.5],['E4',.5],['G4',.5],['E4',.5],['G4',.5],['A4',.5],['E4',.5],['A4',.5],['G4',.5],['E4',.5],['D4',.5],['C4',2]]},
+ {n:'Die Schicksalssinfonie',k:'Beethoven',bpm:108,type:'sawtooth',vol:.13,m:[['r',.5],['G4',.5],['G4',.5],['G4',.5],['Eb4',3],['r',.5],['F4',.5],['F4',.5],['F4',.5],['D4',3.5]]},
+ {n:'Sinfonie mit dem Paukenschlag',k:'Haydn',bpm:120,m:[['C4',1,.22],['C4',1,.22],['E4',1,.22],['E4',1,.22],['G4',1,.22],['G4',1,.22],['E4',2,.22],['F4',1,.12],['F4',1,.12],['D4',1,.1],['D4',1,.1],['B3',1,.08],['B3',1,.08],['G3',1,.06],['chord',['G2','G3','B3','D4','G4'],2,.45]]},
+ {n:'Die vier Jahreszeiten',k:'Vivaldi',bpm:100,m:[['E4',.5],['G#4',.5],['G#4',.5],['G#4',.5],['F#4',.25],['E4',.25],['B4',1.5],['B4',.25],['A4',.25],['G#4',.5],['G#4',.5],['G#4',.5],['F#4',.25],['E4',.25],['B4',1.5]]},
+ {n:'Toccata und Fuge d-Moll',k:'Bach',bpm:60,type:'square',vol:.13,m:[['A4',.25],['G4',.25],['A4',1.5],['r',.5],['G4',.25],['F4',.25],['E4',.25],['D4',.25],['C#4',.5],['D4',2]]}];
+/* Peter und der Wolf */
+const PW=[['der Vogel','🐦','die Querflöte','querfloete'],['die Ente','🦆','die Oboe','oboe'],['die Katze','🐈','die Klarinette','klarinette'],['der Großvater','👴','das Fagott','fagott'],['der Wolf','🐺','die Hörner','horn'],['Peter','👦','die Streicher','geige'],['die Jäger','🎯','die Pauken und die große Trommel','pauke']];
+/* Karneval der Tiere */
+const KDT=[['der Elefant','🐘','der Kontrabass','kontrabass','tief und schwer'],['der Schwan','🦢','das Cello','cello','ruhig und schön'],['der Kuckuck','🐦','die Klarinette','klarinette','ruft immer wieder „Kuckuck“'],['die Vögel','🕊️','die Querflöte','querfloete','zwitschern hoch und schnell'],['die Fossilien (Knochen)','🦴','das Xylophon','xylophon','klappern wie Knochen'],['die Kängurus','🦘','das Klavier','klavier','hüpfen hin und her'],['der Löwe','🦁','das Klavier und die Streicher','klavier','brüllt mit tiefen Tönen']];
+
+/* ---------- Aufgaben: Instrumente ---------- */
+function insTask(lv,i){const pool=(lv===0?EASY:MID).map(IK);const f=i%3;const x=uniq(()=>pick(pool));
+  if(f===0||lv===0&&f===2)return {prompt:'Wie heißt dieses Instrument?',pic:()=>ins(x.k),type:'choice',optCls:'word2',options:O(mix(x.n,pool.map(y=>y.n),lv===0?3:4)),ans:x.n,hint:()=>'Schau dir die Form genau an.'};
+  if(f===1){const opts=mix(x,pool.filter(y=>y.f!==x.f||lv>0),lv===0?3:4);return {prompt:'Wo ist <b>'+x.n+'</b>?',type:'choice',optCls:'insopt',options:insOpt(opts),ans:x.k,hint:()=>'Schau in die Merkhilfe.',after:x.n};}
+  const R2=[['Ich habe 6 Saiten und ein rundes Loch. Man zupft mich.','die Gitarre'],['Ich habe viele Saiten und bin so groß wie ein Mensch. Man zupft mich.','die Harfe'],['Ich habe schwarze und weiße Tasten.','das Klavier'],['Ich bin aus Metall, habe drei Ecken und klinge hell.','der Triangel'],['Ich bin aus Holz und habe Löcher. Man bläst mich. Viele Kinder lernen mich in der Schule.','die Blockflöte'],['Ich bin das größte Streichinstrument und klinge sehr tief.','der Kontrabass'],['Ich bin aus Blech und habe drei Ventile. Ich klinge hell und strahlend.','die Trompete'],['Ich habe einen Zug, den man hin und her schiebt.','die Posaune'],['Ich bin ein großer Kessel mit Fell.','die Pauke'],['Ich bin aus Silber, man hält mich quer zum Mund.','die Querflöte'],['Mein Blech ist rund gewickelt wie eine Schnecke.','das Horn'],['Ich habe viele Pfeifen und stehe oft in der Kirche.','die Orgel']];
+  const q=uniq(()=>pick(R2));return {prompt:'Wer bin ich?',pic:()=>sent(q[0],'🔎'),type:'choice',optCls:'word2',options:O(mix(q[1],R2.map(r=>r[1]),4)),ans:q[1],hint:()=>'Lies die Tipps genau.'};}
+const FAM=['Saiteninstrument','Blasinstrument','Schlaginstrument','Tasteninstrument'];
+function famTask(lv,i){const pool=(lv===0?EASY:MID).map(IK);const f=i%3;
+  if(f===0){const x=uniq(()=>pick(pool));return {prompt:'Zu welcher Familie gehört <b>'+x.n+'</b>?',pic:()=>ins(x.k),type:'choice',optCls:'word2',options:O(lv===0?FAM.slice(0,3).concat(x.f==='Tasteninstrument'?[]:[]).concat(x.f==='Tasteninstrument'?['Tasteninstrument']:[]):FAM),ans:x.f,hint:()=>'Hat es Saiten? Bläst man hinein? Schlägt man darauf? Hat es Tasten?'};}
+  if(f===1){const fam=pick(FAM.slice(0,3));const ok=pool.filter(x=>x.f===fam),no=pool.filter(x=>x.f!==fam);return tapT('Tippe alle <b>'+fam.replace('instrument','instrumente')+'</b> an.',ok.map(x=>NM(x)),no.map(x=>NM(x)),lv===0?5:lv===1?6:8,lv===0?2:3,'Die '+fam.replace('instrument','instrumente')+': '+ok.map(x=>NM(x)).join(', '));}
+  return yn(lv===0?[['Die Gitarre ist ein Saiteninstrument.',0],['Die Trompete ist ein Schlaginstrument.',1],['Die Trommel ist ein Schlaginstrument.',0],['Das Klavier hat Tasten.',0],['Die Blockflöte hat Saiten.',1]]:
+    lv===1?[['Die Harfe ist ein Saiteninstrument.',0],['Die Tuba ist ein Blasinstrument.',0],['Das Xylophon ist ein Blasinstrument.',1],['Die Orgel ist ein Tasteninstrument.',0],['Das Cello ist ein Schlaginstrument.',1]]:
+    [['Bei der Orgel strömt Luft durch Pfeifen.',0],['Im Klavier schlagen kleine Hämmer auf Saiten.',0],['Der Triangel ist ein Saiteninstrument.',1],['Die Klarinette ist ein Blasinstrument.',0],['Die Pauke hat Saiten.',1]],'🎵');}
+const SPIEL=['streichen','zupfen','blasen','schlagen'];
+function tonTask(lv,i){const f=i%3;
+  if(f===0){const pool=(lv===0?EASY:MID).map(IK).filter(x=>SPIEL.includes(x.sp));const x=uniq(()=>pick(pool));return {prompt:'Wie spielt man <b>'+x.n+'</b>?',pic:()=>ins(x.k),type:'choice',optCls:'word2',options:O(lv===0?mix(x.sp,SPIEL,3):SPIEL),ans:x.sp,hint:()=>'streichen mit dem Bogen · zupfen mit den Fingern · blasen mit dem Mund · schlagen mit der Hand oder einem Schlägel'};}
+  if(f===1)return qa(lv===0?[['Womit streicht man über die Saiten der Geige?','mit dem Bogen',['mit dem Löffel','mit dem Fuß']],['Womit zupft man die Gitarre?','mit den Fingern',['mit dem Bogen','mit dem Mund']],['Womit spielt man die Trompete?','mit dem Mund',['mit den Füßen','mit einem Bogen']]]:
+    lv===1?[['Was passiert, wenn ein Instrument klingt?','Etwas schwingt hin und her.',['Es wird warm.','Es wird nass.']],['Was schwingt bei der Gitarre?','die Saiten',['das Loch','der Gurt']],['Was schwingt bei der Trommel?','das Fell',['die Stöcke','der Boden']],['Was schwingt bei der Flöte?','die Luft in der Flöte',['das Holz','die Finger']]]:
+    [['Wie nennt man das schnelle Hin- und Herbewegen, das einen Ton macht?','Schwingung',['Spiegelung','Verdunstung']],['Warum hat die Gitarre ein Loch im Bauch?','Der Klang wird im Bauch lauter.',['Damit man hineinschauen kann.','Damit sie leichter ist.']],['Was passiert mit dem Ton, wenn man eine Saite kürzer drückt?','Er wird höher.',['Er wird tiefer.','Er wird leiser.']],['Wie entsteht der Ton im Klavier?','Ein Hammer schlägt auf eine Saite.',['Luft strömt durch Pfeifen.','Man zupft mit dem Finger.']]],'🎶',lv===0?2:3);
+  return yn([['Bei allen Instrumenten schwingt etwas.',0],['Wenn man die Saite festhält, hört der Ton auf.',0],['Eine Rassel schüttelt man.',0],['Die Harfe streicht man mit dem Bogen.',1],['Die Posaune zupft man.',1],['Die Trommel bläst man.',1]],'🎵');}
+const ORFF=IN.filter(x=>x.m);
+function orffTask(lv,i){const f=i%3;const pool=lv===0?ORFF.filter(x=>['triangel','xylophon','rassel','klanghoelzer','handtrommel','glockenspiel','schellenkranz','becken'].includes(x.k)):ORFF;
+  if(f===0){const x=uniq(()=>pick(pool));return lv===0?{prompt:'Wie heißt dieses Instrument?',pic:()=>ins(x.k),type:'choice',optCls:'word2',options:O(mix(x.n,pool.map(y=>y.n),3)),ans:x.n,hint:()=>'Diese Instrumente haben wir in der Schule.'}:
+    {prompt:'Woraus klingt <b>'+x.n+'</b>?',pic:()=>ins(x.k),type:'choice',optCls:'word2',options:O(['Holz','Metall','Fell','Rassel']),ans:x.m,hint:()=>'Holz klingt trocken, Metall klingt hell und lange, Fell brummt, eine Rassel raschelt.'};}
+  if(f===1){const m=pick(lv===0?['Metall','Holz','Fell']:['Metall','Holz','Fell']);const ok=ORFF.filter(x=>x.m===m),no=ORFF.filter(x=>x.m!==m);return tapT('Tippe alle Instrumente aus <b>'+m+'</b> an.',ok.map(x=>NM(x)),no.map(x=>NM(x)),lv===0?4:6,Math.min(ok.length,lv===0?2:3),'Aus '+m+': '+ok.map(x=>NM(x)).join(', '));}
+  return qa(lv===0?[['Welches Instrument klingt lange nach?','der Triangel',['die Klanghölzer','die Rassel']],['Was macht man mit der Rassel?','schütteln',['zupfen','blasen']]]:
+    [['Was klingt länger nach?','das Glockenspiel',['die Klanghölzer','die Handtrommel']],['Wie spielt man leise auf dem Triangel?','sanft anschlagen',['kräftig schlagen','hineinblasen']],['Wie stoppt man den Klang vom Triangel?','mit der Hand festhalten',['laut rufen','schneller schlagen']],['Welche Platte am Xylophon klingt tiefer?','die lange Platte',['die kurze Platte','die rote Platte']]],'🥁',lv===0?2:3);}
+/* Hoch und tief (Hören) */
+function hochTask(lv,i){const f=i%3;
+  if(f===0){const gap=lv===0?12:lv===1?5:2;const a=pick(['C4','D4','E4','F4','G4']);const b=Math.random()<.5;const f1=fq(a),f2=f1*Math.pow(2,(b?gap:-gap)/12);
+    const play=()=>{stopAll();tone(f1,0,.8,.3);tone(f2,1,.8,.3);};return {prompt:'Hör zu: Ist der <b>zweite Ton</b> höher oder tiefer?',play,pic:()=>emo('🎵 ➜ 🎵'),type:'choice',optCls:'word2',options:O(['höher ⬆️','tiefer ⬇️']),ans:b?'höher ⬆️':'tiefer ⬇️',hint:()=>'Drücke noch einmal auf „Anhören“ und singe die Töne nach.'};}
+  if(f===1){const up=Math.random()<.5;const sc=['C4','D4','E4','F4','G4','A4','B4','C5'];const m=(up?sc:sc.slice().reverse()).slice(0,lv===0?8:5).map(n=>[n,.5]);
+    return {prompt:'Hör zu: Steigt die Melodie oder fällt sie?',play:()=>playMel(m,120),pic:()=>emo('🎶'),type:'choice',optCls:'word2',options:O(['steigt ⬆️','fällt ⬇️']),ans:up?'steigt ⬆️':'fällt ⬇️',hint:()=>'Steigt: Die Töne werden höher. Fällt: Die Töne werden tiefer.'};}
+  const pairs=[['geige','kontrabass'],['trompete','tuba'],['querfloete','fagott'],['triangel','pauke'],['glockenspiel','grossetrommel']];const p=uniq(()=>pick(pairs));const w=pick(['tiefer','höher']);const ans=w==='tiefer'?p[1]:p[0];
+  return {prompt:'Welches Instrument klingt <b>'+w+'</b>?',type:'choice',optCls:'insopt',options:insOpt(shuffle(p.map(IK))),ans,hint:()=>'Große Instrumente klingen tief, kleine Instrumente klingen hoch.',after:IK(ans).n};}
+
+/* ---------- Aufgaben: Noten ---------- */
+function sysTask(lv,i){const f=i%3;
+  if(f===0){const keys=lv===0?shuffle(SYSK.slice(0,4)).slice(0,3):lv===1?shuffle(SYSK.slice(0,6)).slice(0,4):shuffle(SYSK.slice()).slice(0,6);return labelT('Lege die Wörter an die richtige Nummer.',keys,sysSVG,'Schau in die Merkhilfe.');}
+  if(f===1)return qa(lv===0?[['Wie viele Linien hat das Notensystem?','5',['3','10']],['Wie heißt das Zeichen am Anfang?','der Violinschlüssel',['der Hausschlüssel','die Note']],['Wo stehen die Noten?','auf den Linien und in den Zwischenräumen',['nur über den Linien','unter dem Blatt']]]:
+    [['Wie viele Linien hat das Notensystem?','5',['4','6']],['Was trennt die Takte voneinander?','der Taktstrich',['der Schlussstrich','die Hilfslinie']],['Was zeigt das Ende eines Musikstücks?','der Schlussstrich',['der Taktstrich','der Violinschlüssel']],['Wofür braucht man eine Hilfslinie?','für Noten unter oder über dem Notensystem',['zum Unterstreichen','für die Pausen']],['Wie zählt man die Notenlinien?','von unten nach oben',['von oben nach unten','von links nach rechts']]],'🎼',3);
+  const x=pick(NOTE_ORDER.slice(1,7).concat(['f','a','e','g']));const on=['e','g','h'].includes(x);return {prompt:'Liegt die Note <b>auf einer Linie</b> oder <b>im Zwischenraum</b>?',pic:()=>staffSVG([x]),type:'choice',optCls:'word2',options:O(['auf einer Linie','im Zwischenraum']),ans:on?'auf einer Linie':'im Zwischenraum',hint:()=>'Geht die Linie mitten durch den Notenkopf? Dann liegt die Note auf der Linie.'};}
+function wertTask(lv,i){const f=i%3;
+  if(lv===0){const v=pick([4,2,1]);
+    if(f===0)return {prompt:'Wie viele Schläge klingt diese Note?',play:()=>playBar([v]),pic:()=>noteBox(v),type:'choice',optCls:'let',options:O(['1','2','4']),ans:SCHLAG[v],hint:()=>'Hohl ohne Hals: 4 · hohl mit Hals: 2 · ausgemalt mit Hals: 1',after:NAMEN[v]+' = '+SCHLAG[v]+(v===1?' Schlag':' Schläge')};
+    if(f===1)return {prompt:'Wo ist <b>'+NAMEN[v]+'</b>?',type:'choice',optCls:'insopt',options:O2(shuffle([4,2,1]).map(x=>[noteBox(x,'insopt'),String(x)])),ans:String(v),hint:()=>'Schau in die Merkhilfe.',after:NAMEN[v]};
+    return yn([['Die ganze Note klingt 4 Schläge.',0],['Die Viertelnote klingt 1 Schlag.',0],['Die halbe Note klingt 2 Schläge.',0],['Die Viertelnote ist hohl.',1],['Die ganze Note hat einen Hals.',1]],'🎵');}
+  if(lv===1){const v=pick([4,2,1,0.5]);
+    if(f===0)return {prompt:'Wie viele Schläge klingt diese Note?',play:()=>playBar(v===0.5?['p',-1,-2]:[v]),pic:()=>noteBox(v),type:'choice',optCls:'let',options:O(['½','1','2','4']),ans:SCHLAG[v],hint:()=>'Ein Fähnchen macht die Note kürzer: Die Achtelnote klingt nur einen halben Schlag.',after:NAMEN[v]};
+    if(f===1)return {prompt:'Wie heißt diese Note?',pic:()=>noteBox(v),type:'choice',optCls:'word2',options:O(Object.values(NAMEN)),ans:NAMEN[v],hint:()=>'Schau in die Merkhilfe.'};
+    let a,b;do{a=pick([4,2,1,0.5]);b=pick([4,2,1,0.5]);}while(a===b);const ans=a>b?'a':'b';return {prompt:'Welche Note klingt <b>länger</b>?',type:'choice',optCls:'insopt',options:O2([[noteBox(a,'insopt'),'a'],[noteBox(b,'insopt'),'b']]),ans,hint:()=>'ganze Note 4 · halbe Note 2 · Viertelnote 1 · Achtelnote ½'};}
+  if(f===0){const miss=pick([0.5,1,2,2,4]);let rest=4-miss,given=[];while(rest>0){const x=pick([2,1,1,0.5].filter(y=>y<=rest));given.push(x);rest-=x;}given=shuffle(given);
+    return {prompt:'Ein Takt hat 4 Schläge. Welche Note fehlt?',play:()=>playBar(given.map(v=>v===0.5?'p':v).slice(0,0).concat(given.concat([miss]).map(v=>v))),pic:()=>barSVG(given,true),type:'choice',optCls:'insopt',options:O2(shuffle([4,2,1,0.5]).map(x=>[noteBox(x,'insopt'),String(x)])),ans:String(miss),hint:()=>'Zähle die Schläge zusammen: '+given.map(v=>SCHLAG[v]).join(' + ')+' = ?',after:given.map(v=>SCHLAG[v]).join(' + ')+' + '+SCHLAG[miss]+' = 4'};}
+  if(f===1){const q=uniq(()=>pick([[[2,1],'3'],[[1,1,0.5],'2½'],[[4,2],'6'],[[2,2],'4'],[[1,0.5,0.5],'2'],[[2,1,1],'4']]));return {prompt:'Wie viele Schläge sind das zusammen?',pic:()=>barSVG(q[0]).replace('class="bar"','class="bar nob"'),type:'choice',optCls:'let',options:O(mix(q[1],['2','2½','3','4','5','6'],4)),ans:q[1],hint:()=>'ganze Note 4 · halbe Note 2 · Viertelnote 1 · Achtelnote ½'};}
+  return qa([['Wie viele Viertelnoten sind so lang wie eine ganze Note?','4',['2','8']],['Wie viele Achtelnoten sind so lang wie eine Viertelnote?','2',['4','1']],['Wie viele halbe Noten passen in einen 4/4-Takt?','2',['4','1']],['Wie viele Achtelnoten passen in einen 4/4-Takt?','8',['4','6']]],'🧮',3,'let');}
+function pauseTask(lv,i){const f=i%3;const vs=lv===0?[4,2,1]:[4,2,1,0.5];const v=pick(vs);
+  if(f===0)return {prompt:'Wie heißt diese Pause?',pic:()=>restBox(v),type:'choice',optCls:'word2',options:O(vs.map(x=>PNAMEN[x])),ans:PNAMEN[v],hint:()=>'Die ganze Pause hängt unter der Linie. Die halbe Pause sitzt wie ein Hut auf der Linie.'};
+  if(f===1)return lv===0?{prompt:'Wo ist <b>'+PNAMEN[v]+'</b>?',type:'choice',optCls:'insopt',options:O2(shuffle(vs.slice()).map(x=>[restBox(x,'insopt'),String(x)])),ans:String(v),hint:()=>'Schau in die Merkhilfe.',after:PNAMEN[v]}:
+    {prompt:'Wie viele Schläge dauert diese Pause?',pic:()=>restBox(v),type:'choice',optCls:'let',options:O(['½','1','2','4']),ans:SCHLAG[v],hint:()=>'Eine Pause dauert genauso lang wie die Note mit dem gleichen Namen.'};
+  return yn(lv===0?[['In einer Pause ist es still.',0],['Pausen zählt man mit.',0],['In einer Pause spielt man besonders laut.',1],['Die ganze Pause hängt unter der Linie.',0]]:[['Die halbe Pause sitzt auf der Linie.',0],['Die ganze Pause dauert 4 Schläge.',0],['Die Viertelpause dauert 2 Schläge.',1],['Eine Pause dauert so lang wie die Note mit dem gleichen Namen.',0],['Die Achtelpause dauert einen halben Schlag.',0]],'🤫');}
+const NWORDS=[['a','f','f','e','AFFE'],['c','a','f','e','CAFE'],['h','e','f','e','HEFE'],['f','e','e','FEE'],['a','c','h','ACH'],['e','h','e','EHE'],['g','a','g','GAG']];
+function nameTask(lv,i){const pool=lv===0?['c','d','e','f','g']:NOTE_ORDER;const f=i%3;
+  if(lv<2||f===0){const n=uniq(()=>pick(pool));const names=lv===0?['c','d','e','f','g']:['c','d','e','f','g','a','h'];
+    return {prompt:'Wie heißt diese Note?',play:()=>playMel([[PITCH[n],2]],60),pic:()=>staffSVG([n]),type:'choice',optCls:'let',options:O(mix(showN(n),names,lv===0?3:4)),ans:showN(n),hint:()=>'Zähle von unten: c (mit Hilfslinie), d, e (1. Linie), f, g (2. Linie), a, h (3. Linie), c',after:n==="c'"?'(das hohe c)':n==='c'?'(das tiefe c mit Hilfslinie)':''};}
+  if(f===1){const n=uniq(()=>pick(pool));const others=shuffle(pool.filter(x=>x!==n)).slice(0,3);const lab=n==="c'"?'das hohe c':n==='c'?'das tiefe c':'das '+n;
+    return {prompt:'Wo ist <b>'+lab+'</b>?',play:()=>playMel([[PITCH[n],2]],60),type:'choice',optCls:'insopt',options:O2(shuffle([n].concat(others)).map(x=>[staffSVG([x],200,'insopt'),x])),ans:n,hint:()=>'Zähle die Linien von unten.'};}
+  const w=uniq(()=>pick(NWORDS));const ns=w.slice(0,-1);return {prompt:'Notenrätsel: Welches Wort ergeben die Noten?',play:()=>playMel(ns.map(n=>[PITCH[n],1]),90),pic:()=>staffSVG(ns,110+ns.length*52),type:'choice',optCls:'word2',options:O(mix(w[w.length-1],NWORDS.map(x=>x[x.length-1]),3)),ans:w[w.length-1],hint:()=>'Schreibe dir den Namen jeder Note auf.'};}
+function rhyTask(lv,i){const f=i%3;
+  if(f===0)return rhyT(lv);
+  if(f===1){const v=pick(lv===0?[4,2,1]:[4,2,1,'p']);const lab=v==='p'?'Ti-Ti':SILBE[v];const ALL=lv===0?['Ta','Ta-a','Ta-a-a-a']:['Ta','Ti-Ti','Ta-a','Ta-a-a-a'];
+    return {prompt:'Wie sprichst du diesen Rhythmus?',play:()=>playBar([v]),pic:()=>v==='p'?'<svg class="one" viewBox="0 0 80 100">'+pairSVG(20,74)+'</svg>':noteBox(v),type:'choice',optCls:'word2',options:O(ALL),ans:lab,hint:()=>'Ta = Viertelnote · Ti-Ti = zwei Achtelnoten · Ta-a = halbe Note · Ta-a-a-a = ganze Note'};}
+  const bars=[[1,1,1,1],[2,1,1],[1,1,2],[2,2],['p',1,1,1],[1,'p',1,'p'],[2,'p',1],[4],[1,2,1],['p','p',2]];const b=uniq(()=>pick(bars));const txt=a=>a.map(v=>v==='p'?'Ti-Ti':SILBE[v]).join(' · ');
+  if(lv===0||Math.random()<.5)return {prompt:'Hör genau hin und lies mit: Wie heißt der Rhythmus?',play:()=>playBar(b),pic:()=>barSVG(b),type:'choice',optCls:'sentopt',options:O(mix(txt(b),bars.map(txt),3)),ans:txt(b),hint:()=>'Sprich die Noten nach: Ta, Ti-Ti, Ta-a, Ta-a-a-a.'};
+  const others=shuffle(bars.filter(x=>txt(x)!==txt(b))).slice(0,2);return {prompt:'Welcher Takt passt zu <b>'+txt(b)+'</b>?',play:()=>playBar(b),type:'choice',optCls:'insopt wide',options:O2(shuffle([b].concat(others)).map(x=>[barSVG(x).replace('class="bar"','class="insopt"'),txt(x)])),ans:txt(b),hint:()=>'Ta = Viertelnote · Ti-Ti = zwei Achtelnoten · Ta-a = halbe Note'};}
+/* Laut, leise, schnell, langsam (Hören) */
+const MOTIV=[['C4',.5],['E4',.5],['G4',.5],['E4',.5],['F4',.5],['D4',.5],['C4',1]];
+function dynTask(lv,i){const f=i%3;
+  if(f===0){const loudFirst=Math.random()<.5;const play=()=>{stopAll();const b=.5;MOTIV.forEach((x,k)=>{});playMel(MOTIV.map(x=>[x[0],x[1],loudFirst?.42:.06]).concat([['r',1]]).concat(MOTIV.map(x=>[x[0],x[1],loudFirst?.06:.42])),130);};
+    const w=pick(['lauter','leiser']);const ans=(w==='lauter')===loudFirst?'das erste Mal':'das zweite Mal';
+    return {prompt:'Hör zu: Wann ist die Melodie <b>'+w+'</b>?',play,pic:()=>emo('🔊 🔈'),type:'choice',optCls:'word2',options:O(['das erste Mal','das zweite Mal']),ans,hint:()=>'Drücke noch einmal auf „Anhören“.'};}
+  if(f===1){const fast=Math.random()<.5;return {prompt:'Hör zu: Ist die Melodie <b>schnell</b> oder <b>langsam</b>?',play:()=>playMel(MOTIV,fast?220:60),pic:()=>emo(fast?'🐇 ❔ 🐢':'🐢 ❔ 🐇'),type:'choice',optCls:'word2',options:O(['schnell 🐇','langsam 🐢']),ans:fast?'schnell 🐇':'langsam 🐢',hint:()=>'Klatsche mit: Muss man schnell oder langsam klatschen?'};}
+  if(lv===0)return yn([['Ein Schlaflied singt man leise.',0],['Ein Marsch ist meist laut.',0],['Wenn ein Baby schläft, spielt man laut Trompete.',1],['Musik kann schnell oder langsam sein.',0]],'🎵');
+  return qa(lv===1?[['Was bedeutet das Zeichen <b>f</b> (forte)?','laut',['leise','langsam']],['Was bedeutet das Zeichen <b>p</b> (piano)?','leise',['laut','schnell']],['Was bedeutet <b>ff</b> (fortissimo)?','sehr laut',['sehr leise','sehr langsam']],['Was bedeutet <b>pp</b> (pianissimo)?','sehr leise',['sehr laut','sehr schnell']]]:
+   [['Was bedeutet <b>crescendo</b> (&lt;)?','immer lauter werden',['immer leiser werden','schneller werden']],['Was bedeutet <b>decrescendo</b> (&gt;)?','immer leiser werden',['immer lauter werden','langsamer werden']],['Was bedeutet <b>allegro</b>?','schnell und fröhlich',['langsam','sehr leise']],['Was bedeutet <b>adagio</b>?','langsam',['schnell','laut']],['Was bedeutet <b>forte</b>?','laut',['leise','langsam']],['Aus welcher Sprache kommen diese Musikwörter?','aus dem Italienischen',['aus dem Englischen','aus dem Chinesischen']]],'🎼',3,'word2');}
+
+/* ---------- Aufgaben: Orchester ---------- */
+function ogTask(lv,i){const pool=IN.filter(x=>x.og&&(lv>0||['geige','kontrabass','trompete','tuba','pauke','becken','querfloete','klarinette','triangel','posaune'].includes(x.k)));const f=i%3;
+  if(f===0){const x=uniq(()=>pick(pool));return {prompt:'Zu welcher Gruppe im Orchester gehört <b>'+x.n+'</b>?',pic:()=>ins(x.k),type:'choice',optCls:'word2',options:O(OGRP),ans:x.og,hint:()=>'Streicher haben Saiten und einen Bogen. Holzbläser und Blechbläser bläst man. Das Schlagwerk schlägt man.'};}
+  if(f===1){const g=pick(OGRP);const ok=IN.filter(x=>x.og===g),no=IN.filter(x=>x.og&&x.og!==g);return tapT('Tippe alle Instrumente der <b>'+g+'</b> an.',ok.map(x=>NM(x)),no.map(x=>NM(x)),lv===0?5:lv===1?6:8,Math.min(ok.length,lv===0?2:3),g+': '+ok.map(x=>NM(x)).join(', '));}
+  return yn(lv<2?[['Die Geige gehört zu den Streichern.',0],['Die Trompete gehört zu den Blechbläsern.',0],['Die Pauke gehört zum Schlagwerk.',0],['Die Tuba gehört zu den Streichern.',1],['Die Klarinette gehört zum Schlagwerk.',1]]:
+   [['Die Querflöte gehört zu den Holzbläsern, obwohl sie meistens aus Metall ist.',0],['Das Fagott ist das tiefste Holzblasinstrument im Orchester.',0],['Die Tuba ist das tiefste Blechblasinstrument.',0],['Der Kontrabass ist das kleinste Streichinstrument.',1],['Im Orchester gibt es nur eine Geige.',1]],'🎻');}
+function sitzTask(lv,i){const f=i%3;
+  if(f===0&&lv>0){const keys=lv===1?OGRP.slice():OGRP.concat(['Dirigent']);return labelT('Wer sitzt wo? Lege die Wörter an die richtige Nummer.',keys,map=>orchSVG(map),'Die Streicher sitzen vorne, das Schlagwerk ganz hinten.','Tippe ein Wort an und dann die passende Nummer. Das Publikum sitzt unten.');}
+  if(f===0||f===1){const g=uniq(()=>pick(OGRP));const map={};return {prompt:'Wer sitzt im orangen Bereich?',pic:()=>orchSVG(map,false,g),type:'choice',optCls:'word2',options:O(lv===0?mix(g,OGRP,3):OGRP),ans:g,hint:()=>'Von vorne nach hinten: Streicher, Holzbläser, Blechbläser, Schlagwerk.'};}
+  return qa(lv===0?[['Wer sitzt ganz vorne im Orchester?','die Streicher',['das Schlagwerk','die Blechbläser']],['Wer sitzt ganz hinten im Orchester?','das Schlagwerk',['die Streicher','der Dirigent']],['Wer steht vor dem Orchester?','der Dirigent',['die Pauke','das Publikum']]]:
+   [['Warum sitzen die lauten Blechbläser weit hinten?','Sonst wären sie zu laut für die anderen.',['Weil sie zu spät kommen.','Weil sie nicht gut sehen.']],['Wer sitzt direkt hinter den Streichern?','die Holzbläser',['das Schlagwerk','das Publikum']],['Wer sitzt zwischen den Holzbläsern und dem Schlagwerk?','die Blechbläser',['die Streicher','der Dirigent']],['Welche Gruppe hat die meisten Musiker?','die Streicher',['das Schlagwerk','die Blechbläser']]],'🪑',3);}
+function dirTask(lv,i){const f=i%2;
+  if(f===0)return yn(lv===0?[['Der Dirigent leitet das Orchester.',0],['Der Dirigent zeigt mit dem Taktstock den Takt.',0],['Der Dirigent spielt die Pauke.',1],['Nach dem Konzert klatscht das Publikum.',0],['Im Konzert ruft man laut dazwischen.',1]]:
+    lv===1?[['Vor dem Konzert stimmen alle ihre Instrumente.',0],['Der Dirigent zeigt, wann es laut oder leise wird.',0],['Der Dirigent sitzt ganz hinten.',1],['Das Orchester spielt im Konzertsaal.',0],['Die Musiker spielen alle irgendetwas, wie sie wollen.',1]]:
+    [['Die Oboe spielt vor dem Konzert den Ton a, und alle stimmen danach.',0],['Die Partitur ist das große Notenbuch des Dirigenten mit allen Stimmen.',0],['Die erste Geigerin oder der erste Geiger heißt Konzertmeister.',0],['Eine Sinfonie ist ein großes Musikstück für Orchester.',0],['Der Taktstock ist ein Schlagzeug.',1]],'🎼');
+  return qa(lv===0?[['Was hält der Dirigent in der Hand?','den Taktstock',['einen Löffel','eine Geige']],['Was macht das Publikum am Ende?','Es klatscht.',['Es singt laut.','Es geht schlafen.']]]:
+    lv===1?[['Was macht der Dirigent?','Er zeigt dem Orchester Tempo und Lautstärke.',['Er verkauft die Karten.','Er stimmt die Pauken.']],['Wie verhält man sich im Konzert?','leise zuhören',['laut reden','herumrennen']]]:
+    [['Wie heißt das Notenbuch des Dirigenten?','die Partitur',['das Liederbuch','der Taktstock']],['Wer gibt vor dem Konzert den Ton a zum Stimmen?','die Oboe',['die Pauke','der Dirigent']],['Wie heißt ein großes Musikstück für Orchester?','die Sinfonie',['das Gedicht','der Takt']]],'🎤',lv===0?2:3);}
+
+/* ---------- Aufgaben: Komponisten ---------- */
+function werTask(lv,i){const pool=lv===0?['Bach','Mozart','Beethoven','Vivaldi','Tschaikowsky','Prokofjew']:KN;const k=uniq(()=>pick(pool));const p=KPk(k);const n=lv===0?3:lv===1?3:2;const h=lv===2?p.h.slice(0,3):lv===1?p.h.slice(1,4):p.h.slice(-n);
+  return {prompt:'Wer bin ich?',pic:()=>'<div class="sent" style="font-size:1.6rem;text-align:left">'+h.map(x=>'🔎 '+x).join('<br>')+'</div>',type:'choice',optCls:'word2',options:O(mix(p.k,pool,lv===0?3:4)),ans:p.k,hint:()=>'Lies alle Tipps genau.',after:p.n+' '+p.e};}
+function kwTask(lv,i){const pool=lv===0?['Bach','Mozart','Beethoven','Vivaldi','Tschaikowsky','Prokofjew']:KN;const f=i%3;const p=KPk(uniq(()=>pick(pool)));
+  if(f===0)return {prompt:'Welches Instrument spielte <b>'+p.n+'</b> besonders gern?',pic:()=>emo(p.e),type:'choice',optCls:'word2',options:O(mix(p.inst,['die Orgel','die Geige','das Klavier','die Trompete','die Pauke'],3)),ans:p.inst,hint:()=>'Schau in die Merkhilfe.'};
+  if(f===1)return {prompt:'In welchem Land lebte <b>'+p.n+'</b>?',pic:()=>emo(p.e),type:'choice',optCls:'word2',options:O(mix(p.land,KP.map(x=>x.land),lv===0?3:4)),ans:p.land,hint:()=>'Schau in die Merkhilfe.',after:p.ort};
+  return yn(lv===0?[['Mozart war ein Wunderkind.',0],['Beethoven wurde taub.',0],['Bach spielte Orgel.',0],['Mozart lebte vor 10 Jahren.',1],['Vivaldi kommt aus Russland.',1]]:
+   lv===1?[['Clara Schumann war eine berühmte Pianistin.',0],['Beethoven wurde in Bonn geboren.',0],['Händel lebte lange in London.',0],['Mozart wurde in Leipzig geboren.',1],['Tschaikowsky kommt aus Frankreich.',1]]:
+   [['Haydn nennt man den „Vater der Sinfonie“.',0],['Bach und Händel wurden im gleichen Jahr geboren.',0],['Clara Schumann unterrichtete in Frankfurt am Main.',0],['Beethoven schrieb seine Musik erst, als er nichts mehr hörte, und nie vorher.',1],['Mozart wurde 100 Jahre alt.',1]],'🎹');}
+function zeitTask(lv,i){const sets=lv===0?[['Bach','Mozart','Tschaikowsky'],['Vivaldi','Beethoven','Prokofjew'],['Händel','Haydn','Grieg'],['Bach','Beethoven','Humperdinck']]:null;
+  let ps;if(lv===0)ps=uniq(()=>pick(sets)).map(KPk);else{const n=lv===1?4:5;do{ps=shuffle(KP.slice()).slice(0,n);}while(uniqArr(ps.map(x=>x.g)).length<n);}ps=ps.slice().sort((a,b)=>a.g-b.g);
+  if(i%2===1&&lv>0){const a=pick(KP),b=pick(KP.filter(x=>x.g!==a.g&&x!==a));const ans=a.g<b.g?a.k:b.k;return {prompt:'Wer wurde <b>früher</b> geboren?',pic:()=>emo(a.e+' '+b.e),type:'choice',optCls:'word2',options:O(shuffle([a.k,b.k])),ans,hint:()=>'Schau auf die Jahreszahlen in der Merkhilfe.',after:a.k+' '+a.g+' · '+b.k+' '+b.g};}
+  return ordT('Wer wurde zuerst geboren? Ordne.',ps.map(x=>x.k+(lv<2?' ('+x.g+')':'')),'Tippe der Reihe nach an: Wer zuerst geboren wurde, kommt nach vorne.','Je kleiner die Jahreszahl, desto früher wurde jemand geboren.');}
+
+/* ---------- Aufgaben: Musikstücke ---------- */
+function stkTask(lv,i){const pool=lv===0?STK.filter(s=>['Mozart','Beethoven','Vivaldi','Tschaikowsky','Prokofjew','Saint-Saëns'].includes(s[1])):STK;const f=i%2;const s=uniq(()=>pick(pool));
+  if(f===0)return {prompt:'Wer hat <b>„'+s[0]+'“</b> komponiert?',pic:()=>emo(KPk(s[1]).e),type:'choice',optCls:'word2',options:O(mix(s[1],pool.map(x=>x[1]),lv===0?3:4)),ans:s[1],hint:()=>'Schau in die Merkhilfe.',after:KPk(s[1]).n};
+  return {prompt:'Welches Stück ist von <b>'+KPk(s[1]).n+'</b>?',pic:()=>emo(KPk(s[1]).e),type:'choice',optCls:'sentopt',options:O(mix(s[0],pool.filter(x=>x[1]!==s[1]).map(x=>x[0]),lv===0?3:4)),ans:s[0],hint:()=>'Schau in die Merkhilfe.'};}
+function melTask(lv,i){const pool=lv===0?MEL.filter(m=>['Ode an die Freude','Für Elise','Eine kleine Nachtmusik','In der Halle des Bergkönigs','Die Schicksalssinfonie','Sinfonie mit dem Paukenschlag'].includes(m.n)):MEL;const m=uniq(()=>pick(pool));
+  const play=()=>playMel(m.m,m.bpm,m.type,m.vol);
+  if(lv<2||i%2===0)return {prompt:'Hör zu: Welche Melodie ist das?',play,pic:()=>emo('🎶 🔊'),type:'choice',optCls:'sentopt',options:O(mix(m.n,pool.map(x=>x.n),lv===0?2:3)),ans:m.n,hint:()=>'Drücke noch einmal auf „Anhören“. Kennst du die Melodie aus dem Unterricht?',after:'von '+KPk(m.k).n};
+  return {prompt:'Hör zu: Wer hat diese Melodie komponiert?',play,pic:()=>emo('🎶 🔊'),type:'choice',optCls:'word2',options:O(mix(m.k,MEL.map(x=>x.k),3)),ans:m.k,hint:()=>'Erkennst du zuerst das Stück?',after:'„'+m.n+'“'};}
+function pwTask(lv,i){const f=i%3;const pool=lv===0?PW.filter(x=>['der Vogel','die Ente','die Katze','der Wolf','der Großvater'].includes(x[0])):PW;const x=uniq(()=>pick(pool));
+  if(f===0)return {prompt:'Welches Instrument spielt <b>'+x[0]+'</b>?',pic:()=>emo(x[1]),type:'choice',optCls:'word2',options:O(mix(x[2],pool.map(y=>y[2]),lv===0?3:4)),ans:x[2],hint:()=>'Vogel: hoch und flink · Ente: quakt · Katze: schleicht · Großvater: brummt tief · Wolf: gefährlich laut'};
+  if(f===1){const pk=pool.filter(y=>y[0]!=='Peter'&&y[0]!=='die Jäger');const y=uniq(()=>pick(pk));return {prompt:'Welche Figur spielt dieses Instrument?',pic:()=>ins(y[3]),type:'choice',optCls:'word2',options:O2(mix(y,pk,lv===0?3:4).map(z=>[z[1]+' '+z[0],z[0]])),ans:y[0],hint:()=>'Schau in die Merkhilfe.',after:y[2]};}
+  return yn(lv===0?[['Peter und der Wolf ist ein Märchen mit Musik.',0],['Peter fängt am Ende den Wolf.',0],['Der Wolf wird vom Klavier gespielt.',1],['Jede Figur hat ein eigenes Instrument.',0]]:
+   [['Prokofjew schrieb Peter und der Wolf, damit Kinder die Instrumente kennenlernen.',0],['Der Wolf verschluckt die Ente.',0],['Peter fängt den Wolf mit einem Seil.',0],['Der Großvater wird von der Tuba gespielt.',1],['Am Ende bringen alle den Wolf in den Zoo.',0]],'🐺');}
+function kdtTask(lv,i){const f=i%3;const pool=lv===0?KDT.slice(0,4):KDT;const x=uniq(()=>pick(pool));
+  if(f===0)return {prompt:'Welches Instrument spielt <b>'+x[0]+'</b> im Karneval der Tiere?',pic:()=>emo(x[1]),type:'choice',optCls:'word2',options:O(mix(x[2],pool.map(y=>y[2]),lv===0?3:4)),ans:x[2],hint:()=>'Großes, schweres Tier: tiefes Instrument. Kleines, leichtes Tier: hohes Instrument.',after:'Es klingt '+x[4]+'.'};
+  if(f===1)return {prompt:'Welches Tier passt zu diesem Instrument?',pic:()=>ins(x[3]),type:'choice',optCls:'word2',options:O2(mix(x,pool.filter(y=>y[3]!==x[3]),lv===0?3:4).map(z=>[z[1]+' '+z[0],z[0]])),ans:x[0],hint:()=>'Hör auf die Merkhilfe: Welches Tier klingt '+x[4]+'?'};
+  return yn([['Den Karneval der Tiere hat Camille Saint-Saëns geschrieben.',0],['Der Elefant tanzt im Karneval der Tiere einen Walzer.',0],['Die Schildkröten tanzen ganz langsam.',0],['Der Schwan wird von der Trompete gespielt.',1],['Im Karneval der Tiere gibt es keinen Löwen.',1],['Saint-Saëns kam aus Frankreich.',0]],'🎪');}
+function nkTask(lv,i){const f=i%2;
+  if(f===0)return qa(lv===0?[['Wann spielt die Geschichte vom Nussknacker?','an Weihnachten',['im Sommer','an Ostern']],['Wer hat die Musik zum Nussknacker geschrieben?','Peter Tschaikowsky',['Mozart','Bach']],['Gegen wen kämpft der Nussknacker?','gegen den Mäusekönig',['gegen einen Drachen','gegen den Wolf']]]:
+    lv===1?[['Was ist der Nussknacker?','ein Ballett',['ein Lied für Kinder','eine Sinfonie ohne Tanz']],['Was wird aus dem Nussknacker?','ein Prinz',['ein Mäusekönig','ein Schneemann']],['Wohin reist Clara mit dem Prinzen?','ins Reich der Süßigkeiten',['in die Wüste','auf den Mond']]]:
+    [['Welches Instrument spielt beim Tanz der Zuckerfee?','die Celesta',['die Tuba','die Pauke']],['Wie klingt die Celesta?','wie zarte Glöckchen',['wie ein Donner','wie ein Hund']],['Wer schrieb die Geschichte vom Nussknacker und Mausekönig?','E. T. A. Hoffmann',['die Brüder Grimm','Mozart']],['Wie heißt ein berühmter Walzer aus dem Nussknacker?','der Blumenwalzer',['der Donauwalzer','der Elefantenwalzer']]],'🎄',lv===0?2:3);
+  return yn([['Ein Ballett erzählt eine Geschichte mit Musik und Tanz.',0],['Im Nussknacker gibt es eine Mäusearmee.',0],['Der Nussknacker ist ein Lied ohne Musik.',1],['Tschaikowsky schrieb auch das Ballett Schwanensee.',0],['Im Ballett wird nur gesprochen.',1]],'🐭');}
+
+/* ---------- Aufgaben: Spezialwissen ---------- */
+const EXP=[
+ {t:'Das Gläser-Orchester',e:'🥛',mat:'Gläser, Wasser, ein Löffel',st:['Stelle mehrere gleiche Gläser in eine Reihe.','Fülle unterschiedlich viel Wasser hinein.','Schlage vorsichtig mit dem Löffel an die Gläser.'],q:'Welches Glas klingt am tiefsten?',a:'das Glas mit viel Wasser',w:['das Glas mit wenig Wasser','das leere Glas'],why:'Viel Wasser schwingt langsamer. Langsame Schwingungen klingen tief.'},
+ {t:'Die Flaschen-Flöte',e:'🍾',mat:'Flaschen, Wasser',st:['Fülle Flaschen unterschiedlich hoch mit Wasser.','Blase vorsichtig über die Öffnung.','Hör genau hin.'],q:'Welche Flasche klingt am höchsten?',a:'die Flasche mit viel Wasser',w:['die leere Flasche','die Flasche mit wenig Wasser'],why:'Hier schwingt die Luft. Wenig Luft in der Flasche klingt hoch.'},
+ {t:'Die Gummiband-Gitarre',e:'🎸',mat:'eine Schachtel, Gummibänder',st:['Spanne Gummibänder um eine offene Schachtel.','Zupfe die Gummibänder an.','Spanne ein Gummiband straffer.'],q:'Was passiert, wenn du das Gummiband straffer spannst?',a:'Der Ton wird höher.',w:['Der Ton wird tiefer.','Es gibt keinen Ton mehr.'],why:'Ein straffes Band schwingt schneller. Schnelle Schwingungen klingen hoch.'},
+ {t:'Der Lineal-Brummer',e:'📏',mat:'ein Lineal, ein Tisch',st:['Halte ein Lineal fest auf die Tischkante.','Lass ein Stück über die Kante ragen.','Schnipse das freie Ende an.'],q:'Was passiert, wenn das freie Stück kürzer ist?',a:'Der Ton wird höher.',w:['Der Ton wird tiefer.','Das Lineal wird länger.'],why:'Ein kurzes Stück schwingt schneller und klingt höher.'},
+ {t:'Hüpfende Reiskörner',e:'🍚',mat:'eine Schüssel, Frischhaltefolie, Reis, ein Topf und ein Löffel',st:['Spanne Folie straff über die Schüssel.','Lege ein paar Reiskörner darauf.','Schlage daneben laut auf einen Topf.'],q:'Warum hüpfen die Reiskörner?',a:'Der Schall bringt die Folie zum Schwingen.',w:['Der Reis hat Angst.','Der Wind bläst den Reis weg.'],why:'Schall ist Schwingung. Er wandert durch die Luft bis zur Folie.'},
+ {t:'Das Becher-Telefon',e:'🥤',mat:'zwei Becher, eine lange Schnur',st:['Mache in jeden Becherboden ein kleines Loch.','Fädle die Schnur hindurch und mache Knoten.','Spannt die Schnur straff und sprecht in den Becher.'],q:'Warum hörst du die Stimme im anderen Becher?',a:'Der Schall wandert über die straffe Schnur.',w:['Die Schnur ist ein Kabel mit Strom.','Der Becher ist ein Handy.'],why:'Die Stimme bringt den Becher zum Schwingen. Die Schnur gibt die Schwingung weiter.'}];
+const expCard=x=>'<div class="expc"><div class="expt">'+x.e+' '+x.t+'</div><b>Du brauchst:</b> '+x.mat+'<ol>'+x.st.map(s=>'<li>'+s+'</li>').join('')+'</ol></div>';
+function expTask(lv,i){const x=uniq(()=>pick(EXP));const f=i%3;
+  if(f===0||lv===0)return {prompt:x.q,pic:()=>expCard(x),type:'choice',optCls:'sentopt',options:O(shuffle([x.a].concat(x.w.slice(0,lv===0?1:2)))),ans:x.a,hint:()=>'Probiere es aus! Tipp: '+x.why,after:x.why};
+  if(f===1)return ordT('In welcher Reihenfolge machst du den Versuch „'+x.t+'“?',x.st,'Tippe der Reihe nach an.','Was musst du zuerst vorbereiten?');
+  return yn([['Schall ist Schwingung.',0],['Schnelle Schwingungen klingen hoch.',0],['Langsame Schwingungen klingen tief.',0],['Ein kurzes Gummiband klingt tiefer als ein langes.',1],['Im leeren Weltall kann man Musik hören.',1],['Schall kann durch eine Schnur wandern.',0]],'🔬');}
+const SCALE={dur:['C4','D4','E4','F4','G4','A4','B4','C5'],moll:['C4','D4','Eb4','F4','G4','Ab4','Bb4','C5']};
+function detTask(lv,i){const happy=Math.random()<.5;const sc=SCALE[happy?'dur':'moll'];const pat=pick([[0,2,4,2,0,4,7],[0,1,2,4,2,1,0],[4,2,0,2,4,4,4],[0,4,2,4,7,4,0]]);const bpm=happy?pick([140,160]):pick([60,70]);
+  const m=pat.map((d,k)=>[sc[d],k===pat.length-1?2:.5]);const play=()=>playMel(m,bpm,'triangle');
+  if(lv<2||i%2===0)return {prompt:'Hör zu: Wie klingt diese Musik?',play,pic:()=>emo('🕵️ 🎶'),type:'choice',optCls:'word2',options:O(['fröhlich 😊','traurig 😢']),ans:happy?'fröhlich 😊':'traurig 😢',hint:()=>'Hör noch einmal: Klingt es hell und hüpfend oder dunkel und langsam?'};
+  return {prompt:'Hör zu: Ist die Musik in <b>Dur</b> oder in <b>Moll</b>?',play,pic:()=>emo('🕵️ 🎶'),type:'choice',optCls:'word2',options:O(['Dur (meist fröhlich)','Moll (meist traurig)']),ans:happy?'Dur (meist fröhlich)':'Moll (meist traurig)',hint:()=>'Dur klingt meistens hell und fröhlich, Moll klingt eher dunkel und traurig.'};}
+function hesTask(lv,i){const f=i%2;
+  if(f===0)return qa(lv===0?[['In welcher Stadt in Hessen wurde der Komponist Paul Hindemith geboren?','in Hanau',['in Paris','in Wien']],['In welcher hessischen Stadt unterrichtete Clara Schumann?','in Frankfurt am Main',['in Kassel','in Fulda']],['Welche Oper schrieb Humperdinck in Frankfurt?','Hänsel und Gretel',['Die Zauberflöte','Schwanensee']]]:
+    [['Welches Instrument spielte Paul Hindemith?','die Bratsche und die Geige',['die Tuba','die Harfe']],['Wer schrieb das Märchen Hänsel und Gretel auf?','die Brüder Grimm',['Mozart','Hindemith']],['Wo wurden die Brüder Grimm geboren?','in Hanau',['in Bonn','in Salzburg']],['Wie heißt ein berühmter Konzertsaal in Frankfurt?','die Alte Oper',['die Elbphilharmonie','die Semperoper']],['Wann wurde Paul Hindemith geboren?','1895',['1756','1995']]],'🦁',3);
+  return yn(lv===0?[['Hanau liegt in Hessen.',0],['Paul Hindemith kam aus Hanau.',0],['Clara Schumann lebte in Frankfurt am Main.',0],['Mozart wurde in Hanau geboren.',1]]:
+   [['Humperdinck lebte einige Jahre in Frankfurt.',0],['Hindemith spielte im Orchester der Frankfurter Oper.',0],['Clara Schumann starb in Frankfurt am Main.',0],['Die Brüder Grimm haben Hänsel und Gretel als Oper komponiert.',1],['Die Alte Oper steht in Kassel.',1]],'🦁');}
+function profTask(lv,i){const f=i%2;
+  if(f===0)return qa(lv===0?[['Wie viele Saiten hat eine Geige?','4',['6','10']],['Wie viele Saiten hat eine Gitarre?','6',['4','12']],['Welches Instrument ist das größte Streichinstrument?','der Kontrabass',['die Geige','die Gitarre']]]:
+    [['Wie viele Tasten hat ein Klavier?','88',['20','300']],['Wie viele Saiten hat eine große Konzertharfe?','47',['6','4']],['Welches ist das tiefste Blechblasinstrument?','die Tuba',['die Trompete','das Horn']],['Zu welcher Gruppe gehört das Saxophon, obwohl es aus Blech ist?','zu den Holzbläsern',['zu den Blechbläsern','zu den Streichern']],['Warum gehört die Querflöte zu den Holzbläsern?','Früher war sie aus Holz.',['Sie ist immer aus Holz.','Sie riecht nach Holz.']],['Welches Instrument nennt man die „Königin der Instrumente“?','die Orgel',['die Blockflöte','die Rassel']]],'🏅',lv===0?3:3);
+  if(lv===0)return yn([['Die Geige ist kleiner als das Cello.',0],['Die Tuba ist größer als die Trompete.',0],['Ein Klavier hat Saiten im Inneren.',0],['Die Blockflöte hat Tasten.',1]],'🏅');
+  return {prompt:'Zu welcher Gruppe gehört <b>das Saxophon</b>?',pic:()=>ins('saxophon'),type:'choice',optCls:'word2',options:O(['Holzbläser','Blechbläser','Streicher']),ans:'Holzbläser',hint:()=>'Das Saxophon hat ein Holzblatt am Mundstück wie die Klarinette.',after:'Es hat ein Holzblatt wie die Klarinette.'};}
+
+/* ---------- Merkhilfen ---------- */
+const famLine='<b>Saiteninstrumente:</b> Geige, Cello, Kontrabass, Gitarre, Harfe · <b>Blasinstrumente:</b> Blockflöte, Querflöte, Klarinette, Oboe, Fagott, Trompete, Posaune, Horn, Tuba · <b>Schlaginstrumente:</b> Pauke, Trommel, Becken, Triangel, Xylophon, Glockenspiel, Rassel · <b>Tasteninstrumente:</b> Klavier, Orgel';
+const MERK={
+ins:SYM('geige')+' '+famLine,
+fam:SYM('geige')+' '+famLine,
+ton:SYM('geige')+' <b>streichen</b> mit dem Bogen: Geige, Cello, Kontrabass · <b>zupfen</b>: Gitarre, Harfe · <b>blasen</b>: alle Blasinstrumente · <b>schlagen</b>: Trommel, Pauke, Xylophon · <b>Tasten drücken</b>: Klavier, Orgel<br>Bei jedem Ton <b>schwingt</b> etwas: die Saite, das Fell, die Luft.',
+orff:SYM('geige')+' <b>Holz:</b> Klanghölzer, Xylophon · <b>Metall:</b> Triangel, Glockenspiel, Becken, Schellenkranz · <b>Fell:</b> Handtrommel, Trommel, Pauke · <b>Rassel:</b> Rassel<br>Lange Platten klingen tief, kurze Platten klingen hoch.',
+hoch:SYM('geige')+' <b>Große</b> Instrumente klingen <b>tief</b>: Kontrabass, Tuba, Fagott, Pauke.<br><b>Kleine</b> Instrumente klingen <b>hoch</b>: Geige, Trompete, Querflöte, Triangel.<br>Eine Melodie <b>steigt</b>, wenn die Töne höher werden. Sie <b>fällt</b>, wenn sie tiefer werden.',
+sys:SYM('note')+' Das <b>Notensystem</b> hat <b>5 Linien</b>, man zählt sie von unten. Dazwischen liegen die <b>Zwischenräume</b>. Vorne steht der <b>Violinschlüssel</b>.<br>Der <b>Taktstrich</b> trennt die Takte. Der <b>Schlussstrich</b> zeigt das Ende. Eine <b>Hilfslinie</b> braucht man für Noten unter oder über dem Notensystem.',
+wert:SYM('note')+' <span style="display:inline-flex;gap:1rem;align-items:center;flex-wrap:wrap;justify-content:center">'+[4,2,1,0.5].map(v=>'<span><svg width="46" height="58" viewBox="0 0 80 100" style="vertical-align:middle">'+noteSVG(v,34,74,true)+'</svg> '+NAMK[v]+' = <b>'+SCHLAG[v]+'</b></span>').join('')+'</span><br>hohl ohne Hals = lang · ausgemalt = kurz · Fähnchen = noch kürzer',
+pause:SYM('note')+' Eine <b>Pause</b> ist still, aber man zählt sie mit.<br>ganze Pause = 4 Schläge: Sie <b>hängt</b> unter der Linie. · halbe Pause = 2 Schläge: Sie <b>sitzt</b> wie ein Hut auf der Linie. · Viertelpause = 1 Schlag (Zickzack) · Achtelpause = ½ Schlag',
+name:SYM('note')+' Von unten nach oben: <b>c d e f g a h c</b><br>c = mit Hilfslinie · e = 1. Linie · g = 2. Linie · h = 3. Linie · d, f, a, c = in den Zwischenräumen<br>Achtung: Nach dem a kommt bei uns das <b>h</b>!',
+rhy:SYM('note')+' Ein Takt hat hier <b>4 Schläge</b>.<br><b>Ta</b> = Viertelnote (1) · <b>Ti-Ti</b> = zwei Achtelnoten (1) · <b>Ta-a</b> = halbe Note (2) · <b>Ta-a-a-a</b> = ganze Note (4)',
+dyn:SYM('note')+' <b>laut</b> = forte (f) · <b>sehr laut</b> = fortissimo (ff) · <b>leise</b> = piano (p) · <b>sehr leise</b> = pianissimo (pp)<br>crescendo (&lt;) = lauter werden · decrescendo (&gt;) = leiser werden · <b>allegro</b> = schnell · <b>adagio</b> = langsam',
+dyn_0:SYM('note')+' Musik kann <b>laut</b> oder <b>leise</b> sein. Sie kann <b>schnell</b> 🐇 oder <b>langsam</b> 🐢 sein.',
+og:SYM('orch')+' <b>Streicher:</b> Geige, Bratsche, Cello, Kontrabass · <b>Holzbläser:</b> Querflöte, Oboe, Klarinette, Fagott · <b>Blechbläser:</b> Trompete, Horn, Posaune, Tuba · <b>Schlagwerk:</b> Pauke, große Trommel, kleine Trommel, Becken, Triangel, Xylophon, Glockenspiel',
+sitz:SYM('orch')+' Vorne steht der <b>Dirigent</b>. Von vorne nach hinten sitzen: <b>Streicher</b> → <b>Holzbläser</b> → <b>Blechbläser</b> → <b>Schlagwerk</b>.<br>Die lauten Instrumente sitzen hinten.',
+dir:SYM('orch')+' Der <b>Dirigent</b> leitet das Orchester mit dem <b>Taktstock</b>. Er zeigt Tempo, laut und leise. Sein Notenbuch heißt <b>Partitur</b>.<br>Vor dem Konzert spielt die <b>Oboe</b> den Ton <b>a</b>, und alle stimmen. Im Konzert hört man leise zu, am Ende klatscht man.',
+wer:SYM('komp')+' '+KP.map(p=>p.e+' <b>'+p.k+'</b> ('+p.land+')').join(' · '),
+kw:SYM('komp')+' '+KP.map(p=>p.e+' <b>'+p.k+'</b>: '+p.land+', '+p.inst).join(' · '),
+zeit:SYM('komp')+' '+KP.slice().sort((a,b)=>a.g-b.g).map(p=>'<b>'+p.k+'</b> '+p.g).join(' · '),
+stk:SYM('stueck')+' '+KP.map(p=>'<b>'+p.k+':</b> '+STK.filter(s=>s[1]===p.k).map(s=>s[0]).join(', ')).join(' · '),
+mel:SYM('stueck')+' Drücke auf <b>🔊 Anhören</b>. Summe oder singe mit.<br>'+MEL.map(m=>'„'+m.n+'“ ('+m.k+')').join(' · '),
+pw:SYM('stueck')+' <b>Peter und der Wolf</b> von Sergej Prokofjew:<br>'+PW.map(x=>x[1]+' '+x[0]+' = '+x[2]).join(' · '),
+kdt:SYM('stueck')+' <b>Der Karneval der Tiere</b> von Camille Saint-Saëns:<br>'+KDT.map(x=>x[1]+' '+x[0]+' = '+x[2]).join(' · '),
+nk:SYM('stueck')+' <b>Der Nussknacker</b> ist ein Ballett von Peter Tschaikowsky. An Weihnachten bekommt Clara einen Nussknacker. In der Nacht kämpft er gegen den <b>Mäusekönig</b> und wird ein <b>Prinz</b>. Sie reisen ins Reich der Süßigkeiten. Die <b>Zuckerfee</b> tanzt zur <b>Celesta</b>, die wie zarte Glöckchen klingt.',
+exp:SYM('spez')+' <b>Schall ist Schwingung.</b> Schnelle Schwingungen klingen <b>hoch</b>, langsame Schwingungen klingen <b>tief</b>.<br>kurz, straff, wenig Luft → hoch · lang, locker, viel Luft → tief',
+det:SYM('spez')+' Musik kann Gefühle zeigen: <b>fröhlich</b> 😊 klingt oft hell und schnell, <b>traurig</b> 😢 klingt oft dunkel und langsam.<br><b>Dur</b> klingt meist fröhlich, <b>Moll</b> klingt meist traurig.',
+hes:SYM('spez')+' <b>Paul Hindemith</b> wurde 1895 in Hanau geboren und spielte Bratsche und Geige. <b>Clara Schumann</b> unterrichtete ab 1878 in Frankfurt Klavier. <b>Engelbert Humperdinck</b> schrieb in Frankfurt die Oper „Hänsel und Gretel“ nach dem Märchen der <b>Brüder Grimm</b> aus Hanau. In Frankfurt steht die <b>Alte Oper</b>.',
+prof:SYM('spez')+' Geige: 4 Saiten · Gitarre: 6 Saiten · Konzertharfe: 47 Saiten · Klavier: 88 Tasten<br>Querflöte und Saxophon sind <b>Holzbläser</b>, obwohl sie aus Metall sind. Die <b>Orgel</b> heißt „Königin der Instrumente“.'};
+
+const ST=[
+{t:'Welches Instrument ist das?',g:'Instrumente',d:'Instrumente erkennen',m:'ins',icon:ins('trompete','sm')+ins('geige','sm'),gen:[i=>insTask(0,i),i=>insTask(1,i),i=>insTask(2,i)]},
+{t:'Instrumentenfamilien',g:'Instrumente',d:'Saiten, Blasen, Schlagen, Tasten',m:'fam',icon:ins('gitarre','sm')+ins('klavier','sm'),gen:[i=>famTask(0,i),i=>famTask(1,i),i=>famTask(2,i)]},
+{t:'Wie entsteht der Ton?',g:'Instrumente',d:'streichen, zupfen, blasen, schlagen',m:'ton',icon:ins('harfe','sm')+ins('trommel','sm'),gen:[i=>tonTask(0,i),i=>tonTask(1,i),i=>tonTask(2,i)]},
+{t:'Unsere Schulinstrumente',g:'Instrumente',d:'Holz, Metall, Fell',m:'orff',icon:ins('xylophon','sm')+ins('triangel','sm'),gen:[i=>orffTask(0,i),i=>orffTask(1,i),i=>orffTask(2,i)]},
+{t:'Hoch und tief',g:'Instrumente',d:'Hören: Töne vergleichen',m:'hoch',icon:'🔊 ⬆️⬇️',gen:[i=>hochTask(0,i),i=>hochTask(1,i),i=>hochTask(2,i)]},
+{t:'Das Notensystem',g:'Noten',d:'Wörter an das Bild legen',m:'sys',icon:'<svg class="sm" viewBox="0 20 200 120">'+lines(4,196)+clef(8)+noteSVG(1,120,85,true)+noteSVG(1,165,70,false)+'</svg>',gen:[i=>sysTask(0,i),i=>sysTask(1,i),i=>sysTask(2,i)]},
+{t:'Notenwerte',g:'Noten',d:'Wie lange klingt die Note?',m:'wert',icon:'<svg class="sm" viewBox="0 0 120 100">'+noteSVG(4,20,74,true)+noteSVG(2,55,74,true)+noteSVG(1,90,74,true)+'</svg>',gen:[i=>wertTask(0,i),i=>wertTask(1,i),i=>wertTask(2,i)]},
+{t:'Pausen',g:'Noten',d:'Auch Stille wird gezählt',m:'pause',icon:'<svg class="sm" viewBox="0 20 130 100">'+lines(4,126)+restSVG(4,30)+restSVG(2,70)+restSVG(1,105)+'</svg>',gen:[i=>pauseTask(0,i),i=>pauseTask(1,i),i=>pauseTask(2,i)]},
+{t:'Notennamen',g:'Noten',d:'c d e f g a h c',m:'name',icon:'<b style="font-size:1.6rem">c d e f g</b>',gen:[i=>nameTask(0,i),i=>nameTask(1,i),i=>nameTask(2,i)]},
+{t:'Rhythmus-Werkstatt',g:'Noten',d:'Ta, Ti-Ti, Ta-a – Takte bauen',m:'rhy',icon:'🥁 Ta Ti-Ti',gen:[i=>rhyTask(0,i),i=>rhyTask(1,i),i=>rhyTask(2,i)]},
+{t:'Laut, leise, schnell, langsam',g:'Noten',d:'Hören: forte und piano',m:'dyn',icon:'<b style="font-size:1.7rem;font-family:serif;font-style:italic">f p</b> 🐇🐢',gen:[i=>dynTask(0,i),i=>dynTask(1,i),i=>dynTask(2,i)]},
+{t:'Die Orchestergruppen',g:'Orchester',d:'Streicher, Holz, Blech, Schlagwerk',m:'og',icon:ins('horn','sm')+ins('pauke','sm'),gen:[i=>ogTask(0,i),i=>ogTask(1,i),i=>ogTask(2,i)]},
+{t:'Wer sitzt wo?',g:'Orchester',d:'Der Sitzplan im Orchester',m:'sitz',icon:'<svg class="sm" viewBox="0 0 420 290">'+OGRP.map(g=>'<path d="'+sector(OR[g][0],OR[g][1])+'" fill="'+OCOL[g]+'" stroke="#a8854a" stroke-width="4"/>').join('')+'</svg>',gen:[i=>sitzTask(0,i),i=>sitzTask(1,i),i=>sitzTask(2,i)]},
+{t:'Dirigent und Konzert',g:'Orchester',d:'Taktstock, Partitur, Stimmen',m:'dir',icon:'🎼 👏',gen:[i=>dirTask(0,i),i=>dirTask(1,i),i=>dirTask(2,i)]},
+{t:'Wer bin ich?',g:'Komponisten',d:'Komponisten raten',m:'wer',icon:'🔎 🎹',gen:[i=>werTask(0,i),i=>werTask(1,i),i=>werTask(2,i)]},
+{t:'Komponisten-Wissen',g:'Komponisten',d:'Land, Instrument, Leben',m:'kw',icon:'👦 🎼 ⛪',gen:[i=>kwTask(0,i),i=>kwTask(1,i),i=>kwTask(2,i)]},
+{t:'Der Zeitstrahl',g:'Komponisten',d:'Wer lebte zuerst?',m:'zeit',icon:'1685 ➜ 1891',gen:[i=>zeitTask(0,i),i=>zeitTask(1,i),i=>zeitTask(2,i)]},
+{t:'Welches Stück ist von wem?',g:'Bekannte Musikstücke',d:'Stücke und Komponisten',m:'stk',icon:'📜 🎼',gen:[i=>stkTask(0,i),i=>stkTask(1,i),i=>stkTask(2,i)]},
+{t:'Erkennst du die Melodie?',g:'Bekannte Musikstücke',d:'Hören: berühmte Anfänge',m:'mel',icon:'🎶 🔊',gen:[i=>melTask(0,i),i=>melTask(1,i),i=>melTask(2,i)]},
+{t:'Peter und der Wolf',g:'Bekannte Musikstücke',d:'Figuren und Instrumente',m:'pw',icon:'👦 🐺 🦆',gen:[i=>pwTask(0,i),i=>pwTask(1,i),i=>pwTask(2,i)]},
+{t:'Der Karneval der Tiere',g:'Bekannte Musikstücke',d:'Welches Tier klingt wie?',m:'kdt',icon:'🦁 🐘 🦢',gen:[i=>kdtTask(0,i),i=>kdtTask(1,i),i=>kdtTask(2,i)]},
+{t:'Der Nussknacker',g:'Bekannte Musikstücke',d:'Ein Weihnachtsballett',m:'nk',icon:'🎄 🐭 👑',gen:[i=>nkTask(0,i),i=>nkTask(1,i),i=>nkTask(2,i)]},
+{t:'Klangforscher',g:'Spezialwissen',d:'Experimente zum Nachmachen',m:'exp',icon:'🥛 🎸 🔬',gen:[i=>expTask(0,i),i=>expTask(1,i),i=>expTask(2,i)]},
+{t:'Musik-Detektiv',g:'Spezialwissen',d:'Hören: fröhlich oder traurig?',m:'det',icon:'🕵️ 😊 😢',gen:[i=>detTask(0,i),i=>detTask(1,i),i=>detTask(2,i)]},
+{t:'Musik in Hessen',g:'Spezialwissen',d:'Hanau, Frankfurt und Co.',m:'hes',icon:'🦁 🎻',gen:[i=>hesTask(0,i),i=>hesTask(1,i),i=>hesTask(2,i)]},
+{t:'Instrumente-Profiwissen',g:'Spezialwissen',d:'Saiten, Tasten, Überraschungen',m:'prof',icon:ins('saxophon','sm')+ins('orgel','sm'),gen:[i=>profTask(0,i),i=>profTask(1,i),i=>profTask(2,i)]}];
+const GROUPS=['Instrumente','Noten','Orchester','Komponisten','Bekannte Musikstücke','Spezialwissen'];
+const GSYM={'Instrumente':'geige','Noten':'note','Orchester':'orch','Komponisten':'komp','Bekannte Musikstücke':'stueck','Spezialwissen':'spez'};
+const LV=['leicht','mittel','schwer'];
+const EMO=['🎺','🎸','🥁','🔔','🔊','🎼','🎵','🤫','🔤','🎶','📢','🎻','💺','👏','🔎','🎹','⏳','📜','🎧','🐺','🐘','🎄','🔬','🕵️','🦁','🏅'];
+ST.forEach((s,i)=>s.emo=EMO[i]);
+const AUD=['hoch','dyn','mel','det'];ST.forEach(s=>{if(AUD.includes(s.m))s.gen=s.gen.map(g=>i=>{const t=g(i);if(t&&t.play)t.needAudio=1;return t;});});
+
+function merkOf(k){const l=(typeof S!=='undefined'&&S&&S.lv!=null)?S.lv:0;return MERK[k+'_'+l]||MERK[k];}
+function colorize(t,m){}
+function doneColor(){}
+
+/* ---------- Sprache ---------- */
+function say(t){try{if(!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='de-DE';u.rate=.85;const v=speechSynthesis.getVoices().filter(x=>/^de/i.test(x.lang));if(v.length)u.voice=v[0];speechSynthesis.speak(u);}catch(e){}}
+function plain(h){const d=document.createElement('div');d.innerHTML=h;return d.textContent.replace(/[👧👦]/gu,'');}
+
+/* ---------- Anzeige ---------- */
+let cur=null;
+function renderTask(t,report0,merkKey,showMerk){S0.help=showMerk?1:0;cur={t:t};if(!t._col){colorize(t,merkKey);t._col=1;}
+  const report=(ok,h)=>{report0(ok,h);if(ok)doneColor();};
+  const fb=$('#fb');fb.className='';fb.textContent='';
+  const pr=$('#prompt');pr.innerHTML='';const sp=el('button','spk','&#128264;');sp.title='Vorlesen';sp.onclick=()=>say(t.say?plain(t.prompt)+' '+t.say:plain(t.prompt));pr.appendChild(sp);pr.appendChild(el('span','',t.prompt));if(t.play){const lb=el('button','listen','🔊 Anhören');lb.onclick=t.play;pr.appendChild(lb);}
+  $('#help').innerHTML=showMerk&&merkOf(merkKey)?'<div class="merk">'+merkOf(merkKey)+'</div>':'';
+  $('#pic').innerHTML=t.pic?t.pic():'';
+  const A=$('#answer');A.innerHTML='';
+  if(t.type==='choice'){const o=el('div','opts');t.options.forEach(op=>{const b=el('button','opt '+(t.optCls||''),op.html);b.onclick=()=>{if(cur.locked()||b.classList.contains('bad'))return;if(op.val===t.ans){b.classList.add('good');report(true);}else{b.classList.add('bad');report(false,t.hint?t.hint(op.val):'Schau noch einmal genau.');}};o.appendChild(b);});A.appendChild(o);cur.check=null;}
+  else if(t.type==='tap'){const box=el('div','taps '+t.unit);cur.sel=t.tokens.map(()=>false);cur.btns=[];
+    t.tokens.forEach((tk,k)=>{const b=el('button','tapb',tk.html);b.onclick=()=>{if(cur.locked())return;cur.sel[k]=!cur.sel[k];b.classList.toggle('on',cur.sel[k]);b.classList.remove('bad');};box.appendChild(b);cur.btns.push(b);});
+    if(t.tail)box.appendChild(el('span','tail',t.tail));A.appendChild(box);
+    const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;if(!cur.sel.some(Boolean)){fb.className='warn';fb.textContent='Tippe zuerst an.';return;}
+      const wrong=t.tokens.map((tk,k)=>cur.sel[k]&&!tk.ok);const miss=t.tokens.filter((tk,k)=>tk.ok&&!cur.sel[k]).length;
+      if(!wrong.some(Boolean)&&!miss){cur.btns.forEach((b,k)=>{if(cur.sel[k])b.classList.add('good');});report(true);return;}
+      cur.btns.forEach((b,k)=>{if(wrong[k]){b.classList.add('bad');cur.sel[k]=false;b.classList.remove('on');}});
+      report(false,(wrong.some(Boolean)?'Ein Wort passt nicht. ':'')+(miss?'Es fehlt noch '+(miss===1?'eins':'etwas')+'. ':'')+(t.hint?t.hint():''));};
+    ck.onclick=cur.check;}
+  else if(t.type==='custom'){const box=el('div','custom');A.appendChild(box);const m=t.mount(box);cur.custom=m;const ck=el('button','check','Prüfen');A.appendChild(ck);
+    cur.check=()=>{if(cur.locked())return;const r=m.check();if(r.ok)report(true);else report(false,r.hint);};ck.onclick=cur.check;}
+  else{const slots=el('div','slots '+(t.ordCls||''));const pool=el('div','opts '+(t.ordCls||''));cur.seq=[];
+    const draw=()=>{slots.innerHTML='';t.ans.forEach((x,k)=>{const s=el('button','slot'+(cur.seq[k]!=null?' full':''),(cur.seq[k]!=null?t.items[cur.seq[k]].html:''));s.onclick=()=>{if(cur.locked()||cur.seq[k]==null)return;cur.seq.splice(k,1);draw();};slots.appendChild(s);});
+      pool.innerHTML='';t.items.forEach((it,k)=>{const b=el('button','opt ord'+(cur.seq.includes(k)?' usedx':''),it.html);b.onclick=()=>{if(cur.locked()||cur.seq.includes(k))return;cur.seq.push(k);draw();};pool.appendChild(b);});};
+    A.appendChild(pool);A.appendChild(slots);A.appendChild(el('div','legend',t.legend||'Tippe der Reihe nach an. Zum Zurücknehmen unten auf ein Feld tippen.'));
+    const ck=el('button','check','Prüfen');A.appendChild(ck);draw();cur.draw=draw;
+    cur.check=()=>{if(cur.locked())return;if(cur.seq.length<t.ans.length){fb.className='warn';fb.textContent='Lege zuerst alle '+(t.what||'Kärtchen')+'.';return;}
+      const got=cur.seq.map(k=>t.items[k].k);if(got.every((x,k)=>x===t.ans[k]))report(true);else{const k=got.findIndex((x,j)=>x!==t.ans[j]);cur.seq=cur.seq.slice(0,k);draw();report(false,'Platz '+(k+1)+' stimmt noch nicht. '+t.hint);}};
+    ck.onclick=cur.check;}
+}
+function solution(){const t=cur.t;if(t.type==='custom')return '<b>'+t.solution+'</b>';if(t.type==='choice')return '<b>'+t.ans+'</b>'+(t.after?' ('+t.after+')':'');if(t.type==='tap')return '<b>'+t.tokens.filter(x=>x.ok).map(x=>x.html).join(', ')+'</b>';return '<b>'+t.ans.join(' – ')+'</b>';}
+function showSolution(){setTimeout(doneColor,0);const t=cur.t;if(t.type==='choice')document.querySelectorAll('#answer .opt').forEach((b,k)=>{if(t.options[k].val===t.ans)b.classList.add('good');});
+  else if(t.type==='tap')cur.btns.forEach((b,k)=>{b.classList.remove('bad','on');if(t.tokens[k].ok)b.classList.add('good');});
+  else if(t.type==='custom')cur.custom.solve();
+  else{cur.seq=t.ans.map(a=>t.items.findIndex(x=>x.k===a));cur.draw();}}
+function solveAuto(){const t=cur.t;if(t.type==='choice'){document.querySelectorAll('#answer .opt')[t.options.findIndex(o=>o.val===t.ans)].click();}
+  else if(t.type==='tap'){t.tokens.forEach((tk,k)=>{if(tk.ok)cur.btns[k].click();});cur.check();}
+  else if(t.type==='custom'){cur.custom.solve();cur.check();}
+  else{t.ans.forEach(a=>{const k=t.items.findIndex(x=>x.k===a);document.querySelectorAll('#answer .opt.ord')[k].click();});cur.check();}}
+function validate(t,tag,errs){
+  if(t.type==='choice'){const vs=t.options.map(o=>o.val);if(!vs.includes(t.ans))errs.push(tag+' Lösung fehlt '+t.ans+' in '+vs);if(new Set(vs).size!==vs.length)errs.push(tag+' doppelt '+vs);if(vs.length<2)errs.push(tag+' zu wenig');
+    vs.forEach(v=>{if(v==null||v===''||/undefined|null|NaN/.test(String(v)))errs.push(tag+' leer '+vs);});}
+  if(t.type==='tap'){if(!t.tokens.some(x=>x.ok))errs.push(tag+' nichts zu tippen');}
+  if(t.type==='order'){if(new Set(t.ans).size!==t.ans.length)errs.push(tag+' Silben doppelt');}
+  if(/undefined|NaN|null/.test(t.prompt+(t.pic?t.pic():'')))errs.push(tag+' Text kaputt: '+t.prompt);}
+
+/* ---------- Werkstatt ---------- */
+const S={lv:0,help:false,st:0,tasks:[],i:0,tries:0,locked:false,res:[],best:{}};
+try{const b=JSON.parse(localStorage.getItem('mu_best')||'{}');if(b&&typeof b==='object')S.best=b;}catch(e){}
+S.hidden=new Set(typeof DEFAULT_HIDDEN!=='undefined'?DEFAULT_HIDDEN:[]);S.edit=false;try{const raw=localStorage.getItem('mu_hidden');if(raw!=null){const h=JSON.parse(raw);if(Array.isArray(h))S.hidden=new Set(h);}}catch(e){}
+function saveHidden(){try{localStorage.setItem('mu_hidden',JSON.stringify([...S.hidden]));}catch(e){}}
+function saveBest(){try{localStorage.setItem('mu_best',JSON.stringify(S.best));}catch(e){}}
+function seg(id,key,cb){document.querySelectorAll(id+' button').forEach(b=>{b.onclick=()=>{S[key]=+b.dataset.v;mark(id,S[key]);cb&&cb();};});mark(id,S[key]);}
+function mark(id,v){document.querySelectorAll(id+' button').forEach(b=>b.classList.toggle('on',+b.dataset.v===+v));}
+function buildHome(){const box=$('#stations');box.innerHTML='';$('#editBtn').classList.toggle('on',S.edit);$('#editBtn').textContent=S.edit?'Fertig ✓':'Stationen ein-/ausblenden';$('#editHint').classList.toggle('hidden',!S.edit);
+  GROUPS.forEach(g=>{const ids=ST.map((s,i)=>s.g===g?i:-1).filter(i=>i>=0);if(!S.edit&&ids.every(i=>S.hidden.has(i)))return;
+    const hd=el('div','group',SYM(GSYM[g],'sym')+' '+g);if(S.edit){const allOff=ids.every(i=>S.hidden.has(i));const gb=el('button','plain small',allOff?'Gruppe einblenden':'Gruppe ausblenden');gb.onclick=()=>{ids.forEach(i=>allOff?S.hidden.delete(i):S.hidden.add(i));saveHidden();buildHome();};hd.appendChild(gb);}
+    box.appendChild(hd);const grid=el('div','grid');
+    ST.forEach((s,id)=>{if(s.g!==g)return;const off=S.hidden.has(id);if(off&&!S.edit)return;const b=el('button','st'+(off?' off':''));const best=S.best[id]||{};
+      b.innerHTML='<div class="ic"><span>'+s.icon+'</span></div><b><span class="nr">'+(id+1)+'</span>'+s.t+'</b><small>'+s.d+'</small><div class="stars">'+(S.edit?(off?'🚫 ausgeblendet':'👁 sichtbar'):LV.map((l,k)=>best[k]!=null?l[0].toUpperCase()+': '+'★'.repeat(best[k]):'').filter(Boolean).join('  '))+'</div>';
+      b.onclick=()=>{if(S.edit){off?S.hidden.delete(id):S.hidden.add(id);saveHidden();buildHome();}else start(id,S.lv);};grid.appendChild(b);});box.appendChild(grid);});}
+$('#editBtn').onclick=()=>{S.edit=!S.edit;buildHome();};
+function start(id,lv){S.st=id;S.lv=lv;used=new Set();S.tasks=[];
+  for(let i=0;i<6;i++)S.tasks.push(ST[id].gen[lv](i));
+  S.i=0;S.res=[];$('#home').classList.add('hidden');$('#end').classList.add('hidden');$('#game').classList.remove('hidden');
+  $('#title').innerHTML='<span class="nr" style="display:inline-block;background:var(--z);color:#fff;border-radius:50%;width:2rem;height:2rem;text-align:center;line-height:2rem;font-size:1.1rem;margin-right:.4rem">'+(id+1)+'</span>'+ST[id].t;
+  mark('#gLv',lv);render();}
+function dots(){const d=$('#dots');d.innerHTML='';for(let i=0;i<6;i++){const x=el('i');if(i<S.res.length)x.className=S.res[i];else if(i===S.i)x.className='cur';d.appendChild(x);}}
+function render(){const t=S.tasks[S.i];S.tries=0;S.locked=false;$('#next').disabled=true;renderTask(t,report,ST[S.st].m,S.help);cur.locked=()=>S.locked;dots();}
+const PRAISE=['Super!','Richtig!','Klasse!','Prima!','Toll gemacht!','Stark!'];
+function report(ok,hint){if(S.locked)return;const fb=$('#fb');const t=cur.t;
+  if(ok){S.locked=true;S.res[S.i]=S.tries===0?'star':'ok';fb.className='ok';fb.innerHTML=pick(PRAISE)+(S.tries===0?' ★':'')+(t.after?' <span style="font-weight:normal">'+t.after+'</span>':'');finish();return;}
+  S.tries++;
+  if(S.tries>=3){S.locked=true;S.res[S.i]='miss';fb.className='warn';fb.innerHTML='Schau dir die Lösung an: '+solution();showSolution();finish();return;}
+  fb.className='warn';fb.textContent=hint||'Versuche es noch einmal.';}
+function finish(){dots();const n=$('#next');n.disabled=false;n.textContent=S.i<5?'Weiter →':'Fertig ✓';}
+$('#next').onclick=()=>{if(S.i<5){S.i++;render();}else endRound();};
+function endRound(){const st=S.res.filter(r=>r==='star').length;S.best[S.st]=S.best[S.st]||{};S.best[S.st][S.lv]=Math.max(S.best[S.st][S.lv]||0,st);saveBest();
+  $('#endS').textContent='★'.repeat(st)+'☆'.repeat(6-st);$('#endT').textContent=st>=5?'Super gemacht!':st>=3?'Gut gemacht!':'Geschafft!';
+  $('#endP').textContent=ST[S.st].t+' – '+LV[S.lv]+': '+st+' von 6 Sternen.'+(st>=5&&S.lv<2?' Probier doch die nächste Stufe!':st<3&&S.lv>0?' Tipp: Üb noch einmal oder nimm eine leichtere Stufe.':'');
+  $('#harder').classList.toggle('hidden',S.lv>=2);$('#end').classList.remove('hidden');}
+$('#again').onclick=()=>start(S.st,S.lv);
+$('#harder').onclick=()=>start(S.st,Math.min(2,S.lv+1));
+$('#other').onclick=goHome;$('#homeBtn').onclick=goHome;
+function goHome(){$('#end').classList.add('hidden');$('#game').classList.add('hidden');$('#home').classList.remove('hidden');buildHome();try{speechSynthesis.cancel();}catch(e){}stopAll();}
+$('#helpBtn').onclick=()=>{S.help=!S.help;S0.help=S.help?1:0;$('#helpBtn').classList.toggle('on',S.help);const t=S.tasks[S.i];const m=merkOf(ST[S.st].m);$('#help').innerHTML=S.help&&m?'<div class="merk">'+m+'</div>':'';$('#pic').innerHTML=t.pic?t.pic():'';};
+$('#fsBtn').onclick=()=>{try{if(!document.fullscreenElement)document.documentElement.requestFullscreen();else document.exitFullscreen();}catch(e){}};
+seg('#sLv','lv');seg('#gLv','lv',()=>start(S.st,S.lv));
+document.addEventListener('keydown',e=>{if($('#game').classList.contains('hidden'))return;if(e.key==='Enter'){if(!$('#next').disabled)$('#next').click();else if(cur&&cur.check)cur.check();}});
+buildHome();
+window.__selftest=function(rounds){rounds=rounds||20;const errs=[];let count=0;const keep=S.best;
+  [false,true].forEach(h=>{S.help=h;ST.forEach((s,id)=>{for(let lv=0;lv<3;lv++)for(let r=0;r<rounds;r++){
+    try{start(id,lv);for(let i=0;i<6;i++){const t=S.tasks[i];count++;const tag=s.t+'/'+LV[lv]+'#'+i;validate(t,tag,errs);
+      if(r%4===3&&t.type==='choice'&&t.options.length>2){const bad=t.options.findIndex(o=>o.val!==t.ans);document.querySelectorAll('#answer .opt')[bad].click();if(S.locked)errs.push(tag+' falsch gesperrt');solveAuto();if(S.res[i]!=='ok')errs.push(tag+' 2. Versuch');}
+      else{solveAuto();if(!S.locked||S.res[i]!=='star')errs.push(tag+' nicht gelöst: '+$('#fb').textContent);}
+      if(i<5){S.i++;render();}}}catch(e){errs.push(s.t+'/'+lv+' '+e.message+' '+e.stack.split('\n')[1]);}
+  }});});S.best={};saveBest();S.hidden=new Set();saveHidden();goHome();return {count:count,errs:errs.slice(0,40),nerr:errs.length};};
+</script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#6a3d9a;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#6a3d9a;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#6a3d9a;background:#f1eaf8;border:3px solid #6a3d9a;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#e4d8f2}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #6a3d9a;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#f1eaf8;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#6a3d9a;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#6a3d9a;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#6a3d9a}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+return {title:"Das weiß ich über Musik",topics:[
+{icon:"🎻",t:"Instrumentenfamilien",r:"Es gibt <b>Saiten</b>-, <b>Blas</b>-, <b>Schlag</b>- und <b>Tasten</b>instrumente.",
+ ex:()=>["Saiteninstrumente: die Geige, das Cello, der Kontrabass, die Gitarre, die Harfe","Blasinstrumente: die Blockflöte, die Querflöte, die Klarinette, die Trompete, die Tuba","Schlaginstrumente: die Trommel, die Pauke, der Triangel, das Xylophon","Tasteninstrumente: das Klavier, die Orgel"]},
+{icon:"🎸",t:"Wie entsteht der Ton?",r:"Bei jedem Ton <b>schwingt</b> etwas.",
+ ex:()=>["Die Geige streicht man mit dem Bogen.","Die Gitarre und die Harfe zupft man.","In die Flöte und die Trompete bläst man.","Auf die Trommel schlägt man.","Im Klavier schlägt ein Hammer auf eine Saite."]},
+{icon:"🥁",t:"Unsere Schulinstrumente",r:"Instrumente aus <b>Holz</b>, <b>Metall</b> und <b>Fell</b>.",
+ ex:()=>["Holz: die Klanghölzer, das Xylophon","Metall: der Triangel, das Glockenspiel, das Becken","Fell: die Handtrommel, die Pauke","Lange Platten klingen tief, kurze Platten klingen hoch."]},
+{icon:"⬆️",t:"Hoch und tief",r:"<b>Große</b> Instrumente klingen <b>tief</b>, <b>kleine</b> klingen <b>hoch</b>.",
+ ex:()=>["Der Kontrabass klingt tiefer als die Geige.","Die Tuba klingt tiefer als die Trompete.","Eine Melodie steigt, wenn die Töne höher werden."]},
+{icon:"🎼",t:"Das Notensystem",r:"Das Notensystem hat <b>5 Linien</b>. Vorne steht der <b>Violinschlüssel</b>.",
+ ex:()=>["Man zählt die Linien von unten nach oben.","Zwischen den Linien sind die Zwischenräume.","Der Taktstrich trennt die Takte.","Der Schlussstrich zeigt das Ende.","Für das tiefe c braucht man eine Hilfslinie."]},
+{icon:"🎵",t:"Notenwerte",r:"Der <b>Notenwert</b> zeigt, wie lange ein Ton klingt.",
+ ex:()=>["die ganze Note: 4 Schläge (Ta-a-a-a)","die halbe Note: 2 Schläge (Ta-a)","die Viertelnote: 1 Schlag (Ta)","zwei Achtelnoten: zusammen 1 Schlag (Ti-Ti)"]},
+{icon:"🤫",t:"Pausen",r:"In einer <b>Pause</b> ist es still. Man zählt sie trotzdem mit.",
+ ex:()=>["Die ganze Pause hängt unter der Linie: 4 Schläge.","Die halbe Pause sitzt wie ein Hut auf der Linie: 2 Schläge.","Die Viertelpause sieht aus wie ein Zickzack: 1 Schlag."]},
+{icon:"🔤",t:"Notennamen",r:"Von unten nach oben: <b>c d e f g a h c</b>",
+ ex:()=>["Das c steht auf einer Hilfslinie.","Das e liegt auf der 1. Linie, das g auf der 2. Linie, das h auf der 3. Linie.","Nach dem a kommt bei uns das h."]},
+{icon:"🔊",t:"Laut und leise",r:"<b>forte</b> = laut · <b>piano</b> = leise",
+ ex:()=>["fortissimo (ff) = sehr laut","pianissimo (pp) = sehr leise","crescendo = immer lauter werden","allegro = schnell · adagio = langsam"]},
+{icon:"🎺",t:"Das Orchester",r:"<b>Streicher</b>, <b>Holzbläser</b>, <b>Blechbläser</b> und <b>Schlagwerk</b>",
+ ex:()=>["Vorne sitzen die Streicher, ganz hinten das Schlagwerk.","Holzbläser: die Querflöte, die Oboe, die Klarinette, das Fagott","Blechbläser: die Trompete, das Horn, die Posaune, die Tuba","Der Dirigent leitet das Orchester mit dem Taktstock."]},
+{icon:"🎹",t:"Komponisten",r:"Ein <b>Komponist</b> oder eine <b>Komponistin</b> erfindet Musik und schreibt sie auf.",
+ ex:()=>["Johann Sebastian Bach (1685) spielte Orgel.","Wolfgang Amadeus Mozart (1756) war ein Wunderkind.","Ludwig van Beethoven (1770) wurde taub und komponierte weiter.","Clara Schumann (1819) war eine berühmte Pianistin.","Peter Tschaikowsky (1840) schrieb den Nussknacker."]},
+{icon:"📜",t:"Bekannte Musikstücke",r:"Viele Stücke kennt man auf der ganzen Welt.",
+ ex:()=>["Eine kleine Nachtmusik – Mozart","Für Elise – Beethoven","Die vier Jahreszeiten – Vivaldi","Peter und der Wolf – Prokofjew","Der Karneval der Tiere – Saint-Saëns","Der Nussknacker – Tschaikowsky"]},
+{icon:"🐺",t:"Peter und der Wolf",r:"Jede Figur hat ein <b>eigenes Instrument</b>.",
+ ex:()=>["der Vogel = die Querflöte","die Ente = die Oboe","die Katze = die Klarinette","der Großvater = das Fagott","der Wolf = die Hörner","Peter = die Streicher"]},
+{icon:"🔬",t:"Klangforscher",r:"<b>Schall ist Schwingung.</b> Schnell schwingt hoch, langsam schwingt tief.",
+ ex:()=>["Ein straffes Gummiband klingt höher.","Ein kurzes Lineal-Stück klingt höher.","Reiskörner hüpfen, wenn der Schall die Folie bewegt."]},
+{icon:"🦁",t:"Musik in Hessen",r:"Auch in <b>Hessen</b> gibt es berühmte Musik.",
+ ex:()=>["Paul Hindemith wurde 1895 in Hanau geboren.","Clara Schumann unterrichtete in Frankfurt am Main.","Humperdinck schrieb in Frankfurt die Oper Hänsel und Gretel."]}
+]};})();
+
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
+</body>
+</html>

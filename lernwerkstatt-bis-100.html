@@ -660,5 +660,124 @@ window.__selftest=function(rounds){rounds=rounds||25;const errs=[];let count=0;c
   }});});});
   S.max=keep.max;S.help=keep.help;goHome();return {count:count,errs:errs.slice(0,40),nerr:errs.length};};
 </script>
+<!-- UV-UEBERSICHT START -->
+<style id="uv-style">
+#uv-modal{position:fixed;inset:0;background:rgba(0,0,0,.45);display:flex;align-items:center;justify-content:center;z-index:9000;padding:.7rem}
+#uv-modal[hidden]{display:none}
+#uv-modal .uv-box{background:#fff;border-radius:1rem;max-width:44rem;width:100%;max-height:92vh;max-height:92dvh;overflow:auto;padding:1rem 1.2rem;font-family:"Andika","Andika New Basic","Century Gothic","Segoe UI","Helvetica Neue",Arial,sans-serif;color:#2b2b2b;text-align:left}
+#uv-modal h2{margin:.3rem 0 .6rem;color:#1d4e89;font-size:1.45rem}
+#uv-modal h3{margin:.8rem 0 .3rem;color:#1d4e89;font-size:1.1rem}
+#uv-modal p{font-size:1.05rem;margin:.3rem 0}
+.uv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,9.5rem),1fr));gap:.6rem}
+.uv-card{font-family:inherit;font-size:1.02rem;font-weight:bold;color:#1d4e89;background:#e9f1fb;border:3px solid #1d4e89;border-radius:.9rem;padding:.65rem .4rem;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:.3rem;min-height:5.8rem;justify-content:center;line-height:1.25}
+.uv-card:hover{background:#d7e6f8}
+.uv-ic{font-size:1.9rem;line-height:1}
+.uv-rule{position:relative;border:3px solid #1d4e89;border-radius:.8rem;padding:.55rem .75rem;margin:.5rem 0;background:#fbfcff}
+.uv-rt{font-weight:bold;font-size:1.12rem;line-height:1.55;padding-right:2.6rem}
+.uv-ex{border-color:#c9a300;background:#fffbea}
+.uv-l{font-size:1.2rem;line-height:1.75;margin:.25rem 0}
+.uv-say{position:absolute;right:.5rem;top:.45rem;border:none;background:#e9f1fb;border-radius:50%;width:2.4rem;height:2.4rem;font-size:1.15rem;cursor:pointer}
+.uv-b{font-family:inherit;font-size:1.08rem;font-weight:bold;border:none;border-radius:.8rem;padding:.5rem 1.1rem;cursor:pointer;background:#1d4e89;color:#fff;margin:.25rem}
+.uv-grey{background:#888}.uv-green{background:#2f8f3a}
+.uv-c{text-align:center}
+.uv-sig{font-size:.8rem;color:#888;text-align:right;margin-top:.4rem}
+.uv-homebar{text-align:center;margin:.4rem 0 .6rem}
+.uv-home{font-size:1.15rem;padding:.6rem 1.4rem}
+.uv-hbtn{white-space:nowrap}
+.uv-float{position:fixed;left:.6rem;bottom:.6rem;z-index:8000;font-size:1.4rem;padding:.4rem .7rem;box-shadow:0 2px 8px rgba(0,0,0,.25)}
+/* Farben in den Beispielen */
+.uv-z{color:#1d4e89;font-weight:bold}.uv-e{color:#2f8f3a;font-weight:bold}
+.uv-n{color:#cf2e2e;font-weight:bold}.uv-v{color:#1f5fbf;font-weight:bold}.uv-a{color:#2a8a3a;font-weight:bold}.uv-art{color:#e67700;font-weight:bold}
+.uv-hl{background:#ffe27a;border-radius:.25rem;padding:0 .1em;font-weight:bold}
+.uv-k{font-weight:bold;color:#c2185b}
+.uv-tab{border-collapse:collapse;margin:.2rem 0;font-size:1.15rem}
+.uv-tab td{padding:.1rem .45rem;text-align:right}
+.uv-tab td.l{text-align:left}
+.uv-dots{display:inline-grid;gap:.18rem;vertical-align:middle;margin:0 .3rem;padding:.2rem;border:1px solid #ccc;border-radius:.3rem}
+.uv-dots i{display:block;width:.7rem;height:.7rem;border-radius:50%;background:#1d4e89}
+.uv-svg{vertical-align:middle;margin-right:.4rem}
+.uv-g{font-family:"Andika",Arial,sans-serif;letter-spacing:.05em}
+@media print{#uv-modal{display:none!important}}
+</style>
+<script>
+window.UV_CFG=(function(){
+const R=(a,b)=>a+Math.floor(Math.random()*(b-a+1));
+const c=n=>{n=String(n);return n.length===1?`<span class="uv-e">${n}</span>`:`<span class="uv-z">${n[0]}</span><span class="uv-e">${n[1]}</span>`;};
+const EW=["","eins","zwei","drei","vier","fünf","sechs","sieben","acht","neun"],ZW=["","zehn","zwanzig","dreißig","vierzig","fünfzig","sechzig","siebzig","achtzig","neunzig"];
+const word=n=>{const z=Math.floor(n/10),e=n%10;if(e===0)return `<span class="uv-z">${ZW[z]}</span>`;return `<span class="uv-e">${e===1?"ein":EW[e]}</span>und<span class="uv-z">${ZW[z]}</span>`;};
+const geh=n=>`<span class="uv-g"><span class="uv-z">${"|".repeat(Math.floor(n/10))}</span> <span class="uv-e">${"•".repeat(n%10)}</span></span>`;
+const rn=()=>R(21,98);
+return {title:"Das weiß ich über Zahlen bis 100",topics:[
+{icon:"🔢",t:"Zehner und Einer",r:"Jede Zahl hat <span class='uv-z'>Zehner</span> und <span class='uv-e'>Einer</span>. 10 Einer sind 1 Zehner.",
+ ex:()=>[1,2,3].map(()=>{const n=rn();return `${c(n)} = <span class="uv-z">${Math.floor(n/10)} Z</span> + <span class="uv-e">${n%10} E</span>`;})},
+{icon:"📊",t:"Stellenwerttafel",r:"In der <b>Stellenwerttafel</b> stehen die <span class='uv-z'>Zehner (Z)</span> links und die <span class='uv-e'>Einer (E)</span> rechts.",
+ ex:()=>[1,2].map(()=>{const n=rn();return `<table class="uv-tab" style="border:1px solid #999"><tr><td class="uv-z">Z</td><td class="uv-e">E</td></tr><tr><td class="uv-z">${Math.floor(n/10)}</td><td class="uv-e">${n%10}</td></tr></table> = ${c(n)}`;}),n:2},
+{icon:"✏️",t:"Geheimschrift",r:"<span class='uv-z'>Strich |</span> = 1 Zehner, <span class='uv-e'>Punkt •</span> = 1 Einer.",
+ ex:()=>[1,2,3].map(()=>{const n=R(12,59);return `${geh(n)} = ${c(n)}`;})},
+{icon:"💬",t:"Zahlwort",r:"Ich spreche zuerst die <span class='uv-e'>Einer</span>, dann <b>und</b>, dann die <span class='uv-z'>Zehner</span>. Ich schreibe es so, wie ich es spreche.",
+ ex:()=>[1,2,3].map(()=>{const n=rn();return `${c(n)} = ${word(n)}`;})},
+{icon:"✂️",t:"Zahlen zerlegen",r:"Ich kann eine Zahl in <span class='uv-z'>Zehner</span> und <span class='uv-e'>Einer</span> zerlegen – oder auf andere Weise.",
+ ex:()=>[1,2,3].map(()=>{const n=rn(),z=Math.floor(n/10)*10;return `${c(n)} = ${c(z)} + ${c(n-z)} &nbsp; oder &nbsp; ${c(n)} = ${c(z-10)} + ${c(n-z+10)}`;})},
+{icon:"↔️",t:"Nachbarn",r:"<b>Vorgänger</b>: 1 weniger. <b>Nachfolger</b>: 1 mehr. <b>Nachbarzehner</b>: die Zehnerzahlen davor und danach.",
+ ex:()=>[1,2].map(()=>{let n;do{n=rn();}while(n%10===0);const z=Math.floor(n/10)*10;return `Vorgänger ${c(n-1)} – <span class="uv-hl">${c(n)}</span> – Nachfolger ${c(n+1)}<br>Nachbarzehner: ${c(z)} – <span class="uv-hl">${c(n)}</span> – ${c(z+10)}`;}),n:2},
+{icon:"💯",t:"Hunderterfeld und Hundertertafel",r:"Die <b>Hundertertafel</b> hat 10 Reihen mit je 10 Zahlen. Nach <b>rechts</b>: +1, nach <b>links</b>: −1, nach <b>unten</b>: +10, nach <b>oben</b>: −10.",
+ ex:()=>[1,2,3].map(()=>{const n=R(22,78);return `von ${c(n)}: → ${c(n+1)} &nbsp; ← ${c(n-1)} &nbsp; ↓ ${c(n+10)} &nbsp; ↑ ${c(n-10)}`;})},
+{icon:"📏",t:"Zahlenstrahl",r:"Auf dem <b>Zahlenstrahl</b> werden die Zahlen nach rechts größer. Die langen Striche sind die Zehnerzahlen.",
+ ex:()=>[1,2,3].map(()=>{let n;do{n=rn();}while(n%10===0||n%10===5);const z=Math.floor(n/10)*10,nah=n%10>5?z+10:z;return `${c(n)} liegt zwischen ${c(z)} und ${c(z+10)}, näher an ${c(nah)}.`;})},
+{icon:"📿",t:"Rechenkette",r:"Auf der <b>Rechenkette</b> wechselt die Farbe nach jeweils 10 Perlen. So finde ich Zahlen schnell.",
+ ex:()=>[1,2,3].map(()=>{const n=rn();return `${c(n)}: ${Math.floor(n/10)} volle Zehner und ${n%10} Perlen`;})},
+{icon:"🪙",t:"Geld",r:"<b>10-€-Scheine</b> sind wie Zehner, <b>1-€-Münzen</b> sind wie Einer.",
+ ex:()=>[1,2,3].map(()=>{const n=rn();return `${Math.floor(n/10)} · 10 € + ${n%10} · 1 € = ${c(n)} €`.replace("+ 0 · 1 € ","");})},
+{icon:"🔁",t:"Zahlenfolgen",r:"Bei einer <b>Zahlenfolge</b> finde ich die Regel heraus: Wie viel kommt jedes Mal dazu oder weg?",
+ ex:()=>[1,2,3].map(()=>{const s=[2,5,10,3][R(0,3)],a=R(10,40),up=Math.random()<.6;const f=Array.from({length:5},(_,i)=>up?a+i*s:a+40-i*s);return f.map(c).join(", ")+` … Regel: ${up?"+":"−"}${s}`;})}
+]};})();
+
+(function(){
+"use strict";
+const T=window.UV_CFG;if(!T)return;
+const one=a=>a[Math.floor(Math.random()*a.length)];
+const shuffle=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]];}return a;};
+const exOf=x=>typeof x.ex==="function"?x.ex():shuffle(x.ex).slice(0,x.n||3);
+function speak(t){try{if(!("speechSynthesis" in window))return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang="de-DE";u.rate=.85;speechSynthesis.speak(u);}catch(e){}}
+const box=document.createElement("div");box.id="uv-modal";box.hidden=true;
+box.innerHTML='<div class="uv-box" role="dialog" aria-modal="true"><div id="uv-c"></div><p class="uv-c"><button class="uv-b" id="uv-close">Schließen</button></p><div class="uv-sig">by J.Otto</div></div>';
+document.body.appendChild(box);
+box.addEventListener("click",e=>{if(e.target===box)box.hidden=true;});
+const $=id=>document.getElementById(id);
+$("uv-close").onclick=()=>{box.hidden=true;};
+function grid(){
+  $("uv-c").innerHTML=`<h2>📘 ${T.title}</h2><p>Tippe auf ein Kärtchen.</p><div class="uv-grid">`+
+    T.topics.map((x,i)=>`<button class="uv-card" data-i="${i}"><span class="uv-ic">${x.icon}</span>${x.t}</button>`).join("")+`</div>`;
+  box.hidden=false;box.scrollTop=0;
+  box.querySelectorAll(".uv-card").forEach(b=>b.onclick=()=>topic(+b.dataset.i));
+}
+function topic(i){
+  const x=T.topics[i];
+  $("uv-c").innerHTML=`<button class="uv-b uv-grey" id="uv-back">← alle Kärtchen</button><h2>${x.icon} ${x.t}</h2>
+   <div class="uv-rule"><div class="uv-rt">${x.r}</div><button class="uv-say" id="uv-say" title="Vorlesen">🔊</button></div>
+   <h3>Beispiele</h3><div class="uv-rule uv-ex" id="uv-ex"></div>
+   <p class="uv-c"><button class="uv-b uv-green" id="uv-new">🔄 Neue Beispiele</button>
+   ${i>0?'<button class="uv-b" id="uv-prev">◀</button>':""}${i<T.topics.length-1?'<button class="uv-b" id="uv-next">▶</button>':""}</p>`;
+  const fill=()=>{$("uv-ex").innerHTML=exOf(x).map(e=>`<div class="uv-l">${e}</div>`).join("");};fill();
+  $("uv-new").onclick=fill;$("uv-back").onclick=grid;
+  $("uv-say").onclick=()=>{const d=document.createElement("div");d.innerHTML=x.r;speak(d.textContent);};
+  if($("uv-prev"))$("uv-prev").onclick=()=>topic(i-1);
+  if($("uv-next"))$("uv-next").onclick=()=>topic(i+1);
+  box.scrollTop=0;
+}
+window.UV_open=grid;
+function mkBtn(cls){const b=document.createElement("button");b.className=cls;b.type="button";b.textContent="📘 Übersicht";b.onclick=grid;return b;}
+// Startseite: großer Knopf unter dem Untertitel
+const home=document.getElementById("home")||document.getElementById("setup");
+if(home){const wrap=document.createElement("div");wrap.className="uv-homebar";const b=mkBtn("uv-b uv-home");wrap.appendChild(b);
+  const sub=home.querySelector(".sub");if(sub&&sub.nextSibling)home.insertBefore(wrap,sub.nextSibling);else home.insertBefore(wrap,home.firstChild);}
+// Spielseite: Knopf in der Kopfzeile vor „Vollbild“
+const gh=document.querySelector("#game header");
+if(gh){const fs=gh.querySelector("#fsBtn");const b=mkBtn("plain uv-hbtn");if(fs)gh.insertBefore(b,fs);else gh.appendChild(b);}
+else if(document.getElementById("game")){const b=mkBtn("uv-b uv-float");b.textContent="📘";b.title="Übersicht";b.setAttribute("aria-label","Übersicht");document.body.appendChild(b);const g=document.getElementById("game");const chk=()=>{b.style.display=g.offsetParent===null&&getComputedStyle(g).position!=="fixed"?"none":"";};chk();setInterval(chk,400);}
+document.addEventListener("keydown",e=>{if(e.key==="Escape"&&!box.hidden)box.hidden=true;});
+})();
+</script>
+<!-- UV-UEBERSICHT ENDE -->
 </body>
 </html>
